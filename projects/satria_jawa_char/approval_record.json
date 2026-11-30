@@ -1,0 +1,19 @@
+{
+  "approval_id": "app-41025c935db14490",
+  "project_id": "satria_jawa_char",
+  "package_version": "v1",
+  "digest": "429a1cf30bb4fc00f884861ab916b72bb354cadce82f8b8ee8a5cc1fa4dac935",
+  "decision": "approved",
+  "actor_role": "human_user",
+  "approved_scopes": [
+    "mcp_preflight",
+    "asset_procurement",
+    "style_frame",
+    "render_production"
+  ],
+  "project_state_at_approval": "WAITING_APPROVAL",
+  "user_message": "XDX-APPROVE project=satria_jawa_char version=v1 digest=429a1cf30bb4fc00 scopes=mcp_preflight,asset_procurement,style_frame,render_production",
+  "recorded_at": "2026-11-30T07:14:58.265692+00:00",
+  "expires_at": "2026-12-01T07:14:58.265692+00:00",
+  "revoked": false
+}
