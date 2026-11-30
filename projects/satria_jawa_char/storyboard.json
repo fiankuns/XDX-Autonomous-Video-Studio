@@ -1,0 +1,199 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "satria_jawa_char",
+  "fps": 30,
+  "width": 1080,
+  "height": 1080,
+  "aspect_ratio": "1:1",
+  "total_frames": 180,
+  "duration_s": 6.0,
+  "style_bible_id": "xdx_stylized_diorama_v3_4",
+  "story_arc": {
+    "act_1_setup": "Karakter tampil dari depan sesuai gambar referensi.",
+    "act_2_escalation": "Putaran memperlihatkan sisi, punggung, dan detail aksesoris.",
+    "act_3_resolution": "Putaran kembali ke depan untuk loop mulus."
+  },
+  "sequences": [
+    {
+      "sequence_id": "SEQ_01",
+      "act": "ACT_1",
+      "start_frame": 0,
+      "end_frame": 180,
+      "scene_ids": [
+        "SCN_01"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "SCN_01",
+      "sequence_id": "SEQ_01",
+      "environment_id": "env_studio_dark_cyc_v1",
+      "start_frame": 0,
+      "end_frame": 180,
+      "beat_ids": [
+        "B01"
+      ]
+    }
+  ],
+  "narrative_beats": [
+    {
+      "beat_id": "B01",
+      "scene_id": "SCN_01",
+      "beat_role": "character_turntable",
+      "start_frame": 0,
+      "end_frame": 180,
+      "duration_s": 6.0,
+      "shot_ids": [
+        "S001"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S001",
+      "sequence_id": "SEQ_01",
+      "scene_id": "SCN_01",
+      "beat_id": "B01",
+      "start_frame": 0,
+      "end_frame": 180,
+      "duration_frames": 180,
+      "start_time_s": 0.0,
+      "end_time_s": 6.0,
+      "duration_s": 6.0,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "narration_segment": "Turntable model karakter tanpa narasi.",
+      "dialogue_lines": [],
+      "action_start": "Karakter berdiri pose A santai menghadap kamera di atas lantai gelap.",
+      "action_mid": "Karakter diputar 180 derajat pada sumbu Z sehingga sisi dan punggung terlihat.",
+      "action_end": "Putaran genap 360 derajat kembali ke pose depan untuk loop mulus.",
+      "action_events": [
+        {
+          "event_id": "ACT_S001_01",
+          "start_frame": 0,
+          "end_frame": 180,
+          "subject_id": "char_satria_jawa_v1",
+          "concrete_action": "Rig root karakter berputar linear 360 derajat pada sumbu Z selama 180 frame.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "camera": {
+        "preset_id": "cam_establishing_diorama_28mm",
+        "shot_size": "wide",
+        "angle": "eye_level",
+        "focal_length_mm": 50.0,
+        "sensor_width_mm": 36.0,
+        "position_start": [
+          0.0,
+          -4.2,
+          0.95
+        ],
+        "position_end": [
+          0.0,
+          -4.2,
+          0.95
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.85
+        ],
+        "motion_curve": "mot_snappy_spring_pop",
+        "dof_fstop": 8.0
+      },
+      "camera_event": {
+        "preset_id": "cam_establishing_diorama_28mm",
+        "shot_size": "wide",
+        "angle": "eye_level",
+        "focal_length_mm": 50.0,
+        "sensor_width_mm": 36.0,
+        "position_start": [
+          0.0,
+          -4.2,
+          0.95
+        ],
+        "position_end": [
+          0.0,
+          -4.2,
+          0.95
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.85
+        ],
+        "motion_curve": "mot_snappy_spring_pop",
+        "dof_fstop": 8.0
+      },
+      "audio_events": [
+        {
+          "event_id": "AUD_S001_BGM",
+          "kind": "bgm_duck",
+          "start_frame": 0,
+          "end_frame": 180,
+          "ref_id": "aud_master_vo_indonesia_15lufs",
+          "gain_db": -60.0
+        }
+      ],
+      "caption_events": [
+        {
+          "cue_id": "CAP_001",
+          "start_frame": 0,
+          "end_frame": 180,
+          "text": "Satria Jawa",
+          "preset_id": "cap_xdx_bold_stroke_9x16"
+        }
+      ],
+      "vfx_events": [
+        {
+          "event_id": "VFX_S001_GRADE",
+          "kind": "grade",
+          "preset_id": "vfx_aces_diorama_clean",
+          "start_frame": 0,
+          "end_frame": 180
+        }
+      ],
+      "cutaway": {
+        "is_cutaway": false,
+        "purpose": "Presentasi model karakter 360 derajat"
+      },
+      "transition_in": "trans_hard_cut_zero",
+      "transition_out": "trans_hard_cut_zero",
+      "transition_spec": {
+        "transition_in_id": "trans_hard_cut_zero",
+        "transition_out_id": "trans_hard_cut_zero",
+        "overlap_frames_in": 0,
+        "overlap_frames_out": 0,
+        "render_handle_frames_head": 0,
+        "render_handle_frames_tail": 0
+      },
+      "character_ids": [
+        "char_satria_jawa_v1"
+      ],
+      "environment_id": "env_studio_dark_cyc_v1",
+      "asset_ids": [
+        "char_satria_jawa_v1",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "lighting_preset_id": "light_crisp_tropical_daylight",
+      "material_preset_ids": [
+        "mat_diorama_matte_clay"
+      ],
+      "vfx_preset_ids": [
+        "vfx_aces_diorama_clean"
+      ],
+      "particle_preset_ids": [],
+      "sfx_cues": [],
+      "caption_cue_ids": [
+        "CAP_001"
+      ],
+      "qc_criteria": [
+        "Exact integer frame continuity [start_frame, end_frame)",
+        "Duration strictly <= 10.0s (<= 300 frames)",
+        "Silhouette & proportions match reference image front view",
+        "No PLACEHOLDER cube geometry in final model"
+      ]
+    }
+  ]
+}

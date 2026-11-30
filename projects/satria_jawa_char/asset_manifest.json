@@ -1,0 +1,33 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "satria_jawa_char",
+  "characters": [
+    {
+      "character_id": "char_satria_jawa_v1",
+      "source": "user_reference_image",
+      "style": "stylized_toy_figure_3d",
+      "procedural": true,
+      "external_downloads": false
+    }
+  ],
+  "required_assets": [
+    "char_satria_jawa_v1",
+    "env_studio_dark_cyc_v1"
+  ],
+  "components": [
+    "body_base (torso, pelvis, legs, arms, hands with 5 fingers, feet)",
+    "head (oversized ~1/4.5 body height, ears, nose, brows, eyes iris+highlight, short black sideburns)",
+    "blangkon (Javanese batik head wrap, brown, mondolan knot at back)",
+    "kalung_kace (brown leather V-collar with gold trim and gold center ornament)",
+    "kalung_rantai (thin gold neck chain)",
+    "kelat_bahu x2 (gold upper-arm bands with curved spike)",
+    "gelang x2 (gold wrist bangles)",
+    "stagen (woven brown/white geometric sash at waist)",
+    "sabuk_timang (brown belt with gold oval buckle)",
+    "jarik_batik_parang (brown/white parang-pattern wrap with front pleated wiru panel)",
+    "celana_komprang (dark brown knee-length shorts with gold embroidered hem)",
+    "sandal x2 (brown slide sandals)",
+    "keris_sarung (small sheathed keris on right hip, partly visible)"
+  ],
+  "textures": "Procedural only (parang batik pattern via shader nodes); no downloaded textures."
+}

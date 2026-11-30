@@ -1,0 +1,43 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "satria_jawa_char",
+  "shots": [
+    {
+      "shot_id": "S001",
+      "frame_range": [
+        0,
+        180
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S001_01",
+          "start_frame": 0,
+          "end_frame": 180,
+          "subject_id": "char_satria_jawa_v1",
+          "concrete_action": "Rig root karakter berputar linear 360 derajat pada sumbu Z selama 180 frame.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_satria_jawa_v1"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          60,
+          140
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_snappy_spring_pop",
+      "deterministic_time_source": "frame_over_fps"
+    }
+  ]
+}

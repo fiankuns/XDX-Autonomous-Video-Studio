@@ -1,0 +1,47 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "satria_jawa_char",
+  "project_title": "Satria Jawa \u2014 model karakter 3D",
+  "mode": "topik",
+  "current_state": "WAITING_APPROVAL",
+  "package_version": "v1",
+  "package_digest": "429a1cf30bb4fc00f884861ab916b72bb354cadce82f8b8ee8a5cc1fa4dac935",
+  "genres": [
+    "storytelling"
+  ],
+  "timeline_spec": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1080,
+    "aspect_ratio": "1:1",
+    "total_frames": 180
+  },
+  "approval_status": {
+    "approved": false,
+    "approval_id": null,
+    "actor_role": null,
+    "approved_digest": null,
+    "approved_version": null,
+    "approved_scopes": [],
+    "explicit_user_message": null,
+    "recorded_at": null,
+    "expires_at": null,
+    "revoked": false
+  },
+  "blocked_reason": null,
+  "history": [
+    {
+      "from_state": null,
+      "to_state": "INIT",
+      "timestamp": "2026-11-30T07:13:29.857848+00:00",
+      "reason": "Project initialized"
+    },
+    {
+      "from_state": "INIT",
+      "to_state": "WAITING_APPROVAL",
+      "timestamp": "2026-11-30T07:13:29.877130+00:00",
+      "reason": "Pre-production package v1 locked (429a1cf30bb4)"
+    }
+  ],
+  "updated_at": "2026-11-30T07:13:29.877130+00:00"
+}
