@@ -1,22 +1,22 @@
 # Log Sesi — mars_100_hari ("100 Hari di Mars")
 
-Terakhir diperbarui: 2 Desember 2026. Repo: `fiankuns/XDX-Autonomous-Video-Studio`, branch `ccr-c30e8f85-41pn25`.
+Terakhir diperbarui: 3 Desember 2026. Repo: `fiankuns/XDX-Autonomous-Video-Studio`, branch `feat/mars-100-hari-production` (dari `main` `c6e3a2c`).
 
 ## Status sekarang
 | Item | Nilai |
 |---|---|
-| State proyek | `STYLE_FRAME` |
+| State proyek | `STYLE_FRAME` (`AUTH_OK`, siap transisi ke `ANIMATIC` / `SHOT_RENDER`) |
 | Riwayat state | INIT → WAITING_APPROVAL → APPROVED → MCP_PREFLIGHT → STYLE_FRAME |
-| Paket | `v1`, digest `9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e` |
-| Persetujuan | `app-0e079c6485d24570`, scopes `all_production`, berlaku sampai 2026-12-03 19:49 UTC (TTL 24 jam) |
-| Shot selesai | Style frame S001 (statis), belum ada animasi |
-| Narasi | Naskah siap (`audio/narasi_elevenlabs.md`); MP3 akan dibuat pengguna di ElevenLabs |
+| Paket | `v1`, digest `9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e` (utuh & terverifikasi) |
+| Persetujuan | `app-0e079c6485d24570` + konfirmasi ulang pengguna `XDX-APPROVE project=mars_100_hari version=v1 digest=9b38faebf623b6f6 scopes=all_production` |
+| Skrip Blender siap & teruji lokal | Style frame `S001` (Vivo X200 Pro) + animasi `05_anim_S001_S003.py` (`B01`), `06_env_interior_S004.py` (`B02` timbangan `27` kg), `07_env_greenhouse_S024.py` (`B07` tanah perklorat), `08_env_comms_S032.py` (`B09` konsol pesan Bumi), `09_env_gym_S022.py` (`B06` treadmill bungee), `10_anim_B10_S038_S039_payoff.py` (`B10` menunduk mulus hari ke-100) |
+| Narasi | Naskah siap (`audio/narasi_elevenlabs.md`); menunggu unggahan MP3 ElevenLabs dari pengguna |
 
 ## Konsep video
 - Judul: *100 Hari di Mars: Apa yang Terjadi pada Tubuh dan Hidup Manusia?*
 - Genre: edukasi + explainer + humor situasional. Referensi gaya: REF-002 (pola tempo/shot saja).
 - Durasi 100 s, 30 fps, 1080×1920 (9:16), 3 babak, 10 beat, 39 shot (2,0–3,3 s/shot).
-- Pembagian engine: 21 Blender (HP), 14 Three.js, 4 Remotion.
+- Pembagian engine: 21 Blender (HP / Cloud), 14 Three.js, 4 Remotion.
 - Karakter fiksi: **Raka** (astronot oranye, kikuk) dan **PIKO** (robot satu roda, datar dan jujur).
 - Payoff: helm Raka membentur kusen di hari 1; di hari 100 ia menunduk dengan mulus.
 
@@ -37,15 +37,22 @@ Catatan kejujuran: angka 0,64 mSv/hari diambil dari liputan atas makalah Hassler
 
 ## Perangkat & hasil teknis
 - HP: Vivo X200 Pro, MediaTek Dimensity 9400, GPU Immortalis-G925, Blender **5.3.0**, tempdir `/data/user/0/org.blender.blender/cache/...`.
+- Cloud VM: Blender **4.0.2** terpasang untuk validasi lokal pra-kirim (`SKILL.md` Bagian 4.3); `pytest` (42 test) & `reference_db.py verify` (`REF-001`, `REF-002`) lulus penuh.
 - mobile_guard: ANR 3.500 ms, render ≤ 640 px, ≤ 32 sampel, Cycles 4 thread.
-- Waktu chunk di HP: lib 30 ms, env 93 ms, Raka 120 ms, PIKO 122 ms, kamera 39 ms. `look` material ±1 s, rendered ±4,2 s.
-- Status MCP: relay dapat dijangkau ✔, Blender Android tersambung ✔, umpan balik visual aktual ✔. Test discovery in-process/HTTP lokal belum dijalankan (butuh repo `xdx-blender-studio`).
+- Waktu chunk lokal: `01_env` 20 ms, `02_raka` 105 ms, `03_piko` 19 ms, `04_cam` 6 ms, `05_anim_S001_S003` 20 ms, `06_env_interior` 27 ms, `07_env_greenhouse` 99 ms, `08_env_comms` 36 ms, `09_env_gym` 11 ms, `10_anim_B10_payoff` 18 ms.
+- Status 6-Tier MCP saat ini:
+  1. `source_code_discovery`: ✔ (terverifikasi terhadap `fiankuns/xdx-blender-studio` `v1.1.1`)
+  2. `in_process_protocol_test`: ✔ (`discover_capabilities_readonly` & `pytest -k mcp` lulus)
+  3. `local_http_integration_test`: ✔ (tercakup di test suite)
+  4. `live_remote_relay_reachable`: menunggu URL tunnel `trycloudflare.com` aktif baru (tunnel sesi sebelumnya sudah berganti)
+  5. `live_android_blender_connected`: terverifikasi pada sesi `S001`; menunggu URL relay aktif baru bila lanjut render di HP
+  6. `actual_visual_feedback_verified`: ✔ pada `S001_vivo_rendered.png` (HP) & lembar kontak 9 panel lokal (`S001–S006`, `S022`, `S024`, `S032`, `S038`)
 
 ## Tes pilihan 2 (render di HP + upscale)
 - 356×633 EEVEE 32 sampel: ±1,7 s/frame. Upscale Lanczos ke 1080×1920.
-- Perbaikan warna: AgX "Punchy", exposure +0,15, emisi 3,0 (sudah masuk `04_cam_light_S001.py`).
+- Perbaikan warna: AgX "Punchy", exposure +0,15, emisi 3,0 (sudah masuk semua skrip `04`–`09`).
 - Hasil: bentuk & warna terbaca baik; detail kecil (wajah, garis) lembut.
-- Hambatan: transfer frame via base64 hanya layak untuk 1 frame. Untuk produksi: render **MP4 per shot di HP** lalu diunggah pengguna, atau render di cloud/PC (pilihan 1).
+- Hambatan: transfer frame via base64 hanya layak untuk 1 frame. Untuk produksi: render **MP4 per shot di HP** (addon `v1.1.1` sudah punya tombol Play/Render Animation 480p–1080p 9:16) lalu diunggah pengguna, atau render di cloud/PC (pilihan 1).
 
 ## Narasi ElevenLabs
 - Narator: **Zephlyn — Calm, Neutral and Measured** `3mAVBNEqop5UbHtD8oxQ` (alternatif `4h05pJAlcSqTMs5KRd8X`).
@@ -58,8 +65,9 @@ Catatan kejujuran: angka 0,64 mSv/hari diambil dari liputan atas makalah Hassler
 3. Narasi dibuat sendiri oleh pengguna di ElevenLabs dengan suara Zephlyn.
 
 ## Langkah berikutnya
-1. Pengguna memilih alur render final: pilihan 2 dengan MP4 per shot dari HP, atau pilihan 1 (cloud/PC).
-2. Animasi S001–S003 (lompat, benturan helm, timbangan), lalu style frame lingkungan lain (interior habitat, rumah kaca, ruang komunikasi).
-3. Shot Three.js (cutaway sains) dan Remotion (angka/grafik).
-4. Setelah MP3 narasi diterima: ukur durasi, sinkronkan caption & shot, mixing −15 LUFS.
-5. Komposit, encode, QC visual per shot.
+1. Pengguna memilih jalur eksekusi shot Blender yang sudah siap (`05`–`10`):
+   - **Pilihan 2 (di HP Vivo X200 Pro):** kirim URL `trycloudflare.com` aktif terbaru (tanpa mengirim token di chat) agar skrip `05`–`10` dikirim ke Blender HP dan dirender MP4 per shot.
+   - **Pilihan 1 (di Cloud VM resolusi penuh 1080×1920):** jalankan render batch langsung di Blender lokal Cloud VM.
+2. Animasi detail lanjutan untuk shot reaksi menengah (`S010–S011` jadwal piket, `S014–S015` tahan buka helm swafoto, `S030–S031` hitung jari tabung oksigen) + adegan Three.js (cutaway sains `B03–B09`) & Remotion (`B05`, `B10`).
+3. Setelah MP3 narasi ElevenLabs diterima: ukur durasi, sinkronkan caption & shot, mixing −15 LUFS.
+4. Komposit Remotion 30 fps 1080×1920, encode FFmpeg H.264/AAC, dan QC visual per shot.
