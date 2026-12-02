@@ -1,0 +1,127 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "mars_100_hari",
+  "style_bible": {
+    "id": "xdx_stylized_diorama_v3_4",
+    "unit_scale_m": 1.0,
+    "roughness_clamp": [
+      0.3,
+      0.88
+    ],
+    "metallic_max": 0.45,
+    "bevel_radius_m": 0.006,
+    "tone_mapping": "ACESFilmic",
+    "color_space": "sRGB",
+    "vivo_x200_pro_max_tris_per_asset": 35000,
+    "vivo_x200_pro_max_texture_px": 1024,
+    "default_palette": [
+      "#F4D8B8",
+      "#4F8CFF",
+      "#8B5E3C",
+      "#FFD166",
+      "#1E293B"
+    ]
+  },
+  "characters": [
+    {
+      "character_id": "char_raka",
+      "name": "Raka",
+      "role": "hero",
+      "silhouette_and_proportions": "Astronot dewasa bergaya stylized low-poly, kepala sedikit besar (1:5,5) agar ekspresi terbaca di layar vertikal, tubuh ramping dalam pakaian habitat yang agak menggembung.",
+      "wardrobe": "Pakaian habitat oranye muda dengan panel abu-abu, helm transparan bulat yang bisa dilepas di dalam habitat, sepatu bot magnet tebal, tanpa logo lembaga nyata.",
+      "palette": [
+        "#F28C38",
+        "#E8E2D6",
+        "#5B6770",
+        "#2E3A45"
+      ],
+      "rig_spec": "Humanoid armature 52 bone dengan IK kaki dan tangan, bone helm terpisah untuk lepas-pasang, kontrol squash ringan untuk lompatan gravitasi rendah.",
+      "facial_controls": [
+        "blink",
+        "brow_up",
+        "brow_frown",
+        "mouth_open",
+        "smile",
+        "wince",
+        "viseme_basic"
+      ],
+      "biography_disclaimer": "Raka adalah karakter fiksi orisinal XDX Studio dan tidak mewakili astronot, relawan CHAPEA, atau orang nyata mana pun."
+    },
+    {
+      "character_id": "char_piko",
+      "name": "PIKO",
+      "role": "supporting",
+      "silhouette_and_proportions": "Robot habitat setinggi lutut Raka berbentuk kapsul membulat di atas satu roda, dengan satu lengan teleskopik dan layar wajah persegi panjang.",
+      "wardrobe": "Cangkang putih doff dengan aksen biru kehijauan dan stiker inventaris bertuliskan PIKO-01, tanpa merek nyata.",
+      "palette": [
+        "#F2F2EE",
+        "#2BB3A3",
+        "#1F2A33"
+      ],
+      "rig_spec": "Rig mekanis 14 bone: roda, badan, kepala putar, lengan teleskopik tiga segmen; ekspresi dari tekstur layar wajah yang diganti per frame.",
+      "facial_controls": [
+        "screen_eyes_flat",
+        "screen_eyes_squint",
+        "screen_eyes_happy",
+        "screen_eyebrow_raise"
+      ],
+      "biography_disclaimer": "PIKO adalah robot fiksi orisinal XDX Studio dan tidak meniru robot, rover, atau produk nyata mana pun."
+    }
+  ],
+  "required_assets": [
+    "airlock_door",
+    "barometer",
+    "boots",
+    "bungee_harness",
+    "calendar_strip",
+    "char_raka",
+    "co2_particles",
+    "comms_console",
+    "cosmic_ray_streaks",
+    "counter_display",
+    "day_counter",
+    "density_dots",
+    "digital_scale",
+    "dosimeter",
+    "duty_schedule",
+    "earth_clock",
+    "env_mars_habitat_airlock",
+    "env_mars_habitat_comms",
+    "env_mars_habitat_greenhouse",
+    "env_mars_habitat_gym",
+    "env_mars_habitat_interior",
+    "env_mars_surface_window",
+    "family_photo",
+    "femur_model",
+    "font_plus_jakarta_sans_v1",
+    "habitat_roof",
+    "helmet",
+    "helmet_lock",
+    "mars_gravity_label",
+    "mars_horizon",
+    "mars_regolith_floor",
+    "mars_soil_pot",
+    "mars_sol_clock",
+    "minute_counter",
+    "o2_bubbles",
+    "orbit_map",
+    "oxygen_generator_cutaway",
+    "percent_label",
+    "perchlorate_label",
+    "phone",
+    "potato_seed_bag",
+    "record_button",
+    "signal_pulse",
+    "small_oxygen_tank",
+    "soil_grains",
+    "sticker",
+    "stopwatch",
+    "tablet",
+    "thermometer",
+    "thin_atmosphere_layer",
+    "timeline_bar",
+    "treadmill",
+    "warning_lid",
+    "window"
+  ]
+}

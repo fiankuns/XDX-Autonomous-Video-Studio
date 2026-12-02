@@ -1,0 +1,1380 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "mars_100_hari",
+  "shots": [
+    {
+      "shot_id": "S001",
+      "frame_range": [
+        0,
+        63
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S001_01",
+          "start_frame": 0,
+          "end_frame": 63,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka melompat pelan dari ambang airlock, melayang terlalu tinggi dalam gravitasi Mars, dan helmnya membentur kusen pintu dengan getaran kecil.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_snappy_spring_pop",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S002",
+      "frame_range": [
+        63,
+        126
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S002_01",
+          "start_frame": 63,
+          "end_frame": 126,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka melompat pelan dari ambang airlock, melayang terlalu tinggi dalam gravitasi Mars, dan helmnya membentur kusen pintu dengan getaran kecil. Kamera beralih ke sudut close up menyoroti interaksi detail airlock_door, helmet.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S003",
+      "frame_range": [
+        126,
+        210
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S003_01",
+          "start_frame": 126,
+          "end_frame": 210,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka meringis, memegang helm, lalu menoleh curiga ke kusen pintu yang tampak tak bersalah.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S004",
+      "frame_range": [
+        210,
+        278
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S004_01",
+          "start_frame": 210,
+          "end_frame": 278,
+          "subject_id": "char_raka",
+          "concrete_action": "Kaki Raka naik ke timbangan; angka digital turun dari 70 menjadi 27 sementara label kecil Bumi dan Mars bergeser di samping layar.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S005",
+      "frame_range": [
+        278,
+        345
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S005_01",
+          "start_frame": 278,
+          "end_frame": 345,
+          "subject_id": "char_raka",
+          "concrete_action": "Kaki Raka naik ke timbangan; angka digital turun dari 70 menjadi 27 sementara label kecil Bumi dan Mars bergeser di samping layar. Kamera beralih ke sudut insert menyoroti interaksi detail digital_scale, boots.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S006",
+      "frame_range": [
+        345,
+        413
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S006_01",
+          "start_frame": 345,
+          "end_frame": 413,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mengangkat kedua tangan merayakan angka timbangan, PIKO berguling mendekat dan menempelkan stiker bertuliskan massa tetap di helm Raka.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S007",
+      "frame_range": [
+        413,
+        480
+      ],
+      "render_handles_head_tail": [
+        0,
+        6
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S007_01",
+          "start_frame": 413,
+          "end_frame": 480,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mengangkat kedua tangan merayakan angka timbangan, PIKO berguling mendekat dan menempelkan stiker bertuliskan massa tetap di helm Raka. Kamera beralih ke sudut insert menyoroti interaksi detail digital_scale, sticker.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S008",
+      "frame_range": [
+        480,
+        548
+      ],
+      "render_handles_head_tail": [
+        6,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S008_01",
+          "start_frame": 480,
+          "end_frame": 548,
+          "subject_id": "earth_clock",
+          "concrete_action": "Dua jam dinding berputar berdampingan; jarum jam Mars tertinggal lalu menambah 37 menit, dan penghitung di bawahnya naik dari 1 sol ke 100 sol dengan total jam bonus.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S009",
+      "frame_range": [
+        548,
+        615
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S009_01",
+          "start_frame": 548,
+          "end_frame": 615,
+          "subject_id": "earth_clock",
+          "concrete_action": "Dua jam dinding berputar berdampingan; jarum jam Mars tertinggal lalu menambah 37 menit, dan penghitung di bawahnya naik dari 1 sol ke 100 sol dengan total jam bonus. Kamera beralih ke sudut reaction menyoroti interaksi detail earth_clock, mars_sol_clock.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S010",
+      "frame_range": [
+        615,
+        683
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S010_01",
+          "start_frame": 615,
+          "end_frame": 683,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka tersenyum melihat jam bonus, lalu wajahnya turun saat PIKO menyodorkan tablet berisi jadwal piket yang memenuhi semua jam bonus itu.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S011",
+      "frame_range": [
+        683,
+        750
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S011_01",
+          "start_frame": 683,
+          "end_frame": 750,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka tersenyum melihat jam bonus, lalu wajahnya turun saat PIKO menyodorkan tablet berisi jadwal piket yang memenuhi semua jam bonus itu. Kamera beralih ke sudut reaction menyoroti interaksi detail tablet, duty_schedule.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S012",
+      "frame_range": [
+        750,
+        848
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S012_01",
+          "start_frame": 750,
+          "end_frame": 848,
+          "subject_id": "co2_particles",
+          "concrete_action": "Kamera menembus jendela ke potongan atmosfer Mars; partikel karbon dioksida melayang jarang, barometer menunjukkan kurang dari satu persen Bumi, dan termometer turun ke minus 65 derajat Celsius.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          24,
+          78
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S013",
+      "frame_range": [
+        848,
+        945
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S013_01",
+          "start_frame": 848,
+          "end_frame": 945,
+          "subject_id": "co2_particles",
+          "concrete_action": "Kamera menembus jendela ke potongan atmosfer Mars; partikel karbon dioksida melayang jarang, barometer menunjukkan kurang dari satu persen Bumi, dan termometer turun ke minus 65 derajat Celsius. Kamera beralih ke sudut medium menyoroti interaksi detail co2_particles, barometer.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          24,
+          78
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S014",
+      "frame_range": [
+        945,
+        1013
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S014_01",
+          "start_frame": 945,
+          "end_frame": 1013,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mengangkat ponsel dan mulai memutar kunci helm, lalu lengan teleskopik PIKO menjulur dan menahan tangannya.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S015",
+      "frame_range": [
+        1013,
+        1080
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S015_01",
+          "start_frame": 1013,
+          "end_frame": 1080,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mengangkat ponsel dan mulai memutar kunci helm, lalu lengan teleskopik PIKO menjulur dan menahan tangannya. Kamera beralih ke sudut medium menyoroti interaksi detail window, phone.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S016",
+      "frame_range": [
+        1080,
+        1174
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S016_01",
+          "start_frame": 1080,
+          "end_frame": 1174,
+          "subject_id": "cosmic_ray_streaks",
+          "concrete_action": "Garis-garis partikel radiasi meluncur dari langit hitam, menembus lapisan atmosfer tipis yang hampir transparan, lalu mengenai atap habitat.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          24,
+          78
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S017",
+      "frame_range": [
+        1174,
+        1267
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S017_01",
+          "start_frame": 1174,
+          "end_frame": 1267,
+          "subject_id": "cosmic_ray_streaks",
+          "concrete_action": "Garis-garis partikel radiasi meluncur dari langit hitam, menembus lapisan atmosfer tipis yang hampir transparan, lalu mengenai atap habitat. Kamera beralih ke sudut close up menyoroti interaksi detail cosmic_ray_streaks, thin_atmosphere_layer.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          24,
+          78
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S018",
+      "frame_range": [
+        1267,
+        1339
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S018_01",
+          "start_frame": 1267,
+          "end_frame": 1339,
+          "subject_id": "dosimeter",
+          "concrete_action": "Angka dosimeter di saku dada Raka naik 0,64 per hari sementara kalender di sampingnya bergulir dari hari 1 ke hari 100 hingga angka berhenti di 64.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S019",
+      "frame_range": [
+        1339,
+        1410
+      ],
+      "render_handles_head_tail": [
+        0,
+        6
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S019_01",
+          "start_frame": 1339,
+          "end_frame": 1410,
+          "subject_id": "dosimeter",
+          "concrete_action": "Angka dosimeter di saku dada Raka naik 0,64 per hari sementara kalender di sampingnya bergulir dari hari 1 ke hari 100 hingga angka berhenti di 64. Kamera beralih ke sudut close up menyoroti interaksi detail dosimeter, calendar_strip.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S020",
+      "frame_range": [
+        1410,
+        1492
+      ],
+      "render_handles_head_tail": [
+        6,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S020_01",
+          "start_frame": 1410,
+          "end_frame": 1492,
+          "subject_id": "femur_model",
+          "concrete_action": "Model tulang paha transparan berputar pelan; titik-titik kepadatan di dalamnya meredup satu demi satu sementara label 1 sampai 1,5 persen per bulan muncul di samping.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S021",
+      "frame_range": [
+        1492,
+        1574
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S021_01",
+          "start_frame": 1492,
+          "end_frame": 1574,
+          "subject_id": "femur_model",
+          "concrete_action": "Model tulang paha transparan berputar pelan; titik-titik kepadatan di dalamnya meredup satu demi satu sementara label 1 sampai 1,5 persen per bulan muncul di samping. Kamera beralih ke sudut insert menyoroti interaksi detail femur_model, density_dots.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S022",
+      "frame_range": [
+        1574,
+        1672
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S022_01",
+          "start_frame": 1574,
+          "end_frame": 1672,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka berlari di treadmill dengan tali elastis di pinggang, PIKO berdiri di samping memegang stopwatch dengan lengan teleskopiknya.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          24,
+          78
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S023",
+      "frame_range": [
+        1672,
+        1770
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S023_01",
+          "start_frame": 1672,
+          "end_frame": 1770,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka berlari di treadmill dengan tali elastis di pinggang, PIKO berdiri di samping memegang stopwatch dengan lengan teleskopiknya. Kamera beralih ke sudut insert menyoroti interaksi detail treadmill, bungee_harness.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          24,
+          78
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S024",
+      "frame_range": [
+        1770,
+        1857
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S024_01",
+          "start_frame": 1770,
+          "end_frame": 1857,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mengangkat bibit kentang di atas pot berisi tanah merah, lalu PIKO menyelipkan lengannya dan menutup pot dengan tutup bertanda peringatan.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S025",
+      "frame_range": [
+        1857,
+        1944
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S025_01",
+          "start_frame": 1857,
+          "end_frame": 1944,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mengangkat bibit kentang di atas pot berisi tanah merah, lalu PIKO menyelipkan lengannya dan menutup pot dengan tutup bertanda peringatan. Kamera beralih ke sudut reaction menyoroti interaksi detail potato_seed_bag, mars_soil_pot.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S026",
+      "frame_range": [
+        1944,
+        2022
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S026_01",
+          "start_frame": 1944,
+          "end_frame": 2022,
+          "subject_id": "soil_grains",
+          "concrete_action": "Kamera memperbesar butiran tanah merah; sebagian butir berkedip kuning dengan label perklorat dan simbol reaktif.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S027",
+      "frame_range": [
+        2022,
+        2100
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S027_01",
+          "start_frame": 2022,
+          "end_frame": 2100,
+          "subject_id": "soil_grains",
+          "concrete_action": "Kamera memperbesar butiran tanah merah; sebagian butir berkedip kuning dengan label perklorat dan simbol reaktif. Kamera beralih ke sudut reaction menyoroti interaksi detail soil_grains, perchlorate_label.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S028",
+      "frame_range": [
+        2100,
+        2183
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S028_01",
+          "start_frame": 2100,
+          "end_frame": 2183,
+          "subject_id": "oxygen_generator_cutaway",
+          "concrete_action": "Potongan mesin kotak orisinal menarik partikel karbon dioksida dari udara Mars dan mengeluarkan gelembung oksigen biru yang terkumpul menjadi angka 122 gram.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S029",
+      "frame_range": [
+        2183,
+        2265
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S029_01",
+          "start_frame": 2183,
+          "end_frame": 2265,
+          "subject_id": "oxygen_generator_cutaway",
+          "concrete_action": "Potongan mesin kotak orisinal menarik partikel karbon dioksida dari udara Mars dan mengeluarkan gelembung oksigen biru yang terkumpul menjadi angka 122 gram. Kamera beralih ke sudut medium menyoroti interaksi detail oxygen_generator_cutaway, co2_particles.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S030",
+      "frame_range": [
+        2265,
+        2333
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S030_01",
+          "start_frame": 2265,
+          "end_frame": 2333,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka menatap tabung oksigen kecil seukuran anjing kecil, menghitung dengan jari, lalu membentangkan tangan lebar-lebar.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S031",
+      "frame_range": [
+        2333,
+        2400
+      ],
+      "render_handles_head_tail": [
+        0,
+        12
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S031_01",
+          "start_frame": 2333,
+          "end_frame": 2400,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka menatap tabung oksigen kecil seukuran anjing kecil, menghitung dengan jari, lalu membentangkan tangan lebar-lebar. Kamera beralih ke sudut medium menyoroti interaksi detail small_oxygen_tank.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S032",
+      "frame_range": [
+        2400,
+        2479
+      ],
+      "render_handles_head_tail": [
+        12,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S032_01",
+          "start_frame": 2400,
+          "end_frame": 2479,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka duduk di depan konsol komunikasi, menekan tombol rekam, dan melambaikan tangan pelan ke layar kecil.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S033",
+      "frame_range": [
+        2479,
+        2557
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S033_01",
+          "start_frame": 2479,
+          "end_frame": 2557,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka duduk di depan konsol komunikasi, menekan tombol rekam, dan melambaikan tangan pelan ke layar kecil. Kamera beralih ke sudut close up menyoroti interaksi detail comms_console, record_button.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S034",
+      "frame_range": [
+        2557,
+        2644
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S034_01",
+          "start_frame": 2557,
+          "end_frame": 2644,
+          "subject_id": "orbit_map",
+          "concrete_action": "Titik cahaya pesan merambat dari Mars ke Bumi di peta orbit sementara penghitung menit naik, lalu titik balasan merambat kembali hingga total hampir 45 menit.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S035",
+      "frame_range": [
+        2644,
+        2730
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S035_01",
+          "start_frame": 2644,
+          "end_frame": 2730,
+          "subject_id": "orbit_map",
+          "concrete_action": "Titik cahaya pesan merambat dari Mars ke Bumi di peta orbit sementara penghitung menit naik, lalu titik balasan merambat kembali hingga total hampir 45 menit. Kamera beralih ke sudut close up menyoroti interaksi detail orbit_map, signal_pulse.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S036",
+      "frame_range": [
+        2730,
+        2791
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S036_01",
+          "start_frame": 2730,
+          "end_frame": 2791,
+          "subject_id": "day_counter",
+          "concrete_action": "Penghitung hari di dinding habitat berganti dari 99 ke 100, di bawahnya muncul garis waktu 378 hari yang menunjukkan 100 hari baru sebagian kecil.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S037",
+      "frame_range": [
+        2791,
+        2852
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S037_01",
+          "start_frame": 2791,
+          "end_frame": 2852,
+          "subject_id": "day_counter",
+          "concrete_action": "Penghitung hari di dinding habitat berganti dari 99 ke 100, di bawahnya muncul garis waktu 378 hari yang menunjukkan 100 hari baru sebagian kecil. Kamera beralih ke sudut insert menyoroti interaksi detail day_counter, timeline_bar.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [],
+        "body_preset": null,
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S038",
+      "frame_range": [
+        2852,
+        2926
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S038_01",
+          "start_frame": 2852,
+          "end_frame": 2926,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mendekati kusen airlock yang sama, menunduk dengan mulus tanpa membentur, lalu menoleh dan mengedipkan mata ke PIKO yang mengangkat lengan memberi jempol.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "offscreen_vo"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    },
+    {
+      "shot_id": "S039",
+      "frame_range": [
+        2926,
+        3000
+      ],
+      "render_handles_head_tail": [
+        0,
+        0
+      ],
+      "action_events": [
+        {
+          "event_id": "ACT_S039_01",
+          "start_frame": 2926,
+          "end_frame": 3000,
+          "subject_id": "char_raka",
+          "concrete_action": "Raka mendekati kusen airlock yang sama, menunduk dengan mulus tanpa membentur, lalu menoleh dan mengedipkan mata ke PIKO yang mengangkat lengan memberi jempol. Kamera beralih ke sudut insert menyoroti interaksi detail airlock_door, helmet.",
+          "ik_or_contact": "ik_foot_and_prop_contact_locked"
+        }
+      ],
+      "character_motion": {
+        "character_ids": [
+          "char_raka"
+        ],
+        "body_preset": "anim_explainer_gesture_present",
+        "anticipation_frames": 6,
+        "follow_through_frames": 8,
+        "ik_foot_plant": true,
+        "blink_frames_local": [
+          20
+        ],
+        "lip_sync_mode": "rhubarb_viseme_required"
+      },
+      "camera_motion_curve": "mot_cinematic_ease_inout",
+      "deterministic_time_source": "frame_over_fps"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": "3.4.0",
+  "caption_preset_id": "cap_xdx_bold_stroke_9x16",
+  "audio_master_preset_id": "aud_master_vo_indonesia_15lufs",
+  "sample_rate_hz": 48000,
+  "target_lufs": -15.0,
+  "true_peak_dbtp": -1.0,
+  "asr_backends_detected": {
+    "whisper_cpp_binary": null,
+    "faster_whisper_python": false,
+    "whisperx_binary": null,
+    "any_asr_ready": false
+  },
+  "cues": [
+    {
+      "cue_id": "CAP_001",
+      "shot_id": "S001",
+      "start_s": 0.0,
+      "end_s": 3.231,
+      "text": "Hari pertama di Mars, badan terasa",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_002",
+      "shot_id": "S001",
+      "start_s": 3.231,
+      "end_s": 6.462,
+      "text": "enteng. Gravitasinya cuma sekitar 38 persen",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_003",
+      "shot_id": "S001",
+      "start_s": 6.462,
+      "end_s": 7.0,
+      "text": "Bumi.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_004",
+      "shot_id": "S004",
+      "start_s": 7.0,
+      "end_s": 10.176,
+      "text": "Berat 70 kilo, di sini timbangan",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_005",
+      "shot_id": "S004",
+      "start_s": 10.176,
+      "end_s": 13.353,
+      "text": "menunjuk sekitar 27. Lalu, seratus hari",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_006",
+      "shot_id": "S004",
+      "start_s": 13.353,
+      "end_s": 16.0,
+      "text": "di Mars, tubuhmu jadi apa?",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_007",
+      "shot_id": "S008",
+      "start_s": 16.0,
+      "end_s": 19.176,
+      "text": "Satu hari Mars, namanya sol, lamanya",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_008",
+      "shot_id": "S008",
+      "start_s": 19.176,
+      "end_s": 22.353,
+      "text": "24 jam 37 menit. Seratus sol,",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_009",
+      "shot_id": "S008",
+      "start_s": 22.353,
+      "end_s": 25.0,
+      "text": "bonus lebih dari 60 jam.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_010",
+      "shot_id": "S012",
+      "start_s": 25.0,
+      "end_s": 28.667,
+      "text": "Udara di luar hampir semuanya karbon",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_011",
+      "shot_id": "S012",
+      "start_s": 28.667,
+      "end_s": 32.333,
+      "text": "dioksida, tekanannya kurang dari satu persen",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_012",
+      "shot_id": "S012",
+      "start_s": 32.333,
+      "end_s": 36.0,
+      "text": "Bumi, suhunya rata-rata minus 65 derajat.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_013",
+      "shot_id": "S016",
+      "start_s": 36.0,
+      "end_s": 39.667,
+      "text": "Bahaya yang tak terlihat: radiasi. Robot",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_014",
+      "shot_id": "S016",
+      "start_s": 39.667,
+      "end_s": 43.333,
+      "text": "Curiosity mencatat sekitar 0,64 milisievert per",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_015",
+      "shot_id": "S016",
+      "start_s": 43.333,
+      "end_s": 47.0,
+      "text": "hari. Seratus hari, kira-kira 64 milisievert.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_016",
+      "shot_id": "S020",
+      "start_s": 47.0,
+      "end_s": 50.429,
+      "text": "Di luar angkasa, tulang astronot menipis",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_017",
+      "shot_id": "S020",
+      "start_s": 50.429,
+      "end_s": 53.857,
+      "text": "1 sampai 1,5 persen per bulan.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_018",
+      "shot_id": "S020",
+      "start_s": 53.857,
+      "end_s": 57.286,
+      "text": "Efek gravitasi Mars belum pernah diukur,",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_019",
+      "shot_id": "S020",
+      "start_s": 57.286,
+      "end_s": 59.0,
+      "text": "jadi olahraga wajib.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_020",
+      "shot_id": "S024",
+      "start_s": 59.0,
+      "end_s": 63.125,
+      "text": "Wahana Phoenix menemukan perklorat, senyawa sangat",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_021",
+      "shot_id": "S024",
+      "start_s": 63.125,
+      "end_s": 67.25,
+      "text": "reaktif, di tanah Mars. Tanahnya tidak",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_022",
+      "shot_id": "S024",
+      "start_s": 67.25,
+      "end_s": 70.0,
+      "text": "bisa langsung dipakai bertani.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_023",
+      "shot_id": "S028",
+      "start_s": 70.0,
+      "end_s": 73.158,
+      "text": "Kabar baiknya, alat MOXIE membuat 122",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_024",
+      "shot_id": "S028",
+      "start_s": 73.158,
+      "end_s": 76.316,
+      "text": "gram oksigen dari udara Mars. Itu",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_025",
+      "shot_id": "S028",
+      "start_s": 76.316,
+      "end_s": 79.474,
+      "text": "kira-kira napas anjing kecil selama 10",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_026",
+      "shot_id": "S028",
+      "start_s": 79.474,
+      "end_s": 80.0,
+      "text": "jam.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_027",
+      "shot_id": "S032",
+      "start_s": 80.0,
+      "end_s": 83.143,
+      "text": "Yang paling berat: rindu. Pesan ke",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_028",
+      "shot_id": "S032",
+      "start_s": 83.143,
+      "end_s": 86.286,
+      "text": "Bumi butuh 3 sampai 22 menit",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_029",
+      "shot_id": "S032",
+      "start_s": 86.286,
+      "end_s": 89.429,
+      "text": "sekali jalan. Balasan bisa datang hampir",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_030",
+      "shot_id": "S032",
+      "start_s": 89.429,
+      "end_s": 91.0,
+      "text": "45 menit kemudian.",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_031",
+      "shot_id": "S036",
+      "start_s": 91.0,
+      "end_s": 94.857,
+      "text": "Relawan NASA pernah tinggal 378 hari",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_032",
+      "shot_id": "S036",
+      "start_s": 94.857,
+      "end_s": 98.714,
+      "text": "di habitat tiruan Mars. Seratus hari?",
+      "alignment_source": "script_estimated_pre_tts"
+    },
+    {
+      "cue_id": "CAP_033",
+      "shot_id": "S036",
+      "start_s": 98.714,
+      "end_s": 100.0,
+      "text": "Baru pemanasan.",
+      "alignment_source": "script_estimated_pre_tts"
+    }
+  ],
+  "srt_preview": "1\n00:00:00,000 --> 00:00:03,231\nHari pertama di Mars, badan terasa\n\n2\n00:00:03,231 --> 00:00:06,462\nenteng. Gravitasinya cuma sekitar 38 persen\n\n3\n00:00:06,462 --> 00:00:07,000\nBumi.\n\n4\n00:00:07,000 --> 00:00:10,176\nBerat 70 kilo, di sini timbangan\n\n5\n00:00:10,176 --> 00:00:13,353\nmenunjuk sekitar 27. Lalu, seratus hari\n\n6\n00:00:13,353 --> 00:00:16,000\ndi Mars, tubuhmu jadi apa?\n\n7\n00:00:16,000 --> 00:00:19,176\nSatu hari Mars, namanya sol, lamanya\n\n8\n00:00:19,176 --> 00:00:22,353\n24 jam 37 menit. Seratus sol,\n\n9\n00:00:22,353 --> 00:00:25,000\nbonus lebih dari 60 jam.\n\n10\n00:00:25,000 --> 00:00:28,667\nUdara di luar hampir semuanya karbon\n\n11\n00:00:28,667 --> 00:00:32,333\ndioksida, tekanannya kurang dari satu persen\n\n12\n00:00:32,333 --> 00:00:36,000\nBumi, suhunya rata-rata minus 65 derajat.\n\n13\n00:00:36,000 --> 00:00:39,667\nBahaya yang tak terlihat: radiasi. Robot\n\n14\n00:00:39,667 --> 00:00:43,333\nCuriosity mencatat sekitar 0,64 milisievert per\n\n15\n00:00:43,333 --> 00:00:47,000\nhari. Seratus hari, kira-kira 64 milisievert.\n\n16\n00:00:47,000 --> 00:00:50,429\nDi luar angkasa, tulang astronot menipis\n\n17\n00:00:50,429 --> 00:00:53,857\n1 sampai 1,5 persen per bulan.\n\n18\n00:00:53,857 --> 00:00:57,286\nEfek gravitasi Mars belum pernah diukur,\n\n19\n00:00:57,286 --> 00:00:59,000\njadi olahraga wajib.\n\n20\n00:00:59,000 --> 00:01:03,125\nWahana Phoenix menemukan perklorat, senyawa sangat\n\n21\n00:01:03,125 --> 00:01:07,250\nreaktif, di tanah Mars. Tanahnya tidak\n\n22\n00:01:07,250 --> 00:01:10,000\nbisa langsung dipakai bertani.\n\n23\n00:01:10,000 --> 00:01:13,158\nKabar baiknya, alat MOXIE membuat 122\n\n24\n00:01:13,158 --> 00:01:16,316\ngram oksigen dari udara Mars. Itu\n\n25\n00:01:16,316 --> 00:01:19,474\nkira-kira napas anjing kecil selama 10\n\n26\n00:01:19,474 --> 00:01:20,000\njam.\n\n27\n00:01:20,000 --> 00:01:23,143\nYang paling berat: rindu. Pesan ke\n\n28\n00:01:23,143 --> 00:01:26,286\nBumi butuh 3 sampai 22 menit\n\n29\n00:01:26,286 --> 00:01:29,429\nsekali jalan. Balasan bisa datang hampir\n\n30\n00:01:29,429 --> 00:01:31,000\n45 menit kemudian.\n\n31\n00:01:31,000 --> 00:01:34,857\nRelawan NASA pernah tinggal 378 hari\n\n32\n00:01:34,857 --> 00:01:38,714\ndi habitat tiruan Mars. Seratus hari?\n\n33\n00:01:38,714 --> 00:01:40,000\nBaru pemanasan.\n"
+}
