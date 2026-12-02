@@ -59,10 +59,21 @@ r.resolution_percentage = 100
 r.fps = 30
 scene.frame_start = 0
 scene.frame_end = 62
-try:
-    scene.view_settings.view_transform = "AgX"
-except TypeError:
-    scene.view_settings.view_transform = "Filmic"
-scene.view_settings.look = "None"
+# Colour pipeline validated on device (option-2 test v2): AgX + Punchy look, +0.15 EV, emissives at 3.0
+vs = scene.view_settings
+vs.view_transform = "AgX"
+for lk in ("AgX - Punchy", "Punchy", "None"):
+    try:
+        vs.look = lk
+        break
+    except TypeError:
+        pass
+vs.exposure = 0.15
+for nm in ("MAT_BumpSpark", "MAT_DoorLamp", "MAT_Piko_EyeGlow"):
+    bpy.data.materials[nm].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
+ims = scene.render.image_settings
+if hasattr(ims, "media_type"):
+    ims.media_type = "IMAGE"  # Blender 5.x: required before choosing PNG/JPEG
+ims.file_format = "PNG"
 
 print("XDX_04_S001_OK", r.engine, scene.camera.name)
