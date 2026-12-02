@@ -1,0 +1,87 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "mars_100_hari",
+  "package_version": "v1",
+  "status": "WAITING_APPROVAL",
+  "package_digest": "9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e",
+  "mandatory_13_items": {
+    "01_topic_and_concept": {
+      "present": true,
+      "artifact_file": "blueprint.md",
+      "summary": "100 Hari di Mars: Apa yang Terjadi pada Tubuh dan Hidup Manusia? (edukasi, explainer)"
+    },
+    "02_research_results": {
+      "present": true,
+      "artifact_file": "research.md",
+      "summary": "9 klaim terverifikasi sumber primer/institusional"
+    },
+    "03_full_script": {
+      "present": true,
+      "artifact_file": "script.md",
+      "summary": "10 beat naskah natural siap dibacakan"
+    },
+    "04_narration_and_dialogue": {
+      "present": true,
+      "artifact_file": "narration_dialogue.json",
+      "summary": "10 VO & 11 dialog (142.8 WPM)"
+    },
+    "05_clip_by_clip_storyboard": {
+      "present": true,
+      "artifact_file": "storyboard.json",
+      "summary": "4 seq / 9 scene / 10 beat / 39 shot"
+    },
+    "06_shot_timestamps_and_durations": {
+      "present": true,
+      "artifact_file": "storyboard.json",
+      "summary": "3000 frame (100.0s @ 30fps, semua shot <= 10s)"
+    },
+    "07_camera_framing_cutaway_transitions": {
+      "present": true,
+      "artifact_file": "storyboard.json",
+      "summary": "Kamera 36mm, cutaway bukti, dan handle transisi eksplisit"
+    },
+    "08_complete_asset_list": {
+      "present": true,
+      "artifact_file": "asset_manifest.json",
+      "summary": "54 kebutuhan aset semantik"
+    },
+    "09_character_designs": {
+      "present": true,
+      "artifact_file": "character_bible.md",
+      "summary": "2 karakter orisinal lengkap"
+    },
+    "10_motion_plan": {
+      "present": true,
+      "artifact_file": "motion_plan.json",
+      "summary": "39 rencana gerak shot & kontak IK"
+    },
+    "11_caption_and_audio_plan": {
+      "present": true,
+      "artifact_file": "caption_audio_plan.json",
+      "summary": "33 cue subtitle & mastering -15 LUFS"
+    },
+    "12_engine_selection_per_shot": {
+      "present": true,
+      "artifact_file": "engine_plan.json",
+      "summary": "Routing hybrid (blender, threejs, remotion, rea_video, ffmpeg)"
+    },
+    "13_hybrid_execution_plan": {
+      "present": true,
+      "artifact_file": "execution_plan.md",
+      "summary": "Urutan kompilasi Blender MCP, Three.js, Remotion, dan FFmpeg"
+    }
+  },
+  "required_files_sha256": {
+    "blueprint.md": "484aa53b245c23dd693f1cc02c6200ea640c207e8e52f6476005b029360872cf",
+    "script.md": "8376ab0b07bfde3c6b9e57f65983513a256b0b01a2137f0fd67b703cf87bc6de",
+    "storyboard.json": "4b583f251e9a944502b6ee91c7a15df26a8d722cfa7016d1db7a67bcc2e9a4c2",
+    "asset_manifest.json": "ecce4a1ff4e05bfcaa76d71822a2f7f0022d5c1e8c7c87a69f7c7294466a888d",
+    "character_bible.md": "4542bcfd2f0807ed981e42b8f095344acc8aaae8a0cd5fa65dff3c5dad130dee",
+    "motion_plan.json": "ef153d2acc5827cd7cca16a270b5076d2ccb2e5c22c50c78f3a69c75d301d2dd",
+    "execution_plan.md": "3e85eebca22c18fa16267d4ef13240f81946fdee73807a8d156582d4144ef432",
+    "production_config.json": "90bf7f3f00499f5f65f2e3150f0345724751b6bfc68c4dff3f61fc2ba6810dcb",
+    "engine_plan.json": "b2ee07eeb5d89abce5747b418d88e09821edbcce88df7f98ee07f2e93c2d1902",
+    "research.md": "3c7580fab21ede6f90e66208b5dafa3dafdcabd6e5f2f590dc1334a26ff8776b",
+    "reference_analysis.md": "bced1174aa977110076e145b72c3201ad6ed33ac73d0cba2fc0dd9d051e215c8"
+  }
+}

@@ -1,0 +1,895 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "mars_100_hari",
+  "master_compositor": "remotion",
+  "encoding_validator": "ffmpeg",
+  "reference_qc_engine": "rea_video",
+  "fps": 30,
+  "resolution": {
+    "width": 1080,
+    "height": 1920,
+    "pixel_format": "yuv420p"
+  },
+  "color_management": {
+    "working_space": "Linear Rec.709",
+    "view_transform": "ACESFilmic",
+    "delivery_space": "sRGB / Rec.709",
+    "alpha_interchange": "PNG RGBA 16-bit/8-bit"
+  },
+  "engines_used": [
+    "blender",
+    "threejs",
+    "remotion",
+    "rea_video",
+    "ffmpeg"
+  ],
+  "omitted_engines_rationale": {},
+  "shot_routing": [
+    {
+      "shot_id": "S001",
+      "start_frame": 0,
+      "end_frame": 63,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202601,
+      "inputs": [
+        "char_raka",
+        "airlock_door",
+        "helmet",
+        "mars_regolith_floor",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 63
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S002",
+      "start_frame": 63,
+      "end_frame": 126,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202602,
+      "inputs": [
+        "char_raka",
+        "airlock_door",
+        "helmet",
+        "mars_regolith_floor",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 63
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S003",
+      "start_frame": 126,
+      "end_frame": 210,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202603,
+      "inputs": [
+        "char_raka",
+        "helmet",
+        "airlock_door",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 84
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S004",
+      "start_frame": 210,
+      "end_frame": 278,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202604,
+      "inputs": [
+        "char_raka",
+        "digital_scale",
+        "boots",
+        "mars_gravity_label",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 68
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S005",
+      "start_frame": 278,
+      "end_frame": 345,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202605,
+      "inputs": [
+        "char_raka",
+        "digital_scale",
+        "boots",
+        "mars_gravity_label",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 67
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S006",
+      "start_frame": 345,
+      "end_frame": 413,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202606,
+      "inputs": [
+        "char_raka",
+        "digital_scale",
+        "sticker",
+        "helmet",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 68
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S007",
+      "start_frame": 413,
+      "end_frame": 480,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202607,
+      "inputs": [
+        "char_raka",
+        "digital_scale",
+        "sticker",
+        "helmet",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 73
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S008",
+      "start_frame": 480,
+      "end_frame": 548,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (earth_clock, mars_sol_clock) berbasis frame/fps.",
+      "deterministic_seed": 202608,
+      "inputs": [
+        "earth_clock",
+        "mars_sol_clock",
+        "counter_display",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 74
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S009",
+      "start_frame": 548,
+      "end_frame": 615,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (earth_clock, mars_sol_clock) berbasis frame/fps.",
+      "deterministic_seed": 202609,
+      "inputs": [
+        "earth_clock",
+        "mars_sol_clock",
+        "counter_display",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 67
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S010",
+      "start_frame": 615,
+      "end_frame": 683,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202610,
+      "inputs": [
+        "char_raka",
+        "tablet",
+        "duty_schedule",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 68
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S011",
+      "start_frame": 683,
+      "end_frame": 750,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202611,
+      "inputs": [
+        "char_raka",
+        "tablet",
+        "duty_schedule",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 67
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S012",
+      "start_frame": 750,
+      "end_frame": 848,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (co2_particles, barometer) berbasis frame/fps.",
+      "deterministic_seed": 202612,
+      "inputs": [
+        "co2_particles",
+        "barometer",
+        "thermometer",
+        "mars_horizon",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 98
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S013",
+      "start_frame": 848,
+      "end_frame": 945,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (co2_particles, barometer) berbasis frame/fps.",
+      "deterministic_seed": 202613,
+      "inputs": [
+        "co2_particles",
+        "barometer",
+        "thermometer",
+        "mars_horizon",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 97
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S014",
+      "start_frame": 945,
+      "end_frame": 1013,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202614,
+      "inputs": [
+        "char_raka",
+        "window",
+        "phone",
+        "helmet_lock",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 68
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S015",
+      "start_frame": 1013,
+      "end_frame": 1080,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202615,
+      "inputs": [
+        "char_raka",
+        "window",
+        "phone",
+        "helmet_lock",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 67
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S016",
+      "start_frame": 1080,
+      "end_frame": 1174,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (cosmic_ray_streaks, thin_atmosphere_layer) berbasis frame/fps.",
+      "deterministic_seed": 202616,
+      "inputs": [
+        "cosmic_ray_streaks",
+        "thin_atmosphere_layer",
+        "habitat_roof",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 94
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S017",
+      "start_frame": 1174,
+      "end_frame": 1267,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (cosmic_ray_streaks, thin_atmosphere_layer) berbasis frame/fps.",
+      "deterministic_seed": 202617,
+      "inputs": [
+        "cosmic_ray_streaks",
+        "thin_atmosphere_layer",
+        "habitat_roof",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 93
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S018",
+      "start_frame": 1267,
+      "end_frame": 1339,
+      "primary_engine": "remotion",
+      "overlay_engine": "remotion",
+      "rationale": "Grafis data perbandingan & kartu lini masa deterministik langsung pada timeline utama.",
+      "deterministic_seed": 202618,
+      "inputs": [
+        "dosimeter",
+        "calendar_strip",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "remotion_sequence",
+        "has_alpha": false,
+        "frame_count": 72
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S019",
+      "start_frame": 1339,
+      "end_frame": 1410,
+      "primary_engine": "remotion",
+      "overlay_engine": "remotion",
+      "rationale": "Grafis data perbandingan & kartu lini masa deterministik langsung pada timeline utama.",
+      "deterministic_seed": 202619,
+      "inputs": [
+        "dosimeter",
+        "calendar_strip",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "remotion_sequence",
+        "has_alpha": false,
+        "frame_count": 77
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S020",
+      "start_frame": 1410,
+      "end_frame": 1492,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (femur_model, density_dots) berbasis frame/fps.",
+      "deterministic_seed": 202620,
+      "inputs": [
+        "femur_model",
+        "density_dots",
+        "percent_label",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 88
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S021",
+      "start_frame": 1492,
+      "end_frame": 1574,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (femur_model, density_dots) berbasis frame/fps.",
+      "deterministic_seed": 202621,
+      "inputs": [
+        "femur_model",
+        "density_dots",
+        "percent_label",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 82
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S022",
+      "start_frame": 1574,
+      "end_frame": 1672,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202622,
+      "inputs": [
+        "char_raka",
+        "treadmill",
+        "bungee_harness",
+        "stopwatch",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 98
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S023",
+      "start_frame": 1672,
+      "end_frame": 1770,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202623,
+      "inputs": [
+        "char_raka",
+        "treadmill",
+        "bungee_harness",
+        "stopwatch",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 98
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S024",
+      "start_frame": 1770,
+      "end_frame": 1857,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202624,
+      "inputs": [
+        "char_raka",
+        "potato_seed_bag",
+        "mars_soil_pot",
+        "warning_lid",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 87
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S025",
+      "start_frame": 1857,
+      "end_frame": 1944,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202625,
+      "inputs": [
+        "char_raka",
+        "potato_seed_bag",
+        "mars_soil_pot",
+        "warning_lid",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 87
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S026",
+      "start_frame": 1944,
+      "end_frame": 2022,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (soil_grains, perchlorate_label) berbasis frame/fps.",
+      "deterministic_seed": 202626,
+      "inputs": [
+        "soil_grains",
+        "perchlorate_label",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 78
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S027",
+      "start_frame": 2022,
+      "end_frame": 2100,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (soil_grains, perchlorate_label) berbasis frame/fps.",
+      "deterministic_seed": 202627,
+      "inputs": [
+        "soil_grains",
+        "perchlorate_label",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 78
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S028",
+      "start_frame": 2100,
+      "end_frame": 2183,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (oxygen_generator_cutaway, co2_particles) berbasis frame/fps.",
+      "deterministic_seed": 202628,
+      "inputs": [
+        "oxygen_generator_cutaway",
+        "co2_particles",
+        "o2_bubbles",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 83
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S029",
+      "start_frame": 2183,
+      "end_frame": 2265,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (oxygen_generator_cutaway, co2_particles) berbasis frame/fps.",
+      "deterministic_seed": 202629,
+      "inputs": [
+        "oxygen_generator_cutaway",
+        "co2_particles",
+        "o2_bubbles",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 82
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S030",
+      "start_frame": 2265,
+      "end_frame": 2333,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202630,
+      "inputs": [
+        "char_raka",
+        "small_oxygen_tank",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 68
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S031",
+      "start_frame": 2333,
+      "end_frame": 2400,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202631,
+      "inputs": [
+        "char_raka",
+        "small_oxygen_tank",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 79
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S032",
+      "start_frame": 2400,
+      "end_frame": 2479,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202632,
+      "inputs": [
+        "char_raka",
+        "comms_console",
+        "record_button",
+        "family_photo",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 91
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S033",
+      "start_frame": 2479,
+      "end_frame": 2557,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202633,
+      "inputs": [
+        "char_raka",
+        "comms_console",
+        "record_button",
+        "family_photo",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 78
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S034",
+      "start_frame": 2557,
+      "end_frame": 2644,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (orbit_map, signal_pulse) berbasis frame/fps.",
+      "deterministic_seed": 202634,
+      "inputs": [
+        "orbit_map",
+        "signal_pulse",
+        "minute_counter",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 87
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S035",
+      "start_frame": 2644,
+      "end_frame": 2730,
+      "primary_engine": "threejs",
+      "overlay_engine": "remotion",
+      "rationale": "Visualisasi mekanisme/properti 3D deterministik (orbit_map, signal_pulse) berbasis frame/fps.",
+      "deterministic_seed": 202635,
+      "inputs": [
+        "orbit_map",
+        "signal_pulse",
+        "minute_counter",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 86
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S036",
+      "start_frame": 2730,
+      "end_frame": 2791,
+      "primary_engine": "remotion",
+      "overlay_engine": "remotion",
+      "rationale": "Grafis data perbandingan & kartu lini masa deterministik langsung pada timeline utama.",
+      "deterministic_seed": 202636,
+      "inputs": [
+        "day_counter",
+        "timeline_bar",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "remotion_sequence",
+        "has_alpha": false,
+        "frame_count": 61
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S037",
+      "start_frame": 2791,
+      "end_frame": 2852,
+      "primary_engine": "remotion",
+      "overlay_engine": "remotion",
+      "rationale": "Grafis data perbandingan & kartu lini masa deterministik langsung pada timeline utama.",
+      "deterministic_seed": 202637,
+      "inputs": [
+        "day_counter",
+        "timeline_bar",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "remotion_sequence",
+        "has_alpha": false,
+        "frame_count": 61
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S038",
+      "start_frame": 2852,
+      "end_frame": 2926,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202638,
+      "inputs": [
+        "char_raka",
+        "airlock_door",
+        "helmet",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 74
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    },
+    {
+      "shot_id": "S039",
+      "start_frame": 2926,
+      "end_frame": 3000,
+      "primary_engine": "blender",
+      "overlay_engine": "remotion",
+      "rationale": "Acting karakter diorama (char_raka) & pencahayaan ruang via XDX Blender Studio MCP.",
+      "deterministic_seed": 202639,
+      "inputs": [
+        "char_raka",
+        "airlock_door",
+        "helmet",
+        "font_plus_jakarta_sans_v1"
+      ],
+      "output_contract": {
+        "format": "png_sequence",
+        "has_alpha": false,
+        "frame_count": 74
+      },
+      "style_consistency_notes": "ACESFilmic + sRGB, roughness 0.30-0.88, 36mm sensor matched.",
+      "proposed_fallback": "Requires explicit user re-approval if primary engine is blocked; no silent substitution."
+    }
+  ]
+}

@@ -1,0 +1,667 @@
+{
+  "schema_version": "3.4.0",
+  "project_id": "mars_100_hari",
+  "topic_title": "100 Hari di Mars: Apa yang Terjadi pada Tubuh dan Hidup Manusia?",
+  "genres": [
+    "edukasi",
+    "explainer"
+  ],
+  "reference_ids": [
+    "REF-002"
+  ],
+  "target_duration_s": 100,
+  "topic_research": {
+    "epistemic_mode": "factual_verified",
+    "research_status": "VERIFIED_COMPLETE",
+    "summary": "Manusia yang tinggal 100 hari di permukaan Mars menghadapi gravitasi sekitar 38 persen Bumi, hari (sol) yang 37 menit lebih panjang, udara tipis yang hampir seluruhnya karbon dioksida, suhu rata-rata sekitar minus 65 derajat Celsius, dosis radiasi permukaan sekitar 0,64 mSv per hari, risiko pengeroposan tulang, tanah yang mengandung perklorat, jeda komunikasi 3 sampai 22 menit sekali jalan, serta tekanan isolasi. Teknologi seperti MOXIE dan simulasi habitat CHAPEA menunjukkan sebagian masalah itu sedang diuji. Efek gravitasi parsial Mars pada tulang manusia belum pernah diukur langsung; narasi menyatakannya secara eksplisit.",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "statement": "Gravitasi permukaan rata-rata Mars 3,73 m/s2 atau sekitar 0,38 kali gravitasi Bumi; tekanan permukaan sekitar 6,36 milibar dan atmosfernya sekitar 95 persen karbon dioksida.",
+        "epistemic_status": "verified_fact",
+        "source_title": "NASA NSSDC Mars Fact Sheet",
+        "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+        "publication_year": 2025
+      },
+      {
+        "claim_id": "CLM_02",
+        "statement": "Satu hari Mars atau sol berlangsung sekitar 24 jam 37 menit.",
+        "epistemic_status": "verified_fact",
+        "source_title": "ESA Mars Express: Facts about Mars",
+        "source_url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Facts_about_Mars",
+        "publication_year": null
+      },
+      {
+        "claim_id": "CLM_03",
+        "statement": "Suhu rata-rata Mars sekitar minus 85 derajat Fahrenheit atau sekitar minus 65 derajat Celsius.",
+        "epistemic_status": "verified_fact",
+        "source_title": "NASA Space Place: All About Mars",
+        "source_url": "https://spaceplace.nasa.gov/all-about-mars/en/",
+        "publication_year": null
+      },
+      {
+        "claim_id": "CLM_04",
+        "statement": "Instrumen RAD pada robot Curiosity mengukur laju dosis ekuivalen radiasi di permukaan Mars sekitar 0,64 milisievert per hari.",
+        "epistemic_status": "peer_reviewed_study",
+        "source_title": "Hassler et al., Mars' Surface Radiation Environment Measured with the Mars Science Laboratory's Curiosity Rover, Science 343",
+        "source_url": "https://doi.org/10.1126/science.1244797",
+        "publication_year": 2014
+      },
+      {
+        "claim_id": "CLM_05",
+        "statement": "Pada misi luar angkasa empat sampai enam bulan, tulang astronot rata-rata kehilangan 1 sampai 1,5 persen kepadatannya setiap bulan; olahraga dan obat menjadi penanggulangannya.",
+        "epistemic_status": "verified_fact",
+        "source_title": "NASA Human Research Program: Risk of Spaceflight-Induced Bone Changes",
+        "source_url": "https://www.nasa.gov/reference/risk-of-spaceflight-induced-bone-changes/",
+        "publication_year": null
+      },
+      {
+        "claim_id": "CLM_06",
+        "statement": "Laboratorium kimia basah wahana Phoenix menemukan perklorat, senyawa yang sangat reaktif, sebesar beberapa persepuluh persen dari komposisi tanah Mars.",
+        "epistemic_status": "verified_fact",
+        "source_title": "NASA JPL: NASA Phoenix Results Point to Martian Climate Cycles",
+        "source_url": "https://www.jpl.nasa.gov/news/nasa-phoenix-results-point-to-martian-climate-cycles/",
+        "publication_year": null
+      },
+      {
+        "claim_id": "CLM_07",
+        "statement": "Instrumen MOXIE di robot Perseverance menghasilkan total 122 gram oksigen dari udara Mars, kira-kira sebanyak yang dihirup anjing kecil selama 10 jam.",
+        "epistemic_status": "verified_fact",
+        "source_title": "NASA JPL: NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission",
+        "source_url": "https://www.jpl.nasa.gov/news/nasas-oxygen-generating-experiment-moxie-completes-mars-mission/",
+        "publication_year": 2023
+      },
+      {
+        "claim_id": "CLM_08",
+        "statement": "Sinyal komunikasi antara Bumi dan Mars membutuhkan sekitar 3 sampai 22 menit sekali jalan, tergantung posisi kedua planet.",
+        "epistemic_status": "verified_fact",
+        "source_title": "NASA Science: Speaking Percy's Language: How to Talk So Perseverance Will Listen",
+        "source_url": "https://science.nasa.gov/missions/mars-2020-perseverance/speaking-percys-language-how-to-talk-so-perseverance-will-listen/",
+        "publication_year": null
+      },
+      {
+        "claim_id": "CLM_09",
+        "statement": "Kru pertama misi simulasi CHAPEA NASA tinggal 378 hari di habitat cetak 3D Mars Dune Alpha seluas 1.700 kaki persegi di Houston dan keluar pada 6 Juli 2024.",
+        "epistemic_status": "verified_fact",
+        "source_title": "NASA: First Mars Crew Completes Yearlong Simulated Red Planet NASA Mission",
+        "source_url": "https://www.nasa.gov/missions/analog-field-testing/chapea/first-mars-crew-completes-yearlong-simulated-red-planet-nasa-mission",
+        "publication_year": 2024
+      }
+    ]
+  },
+  "blueprint": {
+    "premise": "Raka, astronot fiksi, menjalani 100 hari di habitat Mars bersama PIKO, robot habitat yang jujur sampai menyebalkan. Setiap kebiasaan Bumi yang Raka bawa bertabrakan dengan fakta Mars: gravitasi rendah, sol yang lebih panjang, udara tipis, radiasi, tulang yang menipis, tanah berperklorat, dan pesan rindu yang tertunda.",
+    "hook_0_3s_visual": "Raka melompat pelan keluar dari airlock habitat Mars, melayang jauh lebih tinggi dari rencana, dan helmnya membentur kusen pintu dengan bunyi tok.",
+    "hook_0_3s_spoken": "Aduh! Pintunya yang pendek, atau aku yang terbang?",
+    "story_arc": {
+      "act_1_setup": "Raka tiba di Mars dan menemukan tubuhnya terasa ringan karena gravitasi 38 persen, timbangan menunjukkan angka lucu, dan hari Mars ternyata 37 menit lebih panjang.",
+      "act_2_escalation": "Bahaya berlapis muncul: udara tipis berisi karbon dioksida dan dingin ekstrem, radiasi yang tak terlihat, tulang yang bisa menipis, tanah berperklorat yang menunda kebun kentang, sementara oksigen buatan MOXIE masih berskala kecil.",
+      "act_3_resolution": "Jeda pesan ke keluarga di Bumi membuat isolasi terasa nyata, lalu fakta CHAPEA menunjukkan 100 hari baru permulaan; Raka akhirnya menunduk dengan mulus saat melewati pintu yang sama."
+    },
+    "explainer_mechanism": "Setiap fakta divisualkan dalam diorama 3D habitat Mars: timbangan top-down untuk gravitasi, jam ganda Bumi-Mars untuk sol, potongan sectional atmosfer dengan partikel karbon dioksida dan termometer, partikel sinar kosmik yang menembus atmosfer tipis menuju dosimeter, cutaway tulang paha dengan kepadatan yang meredup, pot tanah berlabel perklorat, alat MOXIE yang meniupkan gelembung oksigen, dan peta orbit Bumi-Mars dengan sinyal yang merambat.",
+    "humor_strategy": "Humor situasional dari benturan kebiasaan Bumi dan fisika Mars (helm membentur pintu, timbangan diet instan, bonus jam yang bukan libur) ditambah komentar datar PIKO yang selalu benar secara teknis. Humor tidak pernah mengecilkan bahaya radiasi atau isolasi; lelucon berhenti tepat saat fakta serius disampaikan.",
+    "historical_biography_notes": "Tidak ada tokoh nyata yang diperankan. Raka dan PIKO adalah karakter fiksi orisinal. Robot Curiosity, Perseverance, wahana Phoenix, instrumen MOXIE, dan misi CHAPEA disebut hanya sebagai fakta bersumber tanpa menampilkan wajah atau nama relawan CHAPEA, logo NASA, maupun materi visual milik lembaga mana pun.",
+    "payoff_callback": "Pintu airlock yang membentur helm Raka di hari pertama muncul lagi di hari ke-100; kali ini Raka menunduk dengan mulus dan PIKO memberi komentar penutup."
+  },
+  "characters": [
+    {
+      "character_id": "char_raka",
+      "name": "Raka",
+      "role": "hero",
+      "silhouette_and_proportions": "Astronot dewasa bergaya stylized low-poly, kepala sedikit besar (1:5,5) agar ekspresi terbaca di layar vertikal, tubuh ramping dalam pakaian habitat yang agak menggembung.",
+      "wardrobe": "Pakaian habitat oranye muda dengan panel abu-abu, helm transparan bulat yang bisa dilepas di dalam habitat, sepatu bot magnet tebal, tanpa logo lembaga nyata.",
+      "palette": [
+        "#F28C38",
+        "#E8E2D6",
+        "#5B6770",
+        "#2E3A45"
+      ],
+      "rig_spec": "Humanoid armature 52 bone dengan IK kaki dan tangan, bone helm terpisah untuk lepas-pasang, kontrol squash ringan untuk lompatan gravitasi rendah.",
+      "facial_controls": [
+        "blink",
+        "brow_up",
+        "brow_frown",
+        "mouth_open",
+        "smile",
+        "wince",
+        "viseme_basic"
+      ],
+      "biography_disclaimer": "Raka adalah karakter fiksi orisinal XDX Studio dan tidak mewakili astronot, relawan CHAPEA, atau orang nyata mana pun."
+    },
+    {
+      "character_id": "char_piko",
+      "name": "PIKO",
+      "role": "supporting",
+      "silhouette_and_proportions": "Robot habitat setinggi lutut Raka berbentuk kapsul membulat di atas satu roda, dengan satu lengan teleskopik dan layar wajah persegi panjang.",
+      "wardrobe": "Cangkang putih doff dengan aksen biru kehijauan dan stiker inventaris bertuliskan PIKO-01, tanpa merek nyata.",
+      "palette": [
+        "#F2F2EE",
+        "#2BB3A3",
+        "#1F2A33"
+      ],
+      "rig_spec": "Rig mekanis 14 bone: roda, badan, kepala putar, lengan teleskopik tiga segmen; ekspresi dari tekstur layar wajah yang diganti per frame.",
+      "facial_controls": [
+        "screen_eyes_flat",
+        "screen_eyes_squint",
+        "screen_eyes_happy",
+        "screen_eyebrow_raise"
+      ],
+      "biography_disclaimer": "PIKO adalah robot fiksi orisinal XDX Studio dan tidak meniru robot, rover, atau produk nyata mana pun."
+    }
+  ],
+  "narrative_beats": [
+    {
+      "beat_id": "B01",
+      "act": "ACT_1",
+      "sequence_id": "SEQ_01",
+      "scene_id": "SCN_01",
+      "environment_id": "env_mars_habitat_airlock",
+      "beat_role": "hook_personal_need",
+      "target_duration_s": 7,
+      "narration_vo": "Hari pertama di Mars, badan terasa enteng. Gravitasinya cuma sekitar 38 persen Bumi.",
+      "claim_refs": [
+        "CLM_01"
+      ],
+      "humor_beat": "Helm Raka membentur kusen pintu karena lompatannya terlalu tinggi.",
+      "emotion": "kaget lalu malu",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_raka",
+          "line": "Aduh! Pintunya yang pendek, atau aku yang terbang?",
+          "delivery": "meringis sambil memegang helm",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.2,
+          "visual_subject": "Raka keluar dari airlock habitat Mars",
+          "concrete_action": "Raka melompat pelan dari ambang airlock, melayang terlalu tinggi dalam gravitasi Mars, dan helmnya membentur kusen pintu dengan getaran kecil.",
+          "props": [
+            "airlock_door",
+            "helmet",
+            "mars_regolith_floor"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "medium",
+          "transition_in": "trans_hard_cut_zero"
+        },
+        {
+          "duration_weight": 0.8,
+          "visual_subject": "Wajah Raka di balik helm",
+          "concrete_action": "Raka meringis, memegang helm, lalu menoleh curiga ke kusen pintu yang tampak tak bersalah.",
+          "props": [
+            "helmet",
+            "airlock_door"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "reaction"
+        }
+      ]
+    },
+    {
+      "beat_id": "B02",
+      "act": "ACT_1",
+      "sequence_id": "SEQ_01",
+      "scene_id": "SCN_02",
+      "environment_id": "env_mars_habitat_interior",
+      "beat_role": "question",
+      "target_duration_s": 9,
+      "narration_vo": "Berat 70 kilo, di sini timbangan menunjuk sekitar 27. Lalu, seratus hari di Mars, tubuhmu jadi apa?",
+      "claim_refs": [
+        "CLM_01"
+      ],
+      "humor_beat": "PIKO memberi selamat atas diet instan yang ototnya tidak ikut berkurang.",
+      "emotion": "girang lalu penasaran",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_piko",
+          "line": "Selamat, diet instan. Massamu tetap sama.",
+          "delivery": "datar, layar wajah menyipit",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Timbangan digital di lantai habitat dari atas",
+          "concrete_action": "Kaki Raka naik ke timbangan; angka digital turun dari 70 menjadi 27 sementara label kecil Bumi dan Mars bergeser di samping layar.",
+          "props": [
+            "digital_scale",
+            "boots",
+            "mars_gravity_label"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "insert",
+          "transition_in": "trans_hard_cut_zero"
+        },
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Raka dan PIKO di dekat timbangan",
+          "concrete_action": "Raka mengangkat kedua tangan merayakan angka timbangan, PIKO berguling mendekat dan menempelkan stiker bertuliskan massa tetap di helm Raka.",
+          "props": [
+            "digital_scale",
+            "sticker",
+            "helmet"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "medium"
+        }
+      ]
+    },
+    {
+      "beat_id": "B03",
+      "act": "ACT_1",
+      "sequence_id": "SEQ_01",
+      "scene_id": "SCN_02",
+      "environment_id": "env_mars_habitat_interior",
+      "beat_role": "demonstration_sol",
+      "target_duration_s": 9,
+      "narration_vo": "Satu hari Mars, namanya sol, lamanya 24 jam 37 menit. Seratus sol, bonus lebih dari 60 jam.",
+      "claim_refs": [
+        "CLM_02"
+      ],
+      "humor_beat": "PIKO langsung memasukkan jam bonus ke jadwal piket.",
+      "emotion": "harap lalu kecewa",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_piko",
+          "line": "Jam bonusnya sudah kumasukkan ke jadwal piket.",
+          "delivery": "ceria tanpa empati",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Jam ganda Bumi dan Mars di dinding habitat",
+          "concrete_action": "Dua jam dinding berputar berdampingan; jarum jam Mars tertinggal lalu menambah 37 menit, dan penghitung di bawahnya naik dari 1 sol ke 100 sol dengan total jam bonus.",
+          "props": [
+            "earth_clock",
+            "mars_sol_clock",
+            "counter_display"
+          ],
+          "preferred_engine": "threejs",
+          "shot_size": "insert",
+          "is_cutaway": true,
+          "cutaway_purpose": "visualisasi selisih sol dan hari Bumi",
+          "transition_in": "trans_whip_pan_cutaway_6f"
+        },
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Raka membaca jadwal piket di tablet",
+          "concrete_action": "Raka tersenyum melihat jam bonus, lalu wajahnya turun saat PIKO menyodorkan tablet berisi jadwal piket yang memenuhi semua jam bonus itu.",
+          "props": [
+            "tablet",
+            "duty_schedule"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "medium"
+        }
+      ]
+    },
+    {
+      "beat_id": "B04",
+      "act": "ACT_2",
+      "sequence_id": "SEQ_02",
+      "scene_id": "SCN_03",
+      "environment_id": "env_mars_surface_window",
+      "beat_role": "mechanism_atmosphere",
+      "target_duration_s": 11,
+      "narration_vo": "Udara di luar hampir semuanya karbon dioksida, tekanannya kurang dari satu persen Bumi, suhunya rata-rata minus 65 derajat.",
+      "claim_refs": [
+        "CLM_01",
+        "CLM_03"
+      ],
+      "humor_beat": "Raka mengangkat ponsel ke arah jendela seperti mau berswafoto tanpa helm, PIKO langsung menahan tangannya.",
+      "emotion": "kagum lalu waspada",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_piko",
+          "line": "Jangan buka helm cuma buat swafoto.",
+          "delivery": "lengan teleskopik menahan tangan Raka",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.3,
+          "visual_subject": "Potongan sectional atmosfer Mars di luar habitat",
+          "concrete_action": "Kamera menembus jendela ke potongan atmosfer Mars; partikel karbon dioksida melayang jarang, barometer menunjukkan kurang dari satu persen Bumi, dan termometer turun ke minus 65 derajat Celsius.",
+          "props": [
+            "co2_particles",
+            "barometer",
+            "thermometer",
+            "mars_horizon"
+          ],
+          "preferred_engine": "threejs",
+          "shot_size": "cutaway",
+          "is_cutaway": true,
+          "cutaway_purpose": "menjelaskan komposisi, tekanan, dan suhu udara Mars",
+          "transition_in": "trans_hard_cut_zero"
+        },
+        {
+          "duration_weight": 0.9,
+          "visual_subject": "Raka di depan jendela habitat",
+          "concrete_action": "Raka mengangkat ponsel dan mulai memutar kunci helm, lalu lengan teleskopik PIKO menjulur dan menahan tangannya.",
+          "props": [
+            "window",
+            "phone",
+            "helmet_lock"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "medium"
+        }
+      ]
+    },
+    {
+      "beat_id": "B05",
+      "act": "ACT_2",
+      "sequence_id": "SEQ_02",
+      "scene_id": "SCN_04",
+      "environment_id": "env_mars_habitat_interior",
+      "beat_role": "obstacle_radiation",
+      "target_duration_s": 11,
+      "narration_vo": "Bahaya yang tak terlihat: radiasi. Robot Curiosity mencatat sekitar 0,64 milisievert per hari. Seratus hari, kira-kira 64 milisievert.",
+      "claim_refs": [
+        "CLM_04"
+      ],
+      "humor_beat": null,
+      "emotion": "serius",
+      "dialogue_lines": [],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.3,
+          "visual_subject": "Sinar kosmik menembus atmosfer tipis Mars",
+          "concrete_action": "Garis-garis partikel radiasi meluncur dari langit hitam, menembus lapisan atmosfer tipis yang hampir transparan, lalu mengenai atap habitat.",
+          "props": [
+            "cosmic_ray_streaks",
+            "thin_atmosphere_layer",
+            "habitat_roof"
+          ],
+          "preferred_engine": "threejs",
+          "shot_size": "cutaway",
+          "is_cutaway": true,
+          "cutaway_purpose": "menunjukkan mengapa atmosfer tipis kurang melindungi dari radiasi",
+          "transition_in": "trans_hard_cut_zero"
+        },
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Dosimeter di dada Raka",
+          "concrete_action": "Angka dosimeter di saku dada Raka naik 0,64 per hari sementara kalender di sampingnya bergulir dari hari 1 ke hari 100 hingga angka berhenti di 64.",
+          "props": [
+            "dosimeter",
+            "calendar_strip"
+          ],
+          "preferred_engine": "remotion",
+          "shot_size": "insert"
+        }
+      ]
+    },
+    {
+      "beat_id": "B06",
+      "act": "ACT_2",
+      "sequence_id": "SEQ_02",
+      "scene_id": "SCN_05",
+      "environment_id": "env_mars_habitat_gym",
+      "beat_role": "obstacle_bones",
+      "target_duration_s": 12,
+      "narration_vo": "Di luar angkasa, tulang astronot menipis 1 sampai 1,5 persen per bulan. Efek gravitasi Mars belum pernah diukur, jadi olahraga wajib.",
+      "claim_refs": [
+        "CLM_05"
+      ],
+      "humor_beat": "PIKO menghitung durasi olahraga sambil mengaku juga tidak menikmatinya.",
+      "emotion": "lelah tapi patuh",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_raka",
+          "line": "Berapa lama lagi?",
+          "delivery": "terengah di atas treadmill",
+          "onscreen_speaking": true
+        },
+        {
+          "speaker_id": "char_piko",
+          "line": "Lima belas menit. Aku cuma menghitung.",
+          "delivery": "datar",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Cutaway tulang paha astronot",
+          "concrete_action": "Model tulang paha transparan berputar pelan; titik-titik kepadatan di dalamnya meredup satu demi satu sementara label 1 sampai 1,5 persen per bulan muncul di samping.",
+          "props": [
+            "femur_model",
+            "density_dots",
+            "percent_label"
+          ],
+          "preferred_engine": "threejs",
+          "shot_size": "cutaway",
+          "is_cutaway": true,
+          "cutaway_purpose": "visualisasi pengeroposan tulang di luar angkasa",
+          "transition_in": "trans_whip_pan_cutaway_6f"
+        },
+        {
+          "duration_weight": 1.2,
+          "visual_subject": "Raka berlari di treadmill habitat dengan tali penahan",
+          "concrete_action": "Raka berlari di treadmill dengan tali elastis di pinggang, PIKO berdiri di samping memegang stopwatch dengan lengan teleskopiknya.",
+          "props": [
+            "treadmill",
+            "bungee_harness",
+            "stopwatch"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "medium"
+        }
+      ]
+    },
+    {
+      "beat_id": "B07",
+      "act": "ACT_2",
+      "sequence_id": "SEQ_03",
+      "scene_id": "SCN_06",
+      "environment_id": "env_mars_habitat_greenhouse",
+      "beat_role": "obstacle_soil",
+      "target_duration_s": 11,
+      "narration_vo": "Wahana Phoenix menemukan perklorat, senyawa sangat reaktif, di tanah Mars. Tanahnya tidak bisa langsung dipakai bertani.",
+      "claim_refs": [
+        "CLM_06"
+      ],
+      "humor_beat": "PIKO bilang kentangnya sabar, yang tidak sabar Raka.",
+      "emotion": "semangat lalu tertahan",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_raka",
+          "line": "Jadi kentangnya harus menunggu?",
+          "delivery": "memeluk karung bibit",
+          "onscreen_speaking": true
+        },
+        {
+          "speaker_id": "char_piko",
+          "line": "Kentangnya sabar. Kamu yang tidak.",
+          "delivery": "layar wajah mengangkat alis",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Raka membawa karung bibit kentang ke pot tanah Mars",
+          "concrete_action": "Raka mengangkat bibit kentang di atas pot berisi tanah merah, lalu PIKO menyelipkan lengannya dan menutup pot dengan tutup bertanda peringatan.",
+          "props": [
+            "potato_seed_bag",
+            "mars_soil_pot",
+            "warning_lid"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "medium",
+          "transition_in": "trans_hard_cut_zero"
+        },
+        {
+          "duration_weight": 0.9,
+          "visual_subject": "Butiran tanah Mars dalam pembesaran",
+          "concrete_action": "Kamera memperbesar butiran tanah merah; sebagian butir berkedip kuning dengan label perklorat dan simbol reaktif.",
+          "props": [
+            "soil_grains",
+            "perchlorate_label"
+          ],
+          "preferred_engine": "threejs",
+          "shot_size": "insert",
+          "is_cutaway": true,
+          "cutaway_purpose": "menunjukkan perklorat di tanah Mars"
+        }
+      ]
+    },
+    {
+      "beat_id": "B08",
+      "act": "ACT_2",
+      "sequence_id": "SEQ_03",
+      "scene_id": "SCN_07",
+      "environment_id": "env_mars_habitat_interior",
+      "beat_role": "solution_oxygen",
+      "target_duration_s": 10,
+      "narration_vo": "Kabar baiknya, alat MOXIE membuat 122 gram oksigen dari udara Mars. Itu kira-kira napas anjing kecil selama 10 jam.",
+      "claim_refs": [
+        "CLM_07"
+      ],
+      "humor_beat": "Raka sadar ia butuh mesin jauh lebih besar dari ukuran anjing kecil.",
+      "emotion": "lega lalu menghitung",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_raka",
+          "line": "Berarti buatku, mesinnya harus jauh lebih besar.",
+          "delivery": "menghitung dengan jari",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.1,
+          "visual_subject": "Mesin pemisah karbon dioksida bergaya MOXIE dalam potongan",
+          "concrete_action": "Potongan mesin kotak orisinal menarik partikel karbon dioksida dari udara Mars dan mengeluarkan gelembung oksigen biru yang terkumpul menjadi angka 122 gram.",
+          "props": [
+            "oxygen_generator_cutaway",
+            "co2_particles",
+            "o2_bubbles"
+          ],
+          "preferred_engine": "threejs",
+          "shot_size": "cutaway",
+          "is_cutaway": true,
+          "cutaway_purpose": "menjelaskan pembuatan oksigen dari karbon dioksida",
+          "transition_in": "trans_hard_cut_zero"
+        },
+        {
+          "duration_weight": 0.9,
+          "visual_subject": "Raka menghitung dengan jari",
+          "concrete_action": "Raka menatap tabung oksigen kecil seukuran anjing kecil, menghitung dengan jari, lalu membentangkan tangan lebar-lebar.",
+          "props": [
+            "small_oxygen_tank"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "reaction"
+        }
+      ]
+    },
+    {
+      "beat_id": "B09",
+      "act": "ACT_3",
+      "sequence_id": "SEQ_04",
+      "scene_id": "SCN_08",
+      "environment_id": "env_mars_habitat_comms",
+      "beat_role": "reveal_isolation",
+      "target_duration_s": 11,
+      "narration_vo": "Yang paling berat: rindu. Pesan ke Bumi butuh 3 sampai 22 menit sekali jalan. Balasan bisa datang hampir 45 menit kemudian.",
+      "claim_refs": [
+        "CLM_08"
+      ],
+      "humor_beat": null,
+      "emotion": "rindu dan sepi",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_raka",
+          "line": "Halo, Bu. Aku baik. Kentangnya belum.",
+          "delivery": "pelan, tersenyum kecil ke kamera pesan",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 1.0,
+          "visual_subject": "Raka merekam pesan video untuk keluarga",
+          "concrete_action": "Raka duduk di depan konsol komunikasi, menekan tombol rekam, dan melambaikan tangan pelan ke layar kecil.",
+          "props": [
+            "comms_console",
+            "record_button",
+            "family_photo"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "close_up",
+          "transition_in": "trans_cross_dissolve_12f"
+        },
+        {
+          "duration_weight": 1.1,
+          "visual_subject": "Peta orbit Bumi dan Mars dengan sinyal pesan",
+          "concrete_action": "Titik cahaya pesan merambat dari Mars ke Bumi di peta orbit sementara penghitung menit naik, lalu titik balasan merambat kembali hingga total hampir 45 menit.",
+          "props": [
+            "orbit_map",
+            "signal_pulse",
+            "minute_counter"
+          ],
+          "preferred_engine": "threejs",
+          "shot_size": "cutaway",
+          "is_cutaway": true,
+          "cutaway_purpose": "visualisasi jeda komunikasi Bumi dan Mars"
+        }
+      ]
+    },
+    {
+      "beat_id": "B10",
+      "act": "ACT_3",
+      "sequence_id": "SEQ_04",
+      "scene_id": "SCN_09",
+      "environment_id": "env_mars_habitat_airlock",
+      "beat_role": "callback_payoff",
+      "target_duration_s": 9,
+      "narration_vo": "Relawan NASA pernah tinggal 378 hari di habitat tiruan Mars. Seratus hari? Baru pemanasan.",
+      "claim_refs": [
+        "CLM_09"
+      ],
+      "humor_beat": "Raka akhirnya menunduk mulus di pintu yang dulu membentur helmnya.",
+      "emotion": "bangga dan hangat",
+      "dialogue_lines": [
+        {
+          "speaker_id": "char_piko",
+          "line": "Hari ke-100. Akhirnya kamu belajar menunduk.",
+          "delivery": "layar wajah tersenyum",
+          "onscreen_speaking": true
+        }
+      ],
+      "shot_blueprints": [
+        {
+          "duration_weight": 0.9,
+          "visual_subject": "Kalender habitat dan penghitung hari",
+          "concrete_action": "Penghitung hari di dinding habitat berganti dari 99 ke 100, di bawahnya muncul garis waktu 378 hari yang menunjukkan 100 hari baru sebagian kecil.",
+          "props": [
+            "day_counter",
+            "timeline_bar"
+          ],
+          "preferred_engine": "remotion",
+          "shot_size": "insert",
+          "transition_in": "trans_hard_cut_zero"
+        },
+        {
+          "duration_weight": 1.1,
+          "visual_subject": "Raka melewati airlock yang sama di hari ke-100",
+          "concrete_action": "Raka mendekati kusen airlock yang sama, menunduk dengan mulus tanpa membentur, lalu menoleh dan mengedipkan mata ke PIKO yang mengangkat lengan memberi jempol.",
+          "props": [
+            "airlock_door",
+            "helmet"
+          ],
+          "preferred_engine": "blender",
+          "shot_size": "medium"
+        }
+      ]
+    }
+  ]
+}

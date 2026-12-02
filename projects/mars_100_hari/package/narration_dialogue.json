@@ -1,0 +1,286 @@
+{
+  "schema_version": "3.4.0",
+  "language": "id-ID",
+  "target_wpm": 144,
+  "measured_script_wpm": 142.8,
+  "voice_delivery_mode": "hybrid_vo_and_character_dialogue",
+  "vo_segments": [
+    {
+      "segment_id": "VO_001",
+      "beat_id": "B01",
+      "shot_id": "S001",
+      "shot_ids": [
+        "S001",
+        "S002",
+        "S003"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Hari pertama di Mars, badan terasa enteng. Gravitasinya cuma sekitar 38 persen Bumi.",
+      "word_count": 13,
+      "start_time_s": 0.0,
+      "end_time_s": 7.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_002",
+      "beat_id": "B02",
+      "shot_id": "S004",
+      "shot_ids": [
+        "S004",
+        "S005",
+        "S006",
+        "S007"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Berat 70 kilo, di sini timbangan menunjuk sekitar 27. Lalu, seratus hari di Mars, tubuhmu jadi apa?",
+      "word_count": 17,
+      "start_time_s": 7.0,
+      "end_time_s": 16.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_003",
+      "beat_id": "B03",
+      "shot_id": "S008",
+      "shot_ids": [
+        "S008",
+        "S009",
+        "S010",
+        "S011"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Satu hari Mars, namanya sol, lamanya 24 jam 37 menit. Seratus sol, bonus lebih dari 60 jam.",
+      "word_count": 17,
+      "start_time_s": 16.0,
+      "end_time_s": 25.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_004",
+      "beat_id": "B04",
+      "shot_id": "S012",
+      "shot_ids": [
+        "S012",
+        "S013",
+        "S014",
+        "S015"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Udara di luar hampir semuanya karbon dioksida, tekanannya kurang dari satu persen Bumi, suhunya rata-rata minus 65 derajat.",
+      "word_count": 18,
+      "start_time_s": 25.0,
+      "end_time_s": 36.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_005",
+      "beat_id": "B05",
+      "shot_id": "S016",
+      "shot_ids": [
+        "S016",
+        "S017",
+        "S018",
+        "S019"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Bahaya yang tak terlihat: radiasi. Robot Curiosity mencatat sekitar 0,64 milisievert per hari. Seratus hari, kira-kira 64 milisievert.",
+      "word_count": 18,
+      "start_time_s": 36.0,
+      "end_time_s": 47.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_006",
+      "beat_id": "B06",
+      "shot_id": "S020",
+      "shot_ids": [
+        "S020",
+        "S021",
+        "S022",
+        "S023"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Di luar angkasa, tulang astronot menipis 1 sampai 1,5 persen per bulan. Efek gravitasi Mars belum pernah diukur, jadi olahraga wajib.",
+      "word_count": 21,
+      "start_time_s": 47.0,
+      "end_time_s": 59.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_007",
+      "beat_id": "B07",
+      "shot_id": "S024",
+      "shot_ids": [
+        "S024",
+        "S025",
+        "S026",
+        "S027"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Wahana Phoenix menemukan perklorat, senyawa sangat reaktif, di tanah Mars. Tanahnya tidak bisa langsung dipakai bertani.",
+      "word_count": 16,
+      "start_time_s": 59.0,
+      "end_time_s": 70.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_008",
+      "beat_id": "B08",
+      "shot_id": "S028",
+      "shot_ids": [
+        "S028",
+        "S029",
+        "S030",
+        "S031"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Kabar baiknya, alat MOXIE membuat 122 gram oksigen dari udara Mars. Itu kira-kira napas anjing kecil selama 10 jam.",
+      "word_count": 19,
+      "start_time_s": 70.0,
+      "end_time_s": 80.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_009",
+      "beat_id": "B09",
+      "shot_id": "S032",
+      "shot_ids": [
+        "S032",
+        "S033",
+        "S034",
+        "S035"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Yang paling berat: rindu. Pesan ke Bumi butuh 3 sampai 22 menit sekali jalan. Balasan bisa datang hampir 45 menit kemudian.",
+      "word_count": 21,
+      "start_time_s": 80.0,
+      "end_time_s": 91.0,
+      "breath_pause_ms": 200
+    },
+    {
+      "segment_id": "VO_010",
+      "beat_id": "B10",
+      "shot_id": "S036",
+      "shot_ids": [
+        "S036",
+        "S037",
+        "S038",
+        "S039"
+      ],
+      "speaker": "narrator_id_offscreen",
+      "text": "Relawan NASA pernah tinggal 378 hari di habitat tiruan Mars. Seratus hari? Baru pemanasan.",
+      "word_count": 14,
+      "start_time_s": 91.0,
+      "end_time_s": 100.0,
+      "breath_pause_ms": 200
+    }
+  ],
+  "dialogue_lines": [
+    {
+      "beat_id": "B01",
+      "shot_id": "S002",
+      "speaker_id": "char_raka",
+      "line": "Aduh! Pintunya yang pendek, atau aku yang terbang?",
+      "delivery": "meringis sambil memegang helm",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B02",
+      "shot_id": "S005",
+      "speaker_id": "char_piko",
+      "line": "Selamat, diet instan. Massamu tetap sama.",
+      "delivery": "datar, layar wajah menyipit",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B03",
+      "shot_id": "S009",
+      "speaker_id": "char_piko",
+      "line": "Jam bonusnya sudah kumasukkan ke jadwal piket.",
+      "delivery": "ceria tanpa empati",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B04",
+      "shot_id": "S013",
+      "speaker_id": "char_piko",
+      "line": "Jangan buka helm cuma buat swafoto.",
+      "delivery": "lengan teleskopik menahan tangan Raka",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B06",
+      "shot_id": "S021",
+      "speaker_id": "char_raka",
+      "line": "Berapa lama lagi?",
+      "delivery": "terengah di atas treadmill",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B06",
+      "shot_id": "S021",
+      "speaker_id": "char_piko",
+      "line": "Lima belas menit. Aku cuma menghitung.",
+      "delivery": "datar",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B07",
+      "shot_id": "S025",
+      "speaker_id": "char_raka",
+      "line": "Jadi kentangnya harus menunggu?",
+      "delivery": "memeluk karung bibit",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B07",
+      "shot_id": "S025",
+      "speaker_id": "char_piko",
+      "line": "Kentangnya sabar. Kamu yang tidak.",
+      "delivery": "layar wajah mengangkat alis",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B08",
+      "shot_id": "S029",
+      "speaker_id": "char_raka",
+      "line": "Berarti buatku, mesinnya harus jauh lebih besar.",
+      "delivery": "menghitung dengan jari",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B09",
+      "shot_id": "S033",
+      "speaker_id": "char_raka",
+      "line": "Halo, Bu. Aku baik. Kentangnya belum.",
+      "delivery": "pelan, tersenyum kecil ke kamera pesan",
+      "onscreen_speaking": true
+    },
+    {
+      "beat_id": "B10",
+      "shot_id": "S037",
+      "speaker_id": "char_piko",
+      "line": "Hari ke-100. Akhirnya kamu belajar menunduk.",
+      "delivery": "layar wajah tersenyum",
+      "onscreen_speaking": true
+    }
+  ],
+  "lip_sync_plan": {
+    "mode": "blocked_or_offscreen_fallback",
+    "preset_id": "lip_offscreen_narrator_lock",
+    "rhubarb_executed": false,
+    "valid_viseme_set": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "X"
+    ],
+    "cues": [],
+    "note": "Rhubarb binary or dialogue WAV not yet available; defaulting to off-screen VO to prevent fake lip-sync."
+  }
+}
