@@ -7,11 +7,11 @@ description: Produksi video edukasi/explainer 3D vertikal (9:16) berbahasa Indon
 
 Bahasa kerja: **Bahasa Indonesia**. Skill ini berlaku untuk Claude Code (`.claude/skills/`) dan Google Antigravity (`.agents/skills/`, versi lama `.agent/skills/`). Isinya sama; hanya lokasi foldernya yang berbeda.
 
-`<SKILL_DIR>` = folder skill ini (mis. `.claude/skills/xdx-blender-mobile-video` atau `.agents/skills/xdx-blender-mobile-video`). Semua perintah dijalankan dari root repo `XDX-Autonomous-Video-Studio`.
+`<SKILL_DIR>` = folder skill ini (di repo: `.claude/skills/xdx-blender-mobile-video` untuk Claude Code, `.agents/skills/xdx-blender-mobile-video` untuk Antigravity). Semua perintah dijalankan dari root repo `XDX-Autonomous-Video-Studio`.
 
-## Data proyek yang ikut di skill ini
-Folder `assets/mars_100_hari/` berisi seluruh data proyek "100 Hari di Mars" (payload, paket pra-produksi + persetujuan, skrip Blender, naskah narasi Zephlyn, style frame, tes render, `SESSION_LOG.md`).
-Saat melanjutkan proyek: salin `assets/mars_100_hari/` ke `projects/mars_100_hari/` di repo `XDX-Autonomous-Video-Studio` (kalau belum ada), lalu baca `SESSION_LOG.md` bagian "Langkah berikutnya".
+## Data proyek "100 Hari di Mars"
+- Di repo ini: `projects/mars_100_hari/` (mulai dari `SESSION_LOG.md`, bagian "Langkah berikutnya").
+- Di versi zip skill: `assets/mars_100_hari/` — salin ke `projects/mars_100_hari/` di repo kalau belum ada.
 
 ## 0. Aturan yang tidak boleh dilanggar
 1. Baca `AGENTS.md` dan `MASTER_PROMPT.md` di repo `fiankuns/XDX-Autonomous-Video-Studio` sebelum mulai.
