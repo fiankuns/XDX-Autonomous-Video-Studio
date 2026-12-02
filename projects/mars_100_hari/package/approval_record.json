@@ -1,0 +1,16 @@
+{
+  "approval_id": "app-0e079c6485d24570",
+  "project_id": "mars_100_hari",
+  "package_version": "v1",
+  "digest": "9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e",
+  "decision": "approved",
+  "actor_role": "human_user",
+  "approved_scopes": [
+    "all_production"
+  ],
+  "project_state_at_approval": "WAITING_APPROVAL",
+  "user_message": "XDX-APPROVE project=mars_100_hari version=v1 digest=9b38faebf623b6f6 scopes=all_production",
+  "recorded_at": "2026-12-02T19:49:01.271211+00:00",
+  "expires_at": "2026-12-03T19:49:01.271211+00:00",
+  "revoked": false
+}

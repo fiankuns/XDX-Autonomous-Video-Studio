@@ -3,7 +3,7 @@
   "project_id": "mars_100_hari",
   "project_title": "100 Hari di Mars: Apa yang Terjadi pada Tubuh dan Hidup Manusia?",
   "mode": "topik",
-  "current_state": "WAITING_APPROVAL",
+  "current_state": "STYLE_FRAME",
   "package_version": "v1",
   "package_digest": "9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e",
   "genres": [
@@ -18,15 +18,17 @@
     "total_frames": 3000
   },
   "approval_status": {
-    "approved": false,
-    "approval_id": null,
-    "actor_role": null,
-    "approved_digest": null,
-    "approved_version": null,
-    "approved_scopes": [],
-    "explicit_user_message": null,
-    "recorded_at": null,
-    "expires_at": null,
+    "approved": true,
+    "approval_id": "app-0e079c6485d24570",
+    "actor_role": "human_user",
+    "approved_digest": "9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e",
+    "approved_version": "v1",
+    "approved_scopes": [
+      "all_production"
+    ],
+    "explicit_user_message": "XDX-APPROVE project=mars_100_hari version=v1 digest=9b38faebf623b6f6 scopes=all_production",
+    "recorded_at": "2026-12-02T19:49:01.271211+00:00",
+    "expires_at": "2026-12-03T19:49:01.271211+00:00",
     "revoked": false
   },
   "blocked_reason": null,
@@ -42,7 +44,25 @@
       "to_state": "WAITING_APPROVAL",
       "timestamp": "2026-12-02T19:47:44.627413+00:00",
       "reason": "Pre-production package v1 locked (9b38faebf623)"
+    },
+    {
+      "from_state": "WAITING_APPROVAL",
+      "to_state": "APPROVED",
+      "timestamp": "2026-12-02T19:49:01.271211+00:00",
+      "reason": "Explicit structured human approval verified (app-0e079c6485d24570)"
+    },
+    {
+      "from_state": "APPROVED",
+      "to_state": "MCP_PREFLIGHT",
+      "timestamp": "2026-12-02T19:49:15.712598+00:00",
+      "reason": "Live relay preflight to Vivo X200 Pro"
+    },
+    {
+      "from_state": "MCP_PREFLIGHT",
+      "to_state": "STYLE_FRAME",
+      "timestamp": "2026-12-02T19:49:30.317396+00:00",
+      "reason": "Style frame S001 on Vivo X200 Pro"
     }
   ],
-  "updated_at": "2026-12-02T19:47:44.627413+00:00"
+  "updated_at": "2026-12-02T19:49:30.317396+00:00"
 }
