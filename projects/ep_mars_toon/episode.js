@@ -129,6 +129,11 @@ tankOut.add(mesh(new THREE.BoxGeometry(0.3, 0.14, 0.02), std({ map: makeLabelTex
 castAll(moxie); reg('moxie', moxie); addContactShadow(setSurf, 2.6, 0, 1.0, 0.8, 0.5);
 const bubbles = []; for (let i = 0; i < 8; i++) { const b = mesh(new THREE.SphereGeometry(0.045, 10, 8), std({ color: '#60a5fa', emissive: '#3b82f6', emissiveIntensity: 0.4, roughness: 0.1 })); setSurf.add(b); bubbles.push(b); }
 const dustMotes = []; for (let i = 0; i < 30; i++) { const d = markSkipNormal(new THREE.Mesh(new THREE.SphereGeometry(0.015, 5, 4), new THREE.MeshBasicMaterial({ color: '#f5c08a' }))); setSurf.add(d); dustMotes.push(d); }
+const dish = new THREE.Group(); dish.position.set(1.2, 1.75, -0.8); habitat.add(dish);
+dish.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), std({ color: '#cbd5e1' }), 0, 0.2, 0));
+const bowl = mesh(new THREE.SphereGeometry(0.3, 18, 10, 0, Math.PI * 2, 0, Math.PI / 3), std({ color: '#f1f5f9', side: THREE.DoubleSide }), 0, 0.45, 0); bowl.rotation.x = Math.PI * 0.65; dish.add(bowl); castAll(dish);
+const flag = mesh(new THREE.PlaneGeometry(0.4, 0.22, 8, 1), std({ color: '#f28c38', side: THREE.DoubleSide }), -1.3, 1.9, 0.6); setSurf.add(flag, mesh(new THREE.CylinderGeometry(0.015, 0.015, 2.0, 6), std({ color: '#94a3b8' }), -1.5, 1.0, 0.6));
+LIFE.push((t) => { if (!setSurf.visible) return; dish.rotation.y = t * 0.8; const pa = flag.geometry.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i); pa.setZ(i, Math.sin(t * 5 + x * 9) * 0.04 * (x + 0.2)); } pa.needsUpdate = true; });
 LIFE.push((t) => { if (!setSurf.visible) return; dustMotes.forEach((d, i) => { const u = frac(t * 0.08 + i * 0.137); d.position.set(-5 + u * 10, 0.2 + (i % 7) * 0.3 + Math.sin(t + i) * 0.1, -1 + (i % 9) * 0.8); }); });
 
 // ============================================================ SET 2: HABITAT INTERIOR
@@ -217,7 +222,14 @@ for (const x of [-0.6, 1.2]) setHab.add(mesh(new THREE.CylinderGeometry(0.02, 0.
 const bonk2 = sign(setHab, 'DUK!', '', { bg: '#fde047', w: 0.55, h: 0.3, pos: [0.75, DUCT_Y + 0.5, 0.45] });
 const rakaH = buildRaka(setHab, 'rakaH', [0.6, 0, 1.2]);
 const piko = buildPiko(setHab, 'piko', [0.3, 0, 0.9]);
-LIFE.push((t) => { if (!setHab.visible) return; tankGauge.scale.y = 0.85 + Math.sin(t * 0.7) * 0.05; });
+const ventFan = new THREE.Group(); ventFan.position.set(-2.4, 3.2, -2.1); setHab.add(ventFan);
+setHab.add(mesh(new THREE.TorusGeometry(0.32, 0.04, 8, 24), std({ color: '#64748b' }), -2.4, 3.2, -2.12));
+for (let i = 0; i < 4; i++) { const b = mesh(new THREE.BoxGeometry(0.08, 0.28, 0.02), std({ color: '#94a3b8' }), 0, 0.15, 0); const pv = new THREE.Group(); pv.rotation.z = i * Math.PI / 2; pv.add(b); ventFan.add(pv); }
+const consoleLeds = consoleG.children.filter(c => c.material && c.material.isMeshBasicMaterial && c.geometry.parameters && c.geometry.parameters.width === 0.08);
+const hydroLights = []; setHab.traverse(o => { if (o.material && o.material.color && o.material.isMeshBasicMaterial && o.material.color.getHexString() === 'f0abfc') hydroLights.push(o); });
+LIFE.push((t) => { if (!setHab.visible) return; tankGauge.scale.y = 0.85 + Math.sin(t * 0.7) * 0.05; ventFan.rotation.z = -t * 4;
+  consoleLeds.forEach((l, i) => { l.visible = frac(t * 1.3 + i * 0.37) < 0.6; });
+  hydroLights.forEach((l, i) => l.material.color.setHSL(0.83, 0.9, 0.75 + Math.sin(t * 3 + i) * 0.1)); });
 
 // ============================================================ SET 3: LAB (gravity drop test, scales, bone)
 const setLab = makeSet('LAB');
@@ -362,11 +374,14 @@ const EP = {
     { set: 'SURFACE', at: [0, 0], keys: [[0, 0, AUTO(['habitat', 'raka'], { from: [0.35, 0.3, 1], mode: 'wide', dist: 1.5 })], [0, 0.45, AUTO(['raka', 'airlock'], { from: [0.4, 0.15, 1], mode: 'wide' }), 'easeOut']] },
     { set: 'SURFACE', at: [0, 0.5], keys: [[0, 0.5, AUTO(['raka'], { from: [0.5, 0.1, 1], mode: 'medium' })], [1, 0, AUTO(['raka'], { from: [0.3, 0.05, 1], mode: 'close' })]] },
     { set: 'SURFACE', at: [1, 0], keys: [[1, 0, AUTO(['raka'], { from: [0.8, 0.1, 1], mode: 'wide', pad: 1.3 })], [2, 0, AUTO(['raka'], { from: [-0.2, 0.25, 1], mode: 'wide', pad: 1.2 })]] },
-    { set: 'LAB', at: [2, 0], keys: [[2, 0, AUTO(['tubes'], { from: [0.0, 0.25, 1], pad: 1.2 })], [3, 0, AUTO(['tubes', 'pikoL'], { from: [0.2, 0.2, 1], mode: 'wide' })]] },
+    { set: 'LAB', at: [2, 0], keys: [[2, 0, AUTO(['tubes'], { from: [0.0, 0.25, 1], pad: 1.2 })], [2, 0.5, AUTO(['tubes'], { from: [-0.3, 0.15, 1], pad: 1.05 })]] },
+    { set: 'LAB', at: [2, 0.5], keys: [[2, 0.5, AUTO(['tubes', 'pikoL'], { from: [0.2, 0.3, 1], mode: 'wide' })], [3, 0, AUTO(['tubes', 'pikoL'], { from: [0.15, 0.15, 1], mode: 'wide', pad: 0.95 })]] },
     { set: 'LAB', at: [3, 0], keys: [[3, 0, AUTO(['rakaL', 'scaleE', 'scaleM'], { from: [0, 0.12, 1], mode: 'wide', pad: 1.1 })], [3, 0.5, AUTO(['rakaL', 'scaleE', 'scaleM'], { from: [0.25, 0.08, 1], mode: 'wide' })]] },
     { set: 'LAB', at: [3, 0.5], keys: [[3, 0.5, AUTO(['rakaL', 'scaleM'], { from: [0.1, 0.2, 1], mode: 'medium', pad: 1.15 })], [4, 0, AUTO(['rakaL', 'scaleM'], { from: [0.35, 0.15, 1], mode: 'wide' })]] },
-    { set: 'HAB', at: [4, 0], keys: [[4, 0, AUTO(['clocks'], { from: [0.1, 0, 1], pad: 1.5 })], [4, 1, AUTO(['clocks', 'rakaH'], { from: [0.3, 0.1, 1], mode: 'wide' })]] },
-    { set: 'HAB', at: [5, 0], keys: [[5, 0, AUTO(['rakaH', 'board'], { from: [-0.6, 0.2, 1], mode: 'wide' })], [6, 0, AUTO(['rakaH', 'board'], { from: [-0.9, 0.15, 0.6], mode: 'medium' })]] },
+    { set: 'HAB', at: [4, 0], keys: [[4, 0, AUTO(['clocks'], { from: [0.1, 0, 1], pad: 1.5 })], [4, 0.5, AUTO(['clocks'], { from: [-0.2, 0.05, 1], pad: 1.2 })]] },
+    { set: 'HAB', at: [4, 0.5], keys: [[4, 0.5, AUTO(['rakaH', 'piko'], { from: [0.35, 0.15, 1], mode: 'medium' })], [5, 0, AUTO(['clocks', 'rakaH'], { from: [0.2, 0.1, 1], mode: 'wide' })]] },
+    { set: 'HAB', at: [5, 0], keys: [[5, 0, AUTO(['rakaH', 'board'], { from: [-0.6, 0.2, 1], mode: 'wide' })], [5, 0.45, AUTO(['rakaH', 'board'], { from: [-0.3, 0.1, 1], mode: 'wide', pad: 0.95 })]] },
+    { set: 'HAB', at: [5, 0.45], keys: [[5, 0.45, AUTO(['board', 'piko'], { from: [-0.5, 0.15, 1], mode: 'wide' })], [6, 0, AUTO(['board'], { from: [-0.7, 0.1, 0.8], pad: 1.1 })]] },
     { set: 'SURFACE', at: [6, 0], keys: [[6, 0, AUTO(['raka'], { from: [0.2, 0.35, 1], mode: 'wide', pad: 1.6 })], [6, 0.5, AUTO(['raka', 'thermo'], { from: [-0.1, 0.25, 1], mode: 'wide' })]] },
     { set: 'SURFACE', at: [6, 0.5], keys: [[6, 0.5, AUTO(['thermo'], { from: [0.3, 0.2, 1], pad: 1.2 })], [7, 0, AUTO(['raka', 'thermo'], { from: [0.4, 0.15, 1], mode: 'medium' })]] },
     { set: 'SURFACE', at: [7, 0], keys: [[7, 0, AUTO(['habitat'], { from: [0.3, 0.3, 1], mode: 'wide', dist: 1.2 })], [7, 0.5, AUTO(['habitat', 'raka'], { from: [0.1, 0.35, 1], mode: 'wide' })]] },
@@ -375,8 +390,10 @@ const EP = {
     { set: 'LAB', at: [8, 0.5], keys: [[8, 0.5, AUTO(['bone', 'pikoL'], { from: [-0.2, 0.3, 1], mode: 'wide' })], [9, 0, AUTO(['bone', 'pikoL'], { from: [0.2, 0.25, 1], mode: 'wide', pad: 0.95 })]] },
     { set: 'HAB', at: [9, 0], keys: [[9, 0, AUTO(['rakaH', 'treadmill', 'piko'], { from: [0.3, 0.3, 1], mode: 'wide' })], [9, 0.55, AUTO(['rakaH'], { from: [0.5, 0.15, 1], mode: 'medium' })]] },
     { set: 'HAB', at: [9, 0.55], keys: [[9, 0.55, AUTO(['piko', 'rakaH'], { from: [0.6, 0.2, 1], mode: 'medium' })], [10, 0, AUTO(['piko', 'rakaH'], { from: [0.3, 0.2, 1], mode: 'wide' })]] },
-    { set: 'SURFACE', at: [10, 0], keys: [[10, 0, AUTO(['moxie'], { from: [0.2, 0.35, 1], pad: 1.2 })], [11, 0, AUTO(['moxie', 'raka'], { from: [-0.1, 0.25, 1], mode: 'wide' })]] },
-    { set: 'HAB', at: [11, 0], keys: [[11, 0, AUTO(['piko', 'tank'], { from: [0.2, 0.25, 1], mode: 'wide' })], [12, 0, AUTO(['piko', 'rakaH'], { from: [-0.1, 0.2, 1], mode: 'wide', lift: 0.25 })]] },
+    { set: 'SURFACE', at: [10, 0], keys: [[10, 0, AUTO(['moxie'], { from: [0.2, 0.35, 1], pad: 1.2 })], [10, 0.5, AUTO(['moxie'], { from: [0.5, 0.2, 1], pad: 1.0 })]] },
+    { set: 'SURFACE', at: [10, 0.5], keys: [[10, 0.5, AUTO(['moxie', 'raka'], { from: [-0.3, 0.2, 1], mode: 'wide' })], [11, 0, AUTO(['moxie', 'raka'], { from: [0.0, 0.3, 1], mode: 'wide', pad: 1.1 })]] },
+    { set: 'HAB', at: [11, 0], keys: [[11, 0, AUTO(['piko', 'tank'], { from: [0.2, 0.25, 1], mode: 'wide' })], [11, 0.45, AUTO(['piko', 'tank'], { from: [-0.1, 0.15, 1], mode: 'medium' })]] },
+    { set: 'HAB', at: [11, 0.45], keys: [[11, 0.45, AUTO(['piko', 'rakaH'], { from: [0.4, 0.2, 1], mode: 'wide', lift: 0.25 })], [12, 0, AUTO(['piko', 'rakaH'], { from: [-0.1, 0.2, 1], mode: 'wide', lift: 0.25 })]] },
     { set: 'HAB', at: [12, 0], keys: [[12, 0, AUTO(['rakaH', 'console'], { from: [-0.3, 0.25, 1], mode: 'wide' })], [12, 0.5, AUTO(['console'], { from: [-0.1, 0.15, 1], pad: 1.1 })]] },
     { set: 'HAB', at: [12, 0.5], keys: [[12, 0.5, AUTO(['console'], { from: [0.1, 0.1, 1], pad: 0.95 })], [13, 0, AUTO(['console'], { from: [-0.1, 0.1, 1], pad: 1.25 })]] },
     { set: 'HAB', at: [13, 0], keys: [[13, 0, AUTO(['console'], { from: [0.05, 0.1, 1], pad: 1.0 })], [13, 0.45, AUTO(['console', 'rakaH'], { from: [0.2, 0.15, 1], mode: 'wide' })]] },
