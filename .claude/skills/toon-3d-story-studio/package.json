@@ -1,0 +1,12 @@
+{
+  "name": "toon-3d-story-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "9:16 3D toon story shorts engine (OXNEET look) with auto-framing and QA gates",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.0",
+    "playwright": "^1.48.0",
+    "three": "0.164.1"
+  }
+}

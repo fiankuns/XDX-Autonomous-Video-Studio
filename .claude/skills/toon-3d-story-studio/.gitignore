@@ -1,0 +1,6 @@
+node_modules/
+**/build/
+**/renders/
+*.mp4
+*.wav
+*.mp3

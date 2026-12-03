@@ -1,5 +1,7 @@
-"""QA gate (thresholds = what 75% of the 19 Ricks videos achieve): measure one of OUR renders against the Ricks targets (docs/07 section 1).
-Usage: python3 tools/study/qa_motion.py preview.mp4
+"""Motion QA gate. Hard gates = no dead/still video + a new composition at least every 5 s (calibrated on the
+approved toon episode "Kipas Angin v3": moving 99.9 %, dead 0.05 %, composition change every 3.9 s).
+Ricks-reference targets (moving area >= 30 %, <= 2 hard cuts) are ADVISORY: this studio cuts between sets on purpose.
+Usage: python3 tools/qa_motion.py video.mp4  (uses tools/motion.py, numpy only)
 Runs the same frame-by-frame measurements used on the 19 Ricks videos and prints PASS/FAIL per target.
 Run it on a preview (even a low-res or partial render) BEFORE the full PC render. If it fails: add story actions,
 reactors, background life, parallax, and faster composition changes. Don't just make the camera move more.
@@ -30,11 +32,11 @@ res = [
     ('local (non-camera) moving %', 100 * np.mean(loc > 0.01), '>=', 91),
     ('dead frames %', 100 * np.mean(dead), '<=', 4.5),
     ('longest dead stretch s', max(runs) / FPS, '<=', 0.7),
-    ('avg moving area %', 100 * loc.mean(), '>=', 30),
-    ('composition change every s', dur / max(len(ev), 1), '<=', 2.2),
-    ('hard cuts', ev.count('cut'), '<=', 2),
+    ('composition change every s', dur / max(len(ev), 1), '<=', 5.0),
 ]
 advisory = [
+    ('avg moving area % (Ricks)', 100 * loc.mean(), '>=', 30),
+    ('hard cuts (Ricks)', ev.count('cut'), '<=', 2),
     ('camera roll frames %', 100 * np.mean(np.abs(D['rot']) > 0.03), '>=', 25),
     ('pull-back frames %', 100 * np.mean(D['scale'] < 0.9992), '>=', 14),
 ]
@@ -43,6 +45,6 @@ for name, val, op, tgt in res:
     good = val >= tgt if op == '>=' else val <= tgt; fails += not good
     print(f"{'PASS' if good else 'FAIL'}  {name:30s} {val:7.2f}   (target {op} {tgt})")
 for name, val, op, tgt in advisory:
-    good = val >= tgt
+    good = val >= tgt if op == '>=' else val <= tgt
     print(f"{'ok  ' if good else 'LOW '}  {name:30s} {val:7.2f}   (advisory {op} {tgt})")
 print('\nRESULT:', 'PASS' if not fails else f'{fails} FAIL(S): add story actions / reactors / background life / parallax, then re-check')

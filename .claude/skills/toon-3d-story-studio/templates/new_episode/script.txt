@@ -1,0 +1,7 @@
+# Satu baris = satu segmen narasi (dibaca utuh oleh voice). Baris diawali # diabaikan.
+# Pola wajib (dicek tools/lint_script.py): HOOK aksi+konflik -> pertanyaan -> TWIST "ternyata" -> UJI di layar -> penjelasan -> CALLBACK karakter.
+Rara menjatuhkan es batu ke gelas jusnya, dan esnya malah mengapung!
+Lho, kok batu bisa mengambang?
+Ternyata, air yang membeku justru mengembang.
+Coba kita uji. Sebelum beku, air mengisi gelas sampai garis. Sesudah beku? Esnya menyembul di atas garis!
+RARA! Jusnya jangan ditumpahkan!

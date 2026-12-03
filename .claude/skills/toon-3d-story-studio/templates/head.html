@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>{{TITLE}}</title>
+<style>
+  @font-face{font-family:'Anton';src:url('node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;background:#000;overflow:hidden;font-family:'Anton',sans-serif;color:#fff}
+  #stage-wrap{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden}
+  canvas#gl{width:540px;height:960px;display:block}
+  #controls{display:none}
+  /* HUD band = top 150px. Never put story-critical props there. */
+  #top-bar{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:10}
+  .badge{background:rgba(16,13,11,.80);border:2px solid rgba(255,255,255,.18);padding:4px 11px;border-radius:999px;font-size:13px;letter-spacing:.8px;display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#ffd426}
+  #science-hud{position:absolute;top:58px;left:16px;right:16px;z-index:12;opacity:0}
+  .hud-pill{display:inline-block;background:#ffd426;color:#14100d;font-size:15px;padding:4px 12px;border-radius:999px;border:3px solid #14100d;box-shadow:3px 3px 0 #14100d;letter-spacing:.8px}
+  .hud-card{margin-top:7px;background:rgba(20,16,13,.88);border:3px solid #14100d;box-shadow:4px 4px 0 #14100d;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .hud-metric{font-family:sans-serif;font-weight:700;font-size:14px;color:#f4ede4}
+  .hud-val{font-size:26px;letter-spacing:.6px;color:#ffd426;white-space:nowrap}
+  .bar-wrap{width:100%;height:8px;background:#2e2622;border-radius:99px;overflow:hidden;margin-top:6px;border:2px solid #14100d}
+  #bar-fill{height:100%;width:12%;background:linear-gradient(90deg,#38bdf8,#f97316,#ef4444)}
+  #stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:14;opacity:0}
+  .stamp-box{font-size:44px;letter-spacing:2px;color:#ef4444;background:rgba(20,10,10,.9);border:6px solid #ef4444;border-radius:14px;padding:6px 22px;box-shadow:0 8px 24px rgba(0,0,0,.65)}
+  /* Caption band = y 600..730. Words are separate spans joined by real spaces (no merged words). */
+  #sub-wrap{position:absolute;left:24px;right:24px;top:600px;height:130px;text-align:center;z-index:15;display:flex;align-items:center;justify-content:center}
+  #sub-text{font-size:40px;line-height:1.1;letter-spacing:.8px;text-transform:uppercase;color:#fff;
+    -webkit-text-stroke:5px #100d0b;paint-order:stroke fill;text-shadow:0 4px 0 #100d0b,0 6px 14px rgba(0,0,0,.7)}
+  #sub-text .w{display:inline-block;margin:0 7px}
+  #sub-text .hi{color:#ffd426}
+</style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <canvas id="gl"></canvas>
+    <div id="top-bar">
+      <div class="badge"><span class="dot"></span><span id="ep-title"></span></div>
+      <div class="badge" id="scene-badge"></div>
+    </div>
+    <div id="science-hud">
+      <div class="hud-pill" id="hud-pill">-</div>
+      <div class="hud-card">
+        <div style="flex:1"><div class="hud-metric" id="hud-metric">-</div><div class="bar-wrap"><div id="bar-fill"></div></div></div>
+        <div class="hud-val" id="hud-val">-</div>
+      </div>
+    </div>
+    <div id="stamp"><div class="stamp-box" id="stamp-text"></div></div>
+    <div id="sub-wrap"><div id="sub-text"></div></div>
+  </div>
+  <div id="controls"></div>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { M, spline, lerp, clamp, ramp } from './motion.js';
