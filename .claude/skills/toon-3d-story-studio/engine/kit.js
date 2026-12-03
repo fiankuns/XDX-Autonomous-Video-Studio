@@ -390,7 +390,7 @@ function solveFrame(k, setName) {
 }
 
 // ============================================================
-// J-HEAD HERO RIG — the studio's main character (from the owner's design sheet), rebuilt in the
+// J-HEAD HERO RIG — KUNTOD, the studio's main character (from the owner's design sheet), rebuilt in the
 // locked OXNEET look: soft extruded "pillow" head + 2D pop-on face stickers + Sobel ink.
 // makeChar(set, name, { rig: 'jhead', outfit: 'singlet' | 'suit', suitTex }, pos)
 // Same API as buildOxneetChar (root, headPivot, body, armL/R, handL/R, setExpr, setChubby, fx).

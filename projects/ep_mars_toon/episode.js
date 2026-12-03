@@ -8,9 +8,9 @@ const suitTex = (tag, tagFront = false) => makeCanvasTex(512, 512, (g, w, h) => 
   g.fillStyle = '#5b6770'; g.fillRect(0, 300, w, 40); g.fillRect(0, 0, w, 26);
   g.fillStyle = '#2bb3a3'; g.beginPath(); g.arc(256, 145, 30, 0, 7); g.fill();          // back patch
   g.font = 'bold 44px sans-serif';
-  for (const x0 of tagFront ? [-75, 437] : [70]) { g.fillStyle = '#e8e2d6'; g.fillRect(x0, 110, 150, 70); g.fillStyle = '#2e3a45'; g.fillText(tag, x0 + 12, 160); }   // front = u 0/1 on a cylinder
+  for (const x0 of tagFront ? [-100, 412] : [60]) { g.fillStyle = '#e8e2d6'; g.fillRect(x0, 110, 200, 70); g.fillStyle = '#2e3a45'; g.font = 'bold 40px sans-serif'; g.fillText(tag, x0 + 14, 160); }   // front = u 0/1 on a cylinder
 });
-const texSuit = suitTex('RAKA', true), texCrew = suitTex('KRU');
+const texSuit = suitTex('KUNTOD', true), texCrew = suitTex('KRU');
 const texHabWall = makeCanvasTex(512, 512, (g, w, h) => {
   g.fillStyle = '#e6eaee'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a9b4bf'; g.lineWidth = 6;
   for (let x = 0; x <= w; x += 128) for (let y = 0; y <= h; y += 128) { g.strokeRect(x + 6, y + 6, 116, 116); g.fillStyle = '#c9d1d8'; for (const [a, b] of [[16, 16], [106, 16], [16, 106], [106, 106]]) { g.beginPath(); g.arc(x + a, y + b, 5, 0, 7); g.fill(); } }
@@ -31,8 +31,8 @@ const texMarsView = makeCanvasTex(512, 256, (g, w, h) => {
   g.fillStyle = '#8f4224'; g.beginPath(); g.moveTo(0, 170); for (let x = 0; x <= w; x += 32) g.lineTo(x, 150 + Math.sin(x * 0.03) * 22); g.lineTo(w, h); g.lineTo(0, h); g.fill();
   g.fillStyle = '#c1663a'; g.fillRect(0, 205, w, 51); g.fillStyle = '#fff4d6'; g.beginPath(); g.arc(400, 60, 14, 0, 7); g.fill();
 });
-// Raka = the studio's J-head hero rig (main character). Suit + glass bubble helmet outside, signature singlet inside.
-function buildRaka(set, name, pos, outfit = 'singlet') {
+// Kuntod = the studio's J-head hero rig (main character). Suit + glass bubble helmet outside, signature singlet inside.
+function buildKuntod(set, name, pos, outfit = 'singlet') {
   const ch = makeChar(set, name, { rig: 'jhead', outfit, suitTex: texSuit, hairColor: '#5e3d24' }, pos);
   const helmet = markSkipNormal(new THREE.Mesh(new THREE.SphereGeometry(0.64, 32, 22), new THREE.MeshStandardMaterial({ color: '#dbeafe', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.25, depthWrite: false })));
   helmet.position.set(-0.05, 0.56, 0);
@@ -111,7 +111,7 @@ const frameMat = std({ color: '#475569', metalness: 0.4, roughness: 0.4 });
 const AZ = 2.15; airlock.add(mesh(new THREE.BoxGeometry(0.12, LINTEL, 0.14), frameMat, -0.85, LINTEL / 2, AZ), mesh(new THREE.BoxGeometry(0.12, LINTEL, 0.14), frameMat, 0.85, LINTEL / 2, AZ), mesh(new THREE.BoxGeometry(1.82, 0.14, 0.16), frameMat, 0, LINTEL + 0.07, AZ));
 for (const x of [-0.85, 0.85]) airlock.add(mesh(new THREE.BoxGeometry(0.1, 0.1, AZ - 1.7), frameMat, x, LINTEL + 0.07, (AZ + 1.7) / 2));
 castAll(airlock); reg('airlock', airlock);
-const raka = buildRaka(setSurf, 'raka', [0, 0, 1.95], 'suit');
+const kuntod = buildKuntod(setSurf, 'kuntod', [0, 0, 1.95], 'suit');
 const bonk = sign(setSurf, 'DUK!', '', { bg: '#fde047', w: 0.55, h: 0.3, pos: [0.5, LINTEL + 0.4, 2.3], rotY: 0 });
 // CO2 molecules + thermometer
 const co2 = [];
@@ -227,7 +227,7 @@ const DUCT_Y = HERO_TOP + 0.3;
 const duct = mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.2, 12).rotateZ(Math.PI / 2), std({ color: '#f28c38' }), 0.3, DUCT_Y + 0.09, 0.15); setHab.add(duct); castAll(duct);
 for (const x of [-0.6, 1.2]) setHab.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 4.5 - DUCT_Y, 6), std({ color: '#94a3b8' }), x, (4.5 + DUCT_Y) / 2, 0.15));
 const bonk2 = sign(setHab, 'DUK!', '', { bg: '#fde047', w: 0.55, h: 0.3, pos: [0.75, DUCT_Y + 0.5, 0.45] });
-const rakaH = buildRaka(setHab, 'rakaH', [0.6, 0, 1.2]);
+const kuntodH = buildKuntod(setHab, 'kuntodH', [0.6, 0, 1.2]);
 const piko = buildPiko(setHab, 'piko', [0.3, 0, 0.9]);
 const dina = buildCrew(setHab, 'dina', [2.1, 0, -1.15], -0.5, { hasBun: true, heightScale: 0.98 });
 const can = mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.14, 12), std({ color: '#2bb3a3' })); can.position.set(0, -0.48, 0.05); dina.armR.add(can);
@@ -271,38 +271,38 @@ const dens = []; for (let i = 0; i < 30; i++) { const d = mesh(new THREE.SphereG
 bone.add(mesh(new THREE.BoxGeometry(0.05, 0.05, 0.05), std({ color: '#334155' }), 0, 0, -0.2));
 castAll(bone); reg('bone', bone);
 const boneTag = sign(setLab, '-1,5%', 'per bulan', { bg: '#ef4444', fg: '#fff', w: 0.6, h: 0.3, pos: [1.6, 1.55, 0.6], rotY: -0.3 });
-const rakaL = buildRaka(setLab, 'rakaL', [-0.7, 0.1, 2.0]);
+const kuntodL = buildKuntod(setLab, 'kuntodL', [-0.7, 0.1, 2.0]);
 const pikoL = buildPiko(setLab, 'pikoL', [1.6, 0, 1.6]);
 const bayu = buildCrew(setLab, 'bayu', [-2.3, 0, -0.2], 0.5, { hasGlasses: true });
 
 // ============================================================ PER-SET ACTION
 const W = (i, u) => S(i, u);
 function updateSurf(t) {
-  raka.helmet(true); raka.packOn(true); raka.root.visible = raka.shadow.visible = true;
+  kuntod.helmet(true); kuntod.packOn(true); kuntod.root.visible = kuntod.shadow.visible = true;
   bonk.visible = false; co2Tag.visible = false; thermo.root.visible = t >= S(6) && t < S(8);
   co2.forEach(m => m.visible = false); frost.forEach(f => f.visible = false); rays.forEach(r => r.visible = false); sparks.forEach(s => s.material.opacity = 0); bubbles.forEach(b => b.visible = false);
   let shake = 0;
   if (t < S(2)) { // hook: jump out of the airlock, bonk the lintel, then float
     const tb = S(0, 0.5);
-    if (t < tb) { const k = clamp((t - S(0, 0.15)) / (tb - S(0, 0.15))); raka.place(0, Math.sin(k * Math.PI / 2) * 0.22, lerp(1.95, AZ, k), 0); act(raka, t, 'big_grin', {}); raka.armL.rotation.z = -1.2 * k; raka.armR.rotation.z = 1.2 * k; }
-    else if (t < S(1)) { const k = clamp((t - tb) / (S(1) - tb)); raka.place(0, 0.22 * (1 - M.easeIn(k)), lerp(AZ, 2.6, k), 0); act(raka, t, 'shock', { sweat: true }); raka.headPivot.rotation.z = 0.25 * Math.sin(t * 20) * (1 - k); raka.armR.rotation.z = 2.6; raka.armL.rotation.z = -0.4; popIn(bonk, t, tb); shake = t < tb + 0.5 ? 1 : 0; }
-    else { const u = U(1, t), hop = Math.sin(frac(u * 1.0) * Math.PI); raka.place(lerp(0, -1.6, u), hop * 0.9, lerp(2.6, 3.4, u), -0.6); act(raka, t, u < 0.5 ? 'skeptic' : 'happy_arcs', {}, { talk: u < 0.5 }); raka.armL.rotation.z = -1.4 - hop * 0.5; raka.armR.rotation.z = 1.4 + hop * 0.5; }
-    setHud(t < S(1) ? clamp(t / 0.2) : 1, t < S(1) ? 'SOL 1 · MARS' : 'LOMPATAN RAKA', t < S(1) ? 'Hari pertama di luar habitat' : 'Tinggi lompatan', t < S(1) ? 'HARI 1' : '3× BUMI', 90);
+    if (t < tb) { const k = clamp((t - S(0, 0.15)) / (tb - S(0, 0.15))); kuntod.place(0, Math.sin(k * Math.PI / 2) * 0.22, lerp(1.95, AZ, k), 0); act(kuntod, t, 'big_grin', {}); kuntod.armL.rotation.z = -1.2 * k; kuntod.armR.rotation.z = 1.2 * k; }
+    else if (t < S(1)) { const k = clamp((t - tb) / (S(1) - tb)); kuntod.place(0, 0.22 * (1 - M.easeIn(k)), lerp(AZ, 2.6, k), 0); act(kuntod, t, 'shock', { sweat: true }); kuntod.headPivot.rotation.z = 0.25 * Math.sin(t * 20) * (1 - k); kuntod.armR.rotation.z = 2.6; kuntod.armL.rotation.z = -0.4; popIn(bonk, t, tb); shake = t < tb + 0.5 ? 1 : 0; }
+    else { const u = U(1, t), hop = Math.sin(frac(u * 1.0) * Math.PI); kuntod.place(lerp(0, -1.6, u), hop * 0.9, lerp(2.6, 3.4, u), -0.6); act(kuntod, t, u < 0.5 ? 'skeptic' : 'happy_arcs', {}, { talk: u < 0.5 }); kuntod.armL.rotation.z = -1.4 - hop * 0.5; kuntod.armR.rotation.z = 1.4 + hop * 0.5; }
+    setHud(t < S(1) ? clamp(t / 0.2) : 1, t < S(1) ? 'SOL 1 · MARS' : 'LOMPATAN KUNTOD', t < S(1) ? 'Hari pertama di luar habitat' : 'Tinggi lompatan', t < S(1) ? 'HARI 1' : '3× BUMI', 90);
   } else if (t < S(8)) { // air, cold, radiation
-    raka.place(-0.8, 0, 3.0, 0.3);
+    kuntod.place(-0.8, 0, 3.0, 0.3);
     if (t < S(7)) { const u = U(6, t);
       co2.forEach((m, i) => { m.visible = true; const a = i * 0.7 + t * 0.2; m.position.set(-2.4 + (i % 3) * 0.9 + Math.sin(a) * 0.2, 0.8 + Math.floor(i / 3) * 0.5 + Math.sin(t + i) * 0.08, 1.8 + (i % 2) * 0.6); m.rotation.set(t + i, t * 0.7, 0); });
       popIn(co2Tag, t, S(6, 0.15));
       frost.forEach((f, i) => { f.visible = u > 0.55; const w = frac(t * 0.5 + i / 12); f.position.set(-0.8 + Math.sin(i * 2.1) * 0.35, 1.9 - w * 1.5, 3.0 + Math.cos(i * 2.1) * 0.3); });
-      act(raka, t, u < 0.55 ? 'skeptic' : 'shock', { sweat: false }); raka.root.position.x += u > 0.55 ? Math.sin(t * 40) * 0.015 : 0; raka.armL.rotation.z = u > 0.55 ? -0.6 : 0; raka.armR.rotation.z = u > 0.55 ? 0.6 : 0.2;
+      act(kuntod, t, u < 0.55 ? 'skeptic' : 'shock', { sweat: false }); kuntod.root.position.x += u > 0.55 ? Math.sin(t * 40) * 0.015 : 0; kuntod.armL.rotation.z = u > 0.55 ? -0.6 : 0; kuntod.armR.rotation.z = u > 0.55 ? 0.6 : 0.2;
       setHud(1, u < 0.55 ? 'UDARA MARS' : 'SUHU RATA-RATA', u < 0.55 ? 'Karbon dioksida · tekanan < 1% Bumi' : 'Di luar habitat', u < 0.55 ? '95% CO2' : '-65°C', u < 0.55 ? 95 : 8);
     } else { const u = U(7, t);
       rays.forEach((r, i) => { const w = frac(t * 0.9 + i * 0.37), x = -1.4 + (i % 5) * 0.7, z = -1.2 + (i % 3) * 0.6; r.visible = true; r.position.set(x + (1 - w) * 1.2, 1.6 + (1 - w) * 6, z + (1 - w) * 0.6); r.rotation.z = 0.2; r.material.opacity = w < 0.9 ? 0.95 : (1 - w) * 9; sparks[i].position.set(x, 1.6 + Math.max(0, 1.5 - Math.hypot(x, z + 0.8)) * 0.1, z); sparks[i].material.opacity = w > 0.85 ? (1 - w) * 6 : 0; });
-      act(raka, t, u < 0.5 ? 'shock' : 'skeptic', { sweat: true }); raka.headPivot.rotation.x = -0.3; raka.armR.rotation.z = 1.0;
-      setHud(1, 'RADIASI PERMUKAAN', 'Dosimeter Raka · 0,64 mSv per hari', Math.round(clamp(u / 0.85) * 64) + ' mSv', clamp(u / 0.85) * 100);
+      act(kuntod, t, u < 0.5 ? 'shock' : 'skeptic', { sweat: true }); kuntod.headPivot.rotation.x = -0.3; kuntod.armR.rotation.z = 1.0;
+      setHud(1, 'RADIASI PERMUKAAN', 'Dosimeter Kuntod · 0,64 mSv per hari', Math.round(clamp(u / 0.85) * 64) + ' mSv', clamp(u / 0.85) * 100);
     }
   } else { // MOXIE
-    const u = U(10, t); raka.place(1.3, 0, 2.3, 0.6); act(raka, t, u < 0.4 ? 'skeptic' : 'big_grin', {}); raka.armR.rotation.z = u > 0.4 ? 1.4 : 0.2;
+    const u = U(10, t); kuntod.place(1.3, 0, 2.3, 0.6); act(kuntod, t, u < 0.4 ? 'skeptic' : 'big_grin', {}); kuntod.armR.rotation.z = u > 0.4 ? 1.4 : 0.2;
     bubbles.forEach((b, i) => { b.visible = true; const w = frac(t * 0.6 + i / 8); b.position.set(2.3 + 0.2 + w * 0.95, 0.55 + Math.sin(w * Math.PI) * 0.12, 1.0); b.scale.setScalar(Math.min(1, w * 5, (1 - w) * 5)); });
     intake.rotation.y = t * 3;
     setHud(1, 'MOXIE', 'Membuat oksigen dari udara Mars', 'O2 ✓', 30 + 60 * clamp(u));
@@ -313,7 +313,7 @@ function updateHab(t) {
   { const end = t >= S(13, 0.6); dina.place(2.1, 0, -1.15, end ? -1.1 : -0.5);
     act(dina, t, end ? 'happy_arcs' : t >= S(9) && t < S(10) ? 'skeptic' : 'deadpan', {}, { talk: end });
     if (end) { dina.armL.rotation.z = -0.6; dina.armR.rotation.z = 0.6; dina.body.position.y = 0.72 + Math.abs(Math.sin(t * 14)) * 0.02; } else { dina.armR.rotation.x = -0.9 + Math.sin(t * 2) * 0.15; dina.headPivot.rotation.x = 0.2; } }
-  rakaH.helmet(false); rakaH.packOn(false); rakaH.root.visible = rakaH.shadow.visible = true;
+  kuntodH.helmet(false); kuntodH.packOn(false); kuntodH.root.visible = kuntodH.shadow.visible = true;
   holo.visible = holoBeam.visible = dogTag.visible = false; bonk2.visible = false;
   // clocks: Mars hand lags behind Earth
   const cs = t >= S(4) && t < S(6) ? clamp((t - S(4)) / (S(6) - S(4))) * 60 : 0;
@@ -326,31 +326,31 @@ function updateHab(t) {
   piko.reach(0.25, 0.2); piko.place(0.3, 0.9, 0);
   let shake = 0;
   if (t < S(6)) { // sol + bonus hours
-    if (t < S(5)) { const u = U(4, t); rakaH.place(0.1, 0, 0.4, -0.5); act(rakaH, t, 'skeptic', {}); rakaH.headPivot.rotation.set(-0.25, 0, 0); rakaH.armR.rotation.z = 1.3;
+    if (t < S(5)) { const u = U(4, t); kuntodH.place(0.1, 0, 0.4, -0.5); act(kuntodH, t, 'skeptic', {}); kuntodH.headPivot.rotation.set(-0.25, 0, 0); kuntodH.armR.rotation.z = 1.3;
       piko.place(0.85, 0.75, -0.3); piko.act(t, 'happy_arcs', { talk: true });
       setHud(1, '1 SOL = 1 HARI MARS', 'Lebih panjang dari hari Bumi', '+39 MENIT', 40 + 50 * u);
-    } else { const u = U(5, t); rakaH.place(1.5, 0, 1.0, u < 0.4 ? -0.2 : -0.7); act(rakaH, t, u < 0.4 ? 'big_grin' : u < 0.75 ? 'skeptic' : 'shock', { sweat: u > 0.75 }); rakaH.armL.rotation.z = u < 0.4 ? -2.2 : 0; rakaH.armR.rotation.z = u < 0.4 ? 2.2 : 0.2;
+    } else { const u = U(5, t); kuntodH.place(1.5, 0, 1.0, u < 0.4 ? -0.2 : -0.7); act(kuntodH, t, u < 0.4 ? 'big_grin' : u < 0.75 ? 'skeptic' : 'shock', { sweat: u > 0.75 }); kuntodH.armL.rotation.z = u < 0.4 ? -2.2 : 0; kuntodH.armR.rotation.z = u < 0.4 ? 2.2 : 0.2;
       piko.place(2.3, 1.6, -1.2); piko.act(t, 'big_grin', { talk: u > 0.4 }); piko.reach(0.55 + Math.sin(t * 5) * 0.05, 1.6);
       setHud(1, '100 SOL', 'Bonus waktu dibanding 100 hari Bumi', '+66 JAM', 30 + 70 * clamp(u / 0.8));
     }
   } else if (t < S(11)) { // exercise (seg 9)
-    const u = U(9, t); rakaH.place(-1.7, 0.17 + Math.abs(Math.sin(t * 9)) * 0.08, 1.0, 0); act(rakaH, t, u < 0.6 ? 'skeptic' : 'angry', { sweat: true }, { talk: u > 0.6 });
-    rakaH.armL.rotation.x = Math.sin(t * 9) * 0.8; rakaH.armR.rotation.x = -Math.sin(t * 9) * 0.8;
+    const u = U(9, t); kuntodH.place(-1.7, 0.17 + Math.abs(Math.sin(t * 9)) * 0.08, 1.0, 0); act(kuntodH, t, u < 0.6 ? 'skeptic' : 'angry', { sweat: true }, { talk: u > 0.6 });
+    kuntodH.armL.rotation.x = Math.sin(t * 9) * 0.8; kuntodH.armR.rotation.x = -Math.sin(t * 9) * 0.8;
     piko.place(-0.7, 1.4, -0.5); piko.act(t, 'deadpan', { talk: u > 0.75 }); piko.reach(0.35, 1.4);
     setHud(1, 'WAJIB OLAHRAGA', 'Efek gravitasi Mars pada tulang belum diukur', '2 JAM/HARI', 60 + 30 * Math.sin(t * 2));
   } else if (t < S(12)) { // 122 g = small dog 10 h (hologram)
-    const u = U(11, t); rakaH.place(1.0, 0, 1.3, -0.4); act(rakaH, t, u < 0.5 ? 'skeptic' : 'happy_arcs', {}); rakaH.armR.rotation.z = 0.8;
+    const u = U(11, t); kuntodH.place(1.0, 0, 1.3, -0.4); act(kuntodH, t, u < 0.5 ? 'skeptic' : 'happy_arcs', {}); kuntodH.armR.rotation.z = 0.8;
     piko.place(0.0, 0.5, 0.2); piko.act(t, 'happy_arcs', { talk: true }); piko.reach(0.3, 2.4);
     holo.visible = holoBeam.visible = u > 0.15; holo.position.set(0.0, 1.55 + Math.sin(t * 2) * 0.03, 0.5); holo.rotation.y = t * 0.6; holo.userData.tail.rotation.z = 0.9 + Math.sin(t * 14) * 0.4; holo.scale.setScalar(pop(t, S(11, 0.15)) * 1.3);
     holoBeam.position.set(0.0, 1.2, 0.5); popIn(dogTag, t, S(11, 0.45));
     setHud(1, 'OKSIGEN MOXIE', 'Total sepanjang misi', '122 g', 45);
   } else { // message + reply callback
     piko.place(2.65, 0.95, -0.6);
-    if (t < S(13)) { const u = U(12, t); rakaH.place(0.75, 0, 0.15, Math.PI / 2); act(rakaH, t, u < 0.5 ? 'big_grin' : 'deadpan', {}, { talk: u < 0.4 }); rakaH.armL.rotation.x = -1.2 + Math.sin(t * 18) * 0.1; rakaH.armR.rotation.x = -1.2 - Math.sin(t * 18) * 0.1; rakaH.headPivot.rotation.y = u > 0.45 ? -0.6 : 0;
+    if (t < S(13)) { const u = U(12, t); kuntodH.place(0.75, 0, 0.15, Math.PI / 2); act(kuntodH, t, u < 0.5 ? 'big_grin' : 'deadpan', {}, { talk: u < 0.4 }); kuntodH.armL.rotation.x = -1.2 + Math.sin(t * 18) * 0.1; kuntodH.armR.rotation.x = -1.2 - Math.sin(t * 18) * 0.1; kuntodH.headPivot.rotation.y = u > 0.45 ? -0.6 : 0;
       piko.act(t, 'deadpan'); setHud(1, 'PESAN KE BUMI', 'Jeda sinyal sekali jalan', '3-22 MENIT', clamp(u / 0.9) * 100);
     } else { const u = U(13, t), tj = S(13, 0.55), k = clamp((t - tj) / 0.25), back = clamp((t - tj - 0.3) / 0.5);
-      rakaH.place(0.75, (k > 0 ? Math.sin(Math.min(1, k) * Math.PI / 2) * 0.35 * (1 - back) : 0), 0.15, Math.PI / 2 * (1 - clamp((u - 0.3) / 0.15)));
-      act(rakaH, t, u < 0.3 ? 'big_grin' : t < tj ? 'shock' : 'rage', { sweat: true, vein: t > tj }); rakaH.armL.rotation.z = t > tj ? -2.6 : -0.3; rakaH.armR.rotation.z = t > tj ? 2.6 : 0.3;
+      kuntodH.place(0.75, (k > 0 ? Math.sin(Math.min(1, k) * Math.PI / 2) * 0.35 * (1 - back) : 0), 0.15, Math.PI / 2 * (1 - clamp((u - 0.3) / 0.15)));
+      act(kuntodH, t, u < 0.3 ? 'big_grin' : t < tj ? 'shock' : 'rage', { sweat: true, vein: t > tj }); kuntodH.armL.rotation.z = t > tj ? -2.6 : -0.3; kuntodH.armR.rotation.z = t > tj ? 2.6 : 0.3;
       popIn(bonk2, t, tj + 0.2); shake = t > tj + 0.2 && t < tj + 0.8 ? 1 : 0;
       piko.act(t, 'deadpan', { talk: u > 0.7 }); piko.reach(0.4, 1.0);
       setHud(1, 'BALASAN MAMA', 'Diterima setelah', '20 MENIT', 100); setStamp(t, S(13, 0.75), DURATION + 1, 'PAKAI HELM!');
@@ -362,15 +362,15 @@ function updateLab(t) {
   { const u3 = t >= S(3) && t < S(4) ? U(3, t) : -1; bayu.place(-2.3, 0, -0.2, 0.5);
     act(bayu, t, u3 > 0.6 ? 'shock' : t >= S(8) ? 'skeptic' : 'deadpan', { sweat: u3 > 0.6 });
     bayu.armR.rotation.x = -1.0 + Math.sin(t * 7) * 0.12; bayu.armL.rotation.x = -0.9; if (u3 > 0.6) bayu.headPivot.rotation.x = -0.15; }
-  rakaL.helmet(false); rakaL.packOn(false); rakaL.root.visible = rakaL.shadow.visible = t < S(4);
+  kuntodL.helmet(false); kuntodL.packOn(false); kuntodL.root.visible = kuntodL.shadow.visible = t < S(4);
   // drop test: Earth ball falls 1 m in 0.45 s, Mars ball takes 0.73 s (g x 0.38)
   [[balls[0], 0.45], [balls[1], 0.73]].forEach(([b, T]) => { const c = (t - S(2)) % 1.2, k = clamp(c / T); b.position.y = 1.1 - 1.0 * k * k; });
   scaleE.set(0); scaleM.set(0); boneTag.visible = false; scaleE.g.visible = scaleM.g.visible = t < S(4); pikoL.place(1.6, 1.6, -0.5); pikoL.reach();
-  if (t < S(3)) { const u = U(2, t); rakaL.place(-1.45, 0, 0.05, 0.4); act(rakaL, t, 'skeptic', {}); rakaL.headPivot.rotation.y = 0.3; pikoL.act(t, 'happy_arcs', { talk: true }); pikoL.reach(0.5, 2.0);
+  if (t < S(3)) { const u = U(2, t); kuntodL.place(-1.45, 0, 0.05, 0.4); act(kuntodL, t, 'skeptic', {}); kuntodL.headPivot.rotation.y = 0.3; pikoL.act(t, 'happy_arcs', { talk: true }); pikoL.reach(0.5, 2.0);
     setHud(1, 'UJI JATUH BEBAS', 'Gravitasi Mars dibanding Bumi', '38%', 38);
   } else if (t < S(4)) { const u = U(3, t), onM = u > 0.5, hop = clamp((u - 0.45) / 0.12);
-    rakaL.place(lerp(-0.7, 0.7, M.smooth(hop)), 0.1 + Math.sin(hop * Math.PI) * 0.5, 2.0, 0);
-    act(rakaL, t, !onM ? 'deadpan' : u < 0.8 ? 'shock' : 'big_grin', {}); rakaL.armL.rotation.z = onM ? -2.2 : 0; rakaL.armR.rotation.z = onM ? 2.2 : 0.2;
+    kuntodL.place(lerp(-0.7, 0.7, M.smooth(hop)), 0.1 + Math.sin(hop * Math.PI) * 0.5, 2.0, 0);
+    act(kuntodL, t, !onM ? 'deadpan' : u < 0.8 ? 'shock' : 'big_grin', {}); kuntodL.armL.rotation.z = onM ? -2.2 : 0; kuntodL.armR.rotation.z = onM ? 2.2 : 0.2;
     scaleE.set(u > 0.08 && u < 0.45 ? 70 : 0); scaleM.set(u > 0.57 ? (u < 0.65 ? Math.round(70 - (u - 0.57) / 0.08 * 43) : 27) : 0);
     pikoL.act(t, 'deadpan'); setHud(1, onM ? 'TIMBANGAN MARS' : 'TIMBANGAN BUMI', 'Massa tetap · berat berubah', onM ? '27 kg' : '70 kg', onM ? 38 : 100);
     setStamp(t, S(3, 0.72), S(3, 1) + 0.15, 'CUMA 27 KG!');
@@ -387,33 +387,33 @@ const EP = {
   title: 'EP MARS · 100 HARI',
   sets: { SURFACE: { badge: 'PERMUKAAN MARS', update: updateSurf }, HAB: { badge: 'HABITAT HAB-1', update: updateHab }, LAB: { badge: 'LAB MARS', update: updateLab } },
   shots: [
-    { set: 'SURFACE', at: [0, 0], keys: [[0, 0, AUTO(['habitat', 'raka'], { from: [0.35, 0.3, 1], mode: 'wide', dist: 1.5 })], [0, 0.45, AUTO(['raka', 'airlock'], { from: [0.4, 0.15, 1], mode: 'wide' }), 'easeOut']] },
-    { set: 'SURFACE', at: [0, 0.5], keys: [[0, 0.5, AUTO(['raka'], { from: [0.5, 0.1, 1], mode: 'medium' })], [1, 0, AUTO(['raka'], { from: [0.3, 0.05, 1], mode: 'close' })]] },
-    { set: 'SURFACE', at: [1, 0], keys: [[1, 0, AUTO(['raka'], { from: [0.8, 0.1, 1], mode: 'wide', pad: 1.3 })], [2, 0, AUTO(['raka'], { from: [-0.2, 0.25, 1], mode: 'wide', pad: 1.2 })]] },
+    { set: 'SURFACE', at: [0, 0], keys: [[0, 0, AUTO(['habitat', 'kuntod'], { from: [0.35, 0.3, 1], mode: 'wide', dist: 1.5 })], [0, 0.45, AUTO(['kuntod', 'airlock'], { from: [0.4, 0.15, 1], mode: 'wide' }), 'easeOut']] },
+    { set: 'SURFACE', at: [0, 0.5], keys: [[0, 0.5, AUTO(['kuntod'], { from: [0.5, 0.1, 1], mode: 'medium' })], [1, 0, AUTO(['kuntod'], { from: [0.3, 0.05, 1], mode: 'close' })]] },
+    { set: 'SURFACE', at: [1, 0], keys: [[1, 0, AUTO(['kuntod'], { from: [0.8, 0.1, 1], mode: 'wide', pad: 1.3 })], [2, 0, AUTO(['kuntod'], { from: [-0.2, 0.25, 1], mode: 'wide', pad: 1.2 })]] },
     { set: 'LAB', at: [2, 0], keys: [[2, 0, AUTO(['tubes'], { from: [0.0, 0.25, 1], pad: 1.2 })], [2, 0.5, AUTO(['tubes'], { from: [-0.3, 0.15, 1], pad: 1.05 })]] },
     { set: 'LAB', at: [2, 0.5], keys: [[2, 0.5, AUTO(['tubes', 'pikoL'], { from: [0.2, 0.3, 1], mode: 'wide' })], [3, 0, AUTO(['tubes', 'pikoL'], { from: [0.15, 0.15, 1], mode: 'wide', pad: 0.95 })]] },
-    { set: 'LAB', at: [3, 0], keys: [[3, 0, AUTO(['rakaL', 'scaleE', 'scaleM'], { from: [0, 0.12, 1], mode: 'wide', pad: 1.1 })], [3, 0.5, AUTO(['rakaL', 'scaleE', 'scaleM'], { from: [0.25, 0.08, 1], mode: 'wide' })]] },
-    { set: 'LAB', at: [3, 0.5], keys: [[3, 0.5, AUTO(['rakaL', 'scaleM'], { from: [0.1, 0.2, 1], mode: 'medium', pad: 1.15 })], [4, 0, AUTO(['rakaL', 'scaleM'], { from: [0.35, 0.15, 1], mode: 'wide' })]] },
+    { set: 'LAB', at: [3, 0], keys: [[3, 0, AUTO(['kuntodL', 'scaleE', 'scaleM'], { from: [0, 0.12, 1], mode: 'wide', pad: 1.1 })], [3, 0.5, AUTO(['kuntodL', 'scaleE', 'scaleM'], { from: [0.25, 0.08, 1], mode: 'wide' })]] },
+    { set: 'LAB', at: [3, 0.5], keys: [[3, 0.5, AUTO(['kuntodL', 'scaleM'], { from: [0.1, 0.2, 1], mode: 'medium', pad: 1.15 })], [4, 0, AUTO(['kuntodL', 'scaleM'], { from: [0.35, 0.15, 1], mode: 'wide' })]] },
     { set: 'HAB', at: [4, 0], keys: [[4, 0, AUTO(['clocks'], { from: [0.1, 0, 1], pad: 1.5 })], [4, 0.5, AUTO(['clocks'], { from: [-0.2, 0.05, 1], pad: 1.2 })]] },
-    { set: 'HAB', at: [4, 0.5], keys: [[4, 0.5, AUTO(['rakaH', 'piko'], { from: [0.35, 0.15, 1], mode: 'medium' })], [5, 0, AUTO(['clocks', 'rakaH'], { from: [0.2, 0.1, 1], mode: 'wide' })]] },
-    { set: 'HAB', at: [5, 0], keys: [[5, 0, AUTO(['rakaH', 'board'], { from: [-0.6, 0.2, 1], mode: 'wide' })], [5, 0.45, AUTO(['rakaH', 'board'], { from: [-0.3, 0.1, 1], mode: 'wide', pad: 0.95 })]] },
+    { set: 'HAB', at: [4, 0.5], keys: [[4, 0.5, AUTO(['kuntodH', 'piko'], { from: [0.35, 0.15, 1], mode: 'medium' })], [5, 0, AUTO(['clocks', 'kuntodH'], { from: [0.2, 0.1, 1], mode: 'wide' })]] },
+    { set: 'HAB', at: [5, 0], keys: [[5, 0, AUTO(['kuntodH', 'board'], { from: [-0.6, 0.2, 1], mode: 'wide' })], [5, 0.45, AUTO(['kuntodH', 'board'], { from: [-0.3, 0.1, 1], mode: 'wide', pad: 0.95 })]] },
     { set: 'HAB', at: [5, 0.45], keys: [[5, 0.45, AUTO(['board', 'piko'], { from: [-0.5, 0.15, 1], mode: 'wide' })], [6, 0, AUTO(['board'], { from: [-0.7, 0.1, 0.8], pad: 1.1 })]] },
-    { set: 'SURFACE', at: [6, 0], keys: [[6, 0, AUTO(['raka'], { from: [0.2, 0.35, 1], mode: 'wide', pad: 1.6 })], [6, 0.5, AUTO(['raka', 'thermo'], { from: [-0.1, 0.25, 1], mode: 'wide' })]] },
-    { set: 'SURFACE', at: [6, 0.5], keys: [[6, 0.5, AUTO(['thermo'], { from: [0.3, 0.2, 1], pad: 1.2 })], [7, 0, AUTO(['raka', 'thermo'], { from: [0.4, 0.15, 1], mode: 'medium' })]] },
-    { set: 'SURFACE', at: [7, 0], keys: [[7, 0, AUTO(['habitat'], { from: [0.3, 0.3, 1], mode: 'wide', dist: 1.2 })], [7, 0.5, AUTO(['habitat', 'raka'], { from: [0.1, 0.35, 1], mode: 'wide' })]] },
-    { set: 'SURFACE', at: [7, 0.5], keys: [[7, 0.5, AUTO(['raka'], { from: [0.3, 0.2, 1], mode: 'medium' })], [8, 0, AUTO(['raka'], { from: [0.1, 0.1, 1], mode: 'close' })]] },
+    { set: 'SURFACE', at: [6, 0], keys: [[6, 0, AUTO(['kuntod'], { from: [0.2, 0.35, 1], mode: 'wide', pad: 1.6 })], [6, 0.5, AUTO(['kuntod', 'thermo'], { from: [-0.1, 0.25, 1], mode: 'wide' })]] },
+    { set: 'SURFACE', at: [6, 0.5], keys: [[6, 0.5, AUTO(['thermo'], { from: [0.3, 0.2, 1], pad: 1.2 })], [7, 0, AUTO(['kuntod', 'thermo'], { from: [0.4, 0.15, 1], mode: 'medium' })]] },
+    { set: 'SURFACE', at: [7, 0], keys: [[7, 0, AUTO(['habitat'], { from: [0.3, 0.3, 1], mode: 'wide', dist: 1.2 })], [7, 0.5, AUTO(['habitat', 'kuntod'], { from: [0.1, 0.35, 1], mode: 'wide' })]] },
+    { set: 'SURFACE', at: [7, 0.5], keys: [[7, 0.5, AUTO(['kuntod'], { from: [0.3, 0.2, 1], mode: 'medium' })], [8, 0, AUTO(['kuntod'], { from: [0.1, 0.1, 1], mode: 'close' })]] },
     { set: 'LAB', at: [8, 0], keys: [[8, 0, AUTO(['bone'], { from: [0, 0.4, 1], pad: 1.5 })], [8, 0.5, AUTO(['bone'], { from: [0.3, 0.2, 1], pad: 1.2 })]] },
     { set: 'LAB', at: [8, 0.5], keys: [[8, 0.5, AUTO(['bone', 'pikoL'], { from: [-0.2, 0.3, 1], mode: 'wide' })], [9, 0, AUTO(['bone', 'pikoL'], { from: [0.2, 0.25, 1], mode: 'wide', pad: 0.95 })]] },
-    { set: 'HAB', at: [9, 0], keys: [[9, 0, AUTO(['rakaH', 'treadmill', 'piko'], { from: [0.3, 0.3, 1], mode: 'wide' })], [9, 0.55, AUTO(['rakaH'], { from: [0.5, 0.15, 1], mode: 'medium' })]] },
-    { set: 'HAB', at: [9, 0.55], keys: [[9, 0.55, AUTO(['piko', 'rakaH'], { from: [0.6, 0.2, 1], mode: 'medium' })], [10, 0, AUTO(['piko', 'rakaH'], { from: [0.3, 0.2, 1], mode: 'wide' })]] },
+    { set: 'HAB', at: [9, 0], keys: [[9, 0, AUTO(['kuntodH', 'treadmill', 'piko'], { from: [0.3, 0.3, 1], mode: 'wide' })], [9, 0.55, AUTO(['kuntodH'], { from: [0.5, 0.15, 1], mode: 'medium' })]] },
+    { set: 'HAB', at: [9, 0.55], keys: [[9, 0.55, AUTO(['piko', 'kuntodH'], { from: [0.6, 0.2, 1], mode: 'medium' })], [10, 0, AUTO(['piko', 'kuntodH'], { from: [0.3, 0.2, 1], mode: 'wide' })]] },
     { set: 'SURFACE', at: [10, 0], keys: [[10, 0, AUTO(['moxie'], { from: [0.2, 0.35, 1], pad: 1.2 })], [10, 0.5, AUTO(['moxie'], { from: [0.5, 0.2, 1], pad: 1.0 })]] },
-    { set: 'SURFACE', at: [10, 0.5], keys: [[10, 0.5, AUTO(['moxie', 'raka'], { from: [-0.3, 0.2, 1], mode: 'wide' })], [11, 0, AUTO(['moxie', 'raka'], { from: [0.0, 0.3, 1], mode: 'wide', pad: 1.1 })]] },
+    { set: 'SURFACE', at: [10, 0.5], keys: [[10, 0.5, AUTO(['moxie', 'kuntod'], { from: [-0.3, 0.2, 1], mode: 'wide' })], [11, 0, AUTO(['moxie', 'kuntod'], { from: [0.0, 0.3, 1], mode: 'wide', pad: 1.1 })]] },
     { set: 'HAB', at: [11, 0], keys: [[11, 0, AUTO(['piko', 'tank'], { from: [0.2, 0.25, 1], mode: 'wide' })], [11, 0.45, AUTO(['piko', 'tank'], { from: [-0.1, 0.15, 1], mode: 'medium' })]] },
-    { set: 'HAB', at: [11, 0.45], keys: [[11, 0.45, AUTO(['piko', 'rakaH'], { from: [0.4, 0.2, 1], mode: 'wide', lift: 0.25 })], [12, 0, AUTO(['piko', 'rakaH'], { from: [-0.1, 0.2, 1], mode: 'wide', lift: 0.25 })]] },
-    { set: 'HAB', at: [12, 0], keys: [[12, 0, AUTO(['rakaH', 'console'], { from: [-0.3, 0.25, 1], mode: 'wide' })], [12, 0.5, AUTO(['console'], { from: [-0.1, 0.15, 1], pad: 1.1 })]] },
+    { set: 'HAB', at: [11, 0.45], keys: [[11, 0.45, AUTO(['piko', 'kuntodH'], { from: [0.4, 0.2, 1], mode: 'wide', lift: 0.25 })], [12, 0, AUTO(['piko', 'kuntodH'], { from: [-0.1, 0.2, 1], mode: 'wide', lift: 0.25 })]] },
+    { set: 'HAB', at: [12, 0], keys: [[12, 0, AUTO(['kuntodH', 'console'], { from: [-0.3, 0.25, 1], mode: 'wide' })], [12, 0.5, AUTO(['console'], { from: [-0.1, 0.15, 1], pad: 1.1 })]] },
     { set: 'HAB', at: [12, 0.5], keys: [[12, 0.5, AUTO(['console'], { from: [0.1, 0.1, 1], pad: 0.95 })], [13, 0, AUTO(['console'], { from: [-0.1, 0.1, 1], pad: 1.25 })]] },
-    { set: 'HAB', at: [13, 0], keys: [[13, 0, AUTO(['console'], { from: [0.05, 0.1, 1], pad: 1.0 })], [13, 0.45, AUTO(['console', 'rakaH'], { from: [0.2, 0.15, 1], mode: 'wide' })]] },
-    { set: 'HAB', at: [13, 0.45], keys: [[13, 0.45, AUTO(['rakaH', 'piko'], { from: [0.4, 0.2, 1], mode: 'wide' })], [13, 1.6, AUTO(['rakaH', 'piko'], { from: [-0.05, 0.25, 1], mode: 'wide' })]] },
+    { set: 'HAB', at: [13, 0], keys: [[13, 0, AUTO(['console'], { from: [0.05, 0.1, 1], pad: 1.0 })], [13, 0.45, AUTO(['console', 'kuntodH'], { from: [0.2, 0.15, 1], mode: 'wide' })]] },
+    { set: 'HAB', at: [13, 0.45], keys: [[13, 0.45, AUTO(['kuntodH', 'piko'], { from: [0.4, 0.2, 1], mode: 'wide' })], [13, 1.6, AUTO(['kuntodH', 'piko'], { from: [-0.05, 0.25, 1], mode: 'wide' })]] },
   ],
   cues: {
     boing: [S(0, 0.5), S(13, 0.75)], thump: [S(0, 0.15)], pop: [S(6, 0.15), S(8, 0.4), S(11, 0.45)], ticks: [[S(4, 0), S(4, 0.9)]],
