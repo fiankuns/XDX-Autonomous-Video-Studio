@@ -42,3 +42,10 @@ projects/*/scenes/*.blend
 *auth_token*
 mcp_config.local.json
 antigravity_mcp_config.local.json
+
+# cartoon-3d-short skill: private style-study frames (fetched locally by scripts/install_cartoon_short_skill.sh, never published)
+.claude/skills/cartoon-3d-short/references/frames/
+.claude/skills/cartoon-3d-short/references/sheets/
+# Remotion stills/renders and bundle temp
+out/
+remotion-tmp/

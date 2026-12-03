@@ -10,16 +10,28 @@
     "verify:remotion": "node engines/web/remotion_timeline_spec.mjs --self-test"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.0.4",
+    "@remotion/bundler": "4.0.547",
     "@remotion/captions": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "@remotion/three": "4.0.547",
     "@remotion/transitions": "4.0.547",
     "animejs": "4.5.0",
     "d3-interpolate": "3.0.2",
     "d3-scale": "4.0.3",
     "d3-shape": "3.2.1",
     "lottie-web": "5.13.0",
+    "postprocessing": "6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.547",
     "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
   }
 }
