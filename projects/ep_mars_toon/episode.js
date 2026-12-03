@@ -8,7 +8,7 @@ const suitTex = (tag, tagFront = false) => makeCanvasTex(512, 512, (g, w, h) => 
   g.fillStyle = '#5b6770'; g.fillRect(0, 300, w, 40); g.fillRect(0, 0, w, 26);
   g.fillStyle = '#2bb3a3'; g.beginPath(); g.arc(256, 145, 30, 0, 7); g.fill();          // back patch
   g.font = 'bold 44px sans-serif';
-  for (const x0 of tagFront ? [-100, 412] : [60]) { g.fillStyle = '#e8e2d6'; g.fillRect(x0, 110, 200, 70); g.fillStyle = '#2e3a45'; g.font = 'bold 40px sans-serif'; g.fillText(tag, x0 + 14, 160); }   // front = u 0/1 on a cylinder
+  for (const x0 of tagFront ? [-100, 412] : [60]) { g.fillStyle = '#e8e2d6'; g.fillRect(x0, 110, 200, 70); g.fillStyle = '#2e3a45'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.fillText(tag, x0 + 100, 160); g.textAlign = 'left'; }   // front = u 0/1 on a cylinder
 });
 const texSuit = suitTex('KUNTOD', true), texCrew = suitTex('KRU');
 const texHabWall = makeCanvasTex(512, 512, (g, w, h) => {
@@ -112,7 +112,7 @@ const AZ = 2.15; airlock.add(mesh(new THREE.BoxGeometry(0.12, LINTEL, 0.14), fra
 for (const x of [-0.85, 0.85]) airlock.add(mesh(new THREE.BoxGeometry(0.1, 0.1, AZ - 1.7), frameMat, x, LINTEL + 0.07, (AZ + 1.7) / 2));
 castAll(airlock); reg('airlock', airlock);
 const kuntod = buildKuntod(setSurf, 'kuntod', [0, 0, 1.95], 'suit');
-const bonk = sign(setSurf, 'DUK!', '', { bg: '#fde047', w: 0.55, h: 0.3, pos: [0.5, LINTEL + 0.4, 2.3], rotY: 0 });
+const bonk = sign(setSurf, 'DUK!', '', { bg: '#fde047', w: 0.55, h: 0.3, pos: [1.05, LINTEL - 0.25, 2.3], rotY: -0.2 });
 // CO2 molecules + thermometer
 const co2 = [];
 for (let i = 0; i < 9; i++) { const m = named(new THREE.Group(), 'co2'); m.add(mesh(new THREE.SphereGeometry(0.07, 12, 8), std({ color: '#1f2937' })), mesh(new THREE.SphereGeometry(0.055, 12, 8), std({ color: '#ef4444' }), -0.11, 0, 0), mesh(new THREE.SphereGeometry(0.055, 12, 8), std({ color: '#ef4444' }), 0.11, 0, 0)); setSurf.add(m); co2.push(m); }
