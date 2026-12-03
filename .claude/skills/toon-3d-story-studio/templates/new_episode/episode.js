@@ -15,7 +15,7 @@ function buildGlass(color = '#fb923c') {
   castAll(g); return { root: g, juice, ice };
 }
 const glass = buildGlass(); glass.root.position.set(0.1, 0.93, 0.6); setHome.add(glass.root); addContactShadow(setHome, 0.1, 0.93, 0.6, 0.16); reg('glass', glass.root);
-const rara = makeChar(setHome, 'rara', { role: 'anak', shirtTex: texShirtStripes, skin: '#f1c69c', hairColor: '#2b1a12' }, [-0.6, 0, 0.0]);
+const rara = makeChar(setHome, 'rara', { rig: 'jhead' }, [-0.6, 0, 0.0]);   // MAIN character = J-head hero rig; OXNEET rig = NPCs (ibu, dokter)
 const ibu = makeChar(setHome, 'ibu', { role: 'ibu', shirtTex: texIbuDaster, skin: '#e8bc92', hairColor: '#2d201a', hasBun: true, heightScale: 1.06 }, [1.3, 0, -0.2]);
 
 // ---------------- SET 2: lab (dressLab gives tiles, LOW chalkboard, cabinet bench, shelves, sign, plant)

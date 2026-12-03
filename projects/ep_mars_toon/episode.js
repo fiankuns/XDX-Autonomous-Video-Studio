@@ -3,12 +3,14 @@
 // 6 air/cold · 7 radiation · 8 bones · 9 exercise · 10 MOXIE · 11 122 g ≈ dog 10 h · 12 message delay · 13 reply callback
 
 // ============================================================ shared textures / builders
-const texSuit = makeCanvasTex(512, 512, (g, w, h) => {
+const suitTex = (tag, tagFront = false) => makeCanvasTex(512, 512, (g, w, h) => {
   g.fillStyle = '#f28c38'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#5b6770'; g.fillRect(0, 300, w, 40); g.fillRect(0, 0, w, 26); g.fillRect(236, 0, 40, h);
-  g.fillStyle = '#e8e2d6'; g.fillRect(70, 110, 130, 70); g.fillStyle = '#2e3a45'; g.font = 'bold 44px sans-serif'; g.fillText('RAKA', 78, 160);
-  g.fillStyle = '#2bb3a3'; g.beginPath(); g.arc(370, 145, 30, 0, 7); g.fill();
+  g.fillStyle = '#5b6770'; g.fillRect(0, 300, w, 40); g.fillRect(0, 0, w, 26);
+  g.fillStyle = '#2bb3a3'; g.beginPath(); g.arc(256, 145, 30, 0, 7); g.fill();          // back patch
+  g.font = 'bold 44px sans-serif';
+  for (const x0 of tagFront ? [-75, 437] : [70]) { g.fillStyle = '#e8e2d6'; g.fillRect(x0, 110, 150, 70); g.fillStyle = '#2e3a45'; g.fillText(tag, x0 + 12, 160); }   // front = u 0/1 on a cylinder
 });
+const texSuit = suitTex('RAKA', true), texCrew = suitTex('KRU');
 const texHabWall = makeCanvasTex(512, 512, (g, w, h) => {
   g.fillStyle = '#e6eaee'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a9b4bf'; g.lineWidth = 6;
   for (let x = 0; x <= w; x += 128) for (let y = 0; y <= h; y += 128) { g.strokeRect(x + 6, y + 6, 116, 116); g.fillStyle = '#c9d1d8'; for (const [a, b] of [[16, 16], [106, 16], [16, 106], [106, 106]]) { g.beginPath(); g.arc(x + a, y + b, 5, 0, 7); g.fill(); } }
@@ -29,16 +31,21 @@ const texMarsView = makeCanvasTex(512, 256, (g, w, h) => {
   g.fillStyle = '#8f4224'; g.beginPath(); g.moveTo(0, 170); for (let x = 0; x <= w; x += 32) g.lineTo(x, 150 + Math.sin(x * 0.03) * 22); g.lineTo(w, h); g.lineTo(0, h); g.fill();
   g.fillStyle = '#c1663a'; g.fillRect(0, 205, w, 51); g.fillStyle = '#fff4d6'; g.beginPath(); g.arc(400, 60, 14, 0, 7); g.fill();
 });
-function buildRaka(set, name, pos) {
-  const ch = makeChar(set, name, { role: 'dokter', shirtTex: texSuit, skin: '#e9b98f', hairColor: '#1f1712', heightScale: 1.0 }, pos);
-  const helmet = markSkipNormal(new THREE.Mesh(new THREE.SphereGeometry(0.46, 28, 20), new THREE.MeshStandardMaterial({ color: '#dbeafe', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.28, depthWrite: false })));
-  const ring = mesh(new THREE.TorusGeometry(0.3, 0.05, 10, 30), std({ color: '#e8e2d6' }), 0, -0.36, 0); ring.rotation.x = Math.PI / 2;
+// Raka = the studio's J-head hero rig (main character). Suit + glass bubble helmet outside, signature singlet inside.
+function buildRaka(set, name, pos, outfit = 'singlet') {
+  const ch = makeChar(set, name, { rig: 'jhead', outfit, suitTex: texSuit, hairColor: '#5e3d24' }, pos);
+  const helmet = markSkipNormal(new THREE.Mesh(new THREE.SphereGeometry(0.64, 32, 22), new THREE.MeshStandardMaterial({ color: '#dbeafe', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.25, depthWrite: false })));
+  helmet.position.set(-0.05, 0.56, 0);
+  const ring = mesh(new THREE.TorusGeometry(0.24, 0.05, 10, 30), std({ color: '#e8e2d6' }), 0, -0.02, 0); ring.rotation.x = Math.PI / 2;
   ch.headPivot.add(helmet, ring); ch.helmet = (on) => { helmet.visible = ring.visible = on; };
-  const pack = mesh(new THREE.BoxGeometry(0.42, 0.5, 0.2), std({ color: '#e8e2d6' }), 0, 0.85, -0.2); ch.root.add(pack); castAll(pack);
+  const pack = mesh(new THREE.BoxGeometry(0.36, 0.38, 0.18), std({ color: '#e8e2d6' }), 0, 0.5, -0.24); ch.root.add(pack); castAll(pack);
   ch.pack = pack; ch.packOn = (on) => { pack.visible = on; };
   return ch;
 }
-const HELMET_TOP = 1.29 + 0.46;
+const HELMET_TOP = 0.745 + 0.56 + 0.64;
+const HERO_TOP = 0.745 + 1.115;
+/** NPC crew (old OXNEET rig): background life, reactions. */
+function buildCrew(set, name, pos, rotY, opts = {}) { return makeChar(set, name, Object.assign({ role: 'dokter', shirtTex: texCrew, skin: '#f1c69c', hairColor: '#2b1a12' }, opts), pos, rotY); }
 /** PIKO: knee-high capsule robot on one wheel, square face screen (reuses FACE_TEX moods), telescopic arm. */
 function buildPiko(set, name, pos) {
   const root = named(new THREE.Group(), name), white = std({ color: '#f2f2ee', roughness: 0.45 }), teal = std({ color: '#2bb3a3', roughness: 0.4 });
@@ -89,9 +96,9 @@ const habitat = named(new THREE.Group(), 'habitat'); setSurf.add(habitat);
 {
   const dome = mesh(new THREE.SphereGeometry(1.9, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), std({ map: texHabWall, roughness: 0.5 }), 0, 0, -0.8); habitat.add(dome);
   habitat.add(mesh(new THREE.CylinderGeometry(2.0, 2.0, 0.25, 32), std({ color: '#9ca3af' }), 0, 0.12, -0.8));
-  habitat.add(mesh(new THREE.BoxGeometry(1.3, 2.25, 1.3), std({ map: texHabWall }), 0, 1.12, 1.05));
-  habitat.add(mesh(new THREE.PlaneGeometry(0.9, 1.9), new THREE.MeshBasicMaterial({ color: '#2d2a33' }), 0, 0.95, 1.705));
-  habitat.add(mesh(new THREE.BoxGeometry(0.4, 0.4, 0.05), std({ map: makeLabelTex('#f28c38', '#1f2a33', 'HAB-1') }), 0.0, 2.05, 1.72));
+  habitat.add(mesh(new THREE.BoxGeometry(1.9, 2.5, 1.3), std({ map: texHabWall }), 0, 1.25, 1.05));
+  habitat.add(mesh(new THREE.PlaneGeometry(1.5, 2.1), new THREE.MeshBasicMaterial({ color: '#2d2a33' }), 0, 1.05, 1.705));
+  habitat.add(mesh(new THREE.BoxGeometry(0.4, 0.4, 0.05), std({ map: makeLabelTex('#f28c38', '#1f2a33', 'HAB-1') }), 0.0, 2.32, 1.72));
   for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + 0.6; habitat.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), std({ color: '#cbd5e1' }), Math.sin(a) * 1.7, 0.4, Math.cos(a) * 1.7 - 0.8)); }
   const panel = mesh(new THREE.BoxGeometry(1.6, 0.05, 0.9), std({ color: '#1e3a8a', metalness: 0.5, roughness: 0.3 }), -3.2, 0.8, -1.2); panel.rotation.x = -0.5; habitat.add(panel);
   habitat.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.8, 8), std({ color: '#94a3b8' }), -3.2, 0.4, -1.2));
@@ -101,10 +108,10 @@ reg('habitat', habitat, { kind: 'area' });
 const airlock = named(new THREE.Group(), 'airlock'); setSurf.add(airlock);
 const LINTEL = HELMET_TOP + 0.18;
 const frameMat = std({ color: '#475569', metalness: 0.4, roughness: 0.4 });
-const AZ = 2.15; airlock.add(mesh(new THREE.BoxGeometry(0.12, LINTEL, 0.14), frameMat, -0.62, LINTEL / 2, AZ), mesh(new THREE.BoxGeometry(0.12, LINTEL, 0.14), frameMat, 0.62, LINTEL / 2, AZ), mesh(new THREE.BoxGeometry(1.36, 0.14, 0.16), frameMat, 0, LINTEL + 0.07, AZ));
-for (const x of [-0.62, 0.62]) airlock.add(mesh(new THREE.BoxGeometry(0.1, 0.1, AZ - 1.7), frameMat, x, LINTEL + 0.07, (AZ + 1.7) / 2));
+const AZ = 2.15; airlock.add(mesh(new THREE.BoxGeometry(0.12, LINTEL, 0.14), frameMat, -0.85, LINTEL / 2, AZ), mesh(new THREE.BoxGeometry(0.12, LINTEL, 0.14), frameMat, 0.85, LINTEL / 2, AZ), mesh(new THREE.BoxGeometry(1.82, 0.14, 0.16), frameMat, 0, LINTEL + 0.07, AZ));
+for (const x of [-0.85, 0.85]) airlock.add(mesh(new THREE.BoxGeometry(0.1, 0.1, AZ - 1.7), frameMat, x, LINTEL + 0.07, (AZ + 1.7) / 2));
 castAll(airlock); reg('airlock', airlock);
-const raka = buildRaka(setSurf, 'raka', [0, 0, 1.95]);
+const raka = buildRaka(setSurf, 'raka', [0, 0, 1.95], 'suit');
 const bonk = sign(setSurf, 'DUK!', '', { bg: '#fde047', w: 0.55, h: 0.3, pos: [0.5, LINTEL + 0.4, 2.3], rotY: 0 });
 // CO2 molecules + thermometer
 const co2 = [];
@@ -216,12 +223,14 @@ let scrKey = '', scrT = screenTex('send', 0);
 const screen = mesh(new THREE.PlaneGeometry(1.1, 0.69), new THREE.MeshBasicMaterial({ map: scrT, toneMapped: false }), 0, 1.35, -0.25); consoleG.add(screen);
 consoleG.add(mesh(new THREE.BoxGeometry(1.2, 0.78, 0.06), std({ color: '#1f2937' }), 0, 1.35, -0.29), mesh(new THREE.BoxGeometry(0.08, 0.5, 0.08), std({ color: '#1f2937' }), 0, 0.95, -0.29));
 castAll(consoleG); reg('console', consoleG);
-const DUCT_Y = 1.6 + 0.35;
+const DUCT_Y = HERO_TOP + 0.3;
 const duct = mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.2, 12).rotateZ(Math.PI / 2), std({ color: '#f28c38' }), 0.3, DUCT_Y + 0.09, 0.15); setHab.add(duct); castAll(duct);
 for (const x of [-0.6, 1.2]) setHab.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 4.5 - DUCT_Y, 6), std({ color: '#94a3b8' }), x, (4.5 + DUCT_Y) / 2, 0.15));
 const bonk2 = sign(setHab, 'DUK!', '', { bg: '#fde047', w: 0.55, h: 0.3, pos: [0.75, DUCT_Y + 0.5, 0.45] });
 const rakaH = buildRaka(setHab, 'rakaH', [0.6, 0, 1.2]);
 const piko = buildPiko(setHab, 'piko', [0.3, 0, 0.9]);
+const dina = buildCrew(setHab, 'dina', [2.1, 0, -1.15], -0.5, { hasBun: true, heightScale: 0.98 });
+const can = mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.14, 12), std({ color: '#2bb3a3' })); can.position.set(0, -0.48, 0.05); dina.armR.add(can);
 const ventFan = new THREE.Group(); ventFan.position.set(-2.4, 3.2, -2.1); setHab.add(ventFan);
 setHab.add(mesh(new THREE.TorusGeometry(0.32, 0.04, 8, 24), std({ color: '#64748b' }), -2.4, 3.2, -2.12));
 for (let i = 0; i < 4; i++) { const b = mesh(new THREE.BoxGeometry(0.08, 0.28, 0.02), std({ color: '#94a3b8' }), 0, 0.15, 0); const pv = new THREE.Group(); pv.rotation.z = i * Math.PI / 2; pv.add(b); ventFan.add(pv); }
@@ -264,6 +273,7 @@ castAll(bone); reg('bone', bone);
 const boneTag = sign(setLab, '-1,5%', 'per bulan', { bg: '#ef4444', fg: '#fff', w: 0.6, h: 0.3, pos: [1.6, 1.55, 0.6], rotY: -0.3 });
 const rakaL = buildRaka(setLab, 'rakaL', [-0.7, 0.1, 2.0]);
 const pikoL = buildPiko(setLab, 'pikoL', [1.6, 0, 1.6]);
+const bayu = buildCrew(setLab, 'bayu', [-2.3, 0, -0.2], 0.5, { hasGlasses: true });
 
 // ============================================================ PER-SET ACTION
 const W = (i, u) => S(i, u);
@@ -274,8 +284,8 @@ function updateSurf(t) {
   let shake = 0;
   if (t < S(2)) { // hook: jump out of the airlock, bonk the lintel, then float
     const tb = S(0, 0.5);
-    if (t < tb) { const k = clamp((t - S(0, 0.15)) / (tb - S(0, 0.15))); raka.place(0, Math.sin(k * Math.PI / 2) * 0.42, lerp(1.95, AZ, k), 0); act(raka, t, 'big_grin', {}); raka.armL.rotation.z = -1.2 * k; raka.armR.rotation.z = 1.2 * k; }
-    else if (t < S(1)) { const k = clamp((t - tb) / (S(1) - tb)); raka.place(0, 0.42 * (1 - M.easeIn(k)), lerp(AZ, 2.6, k), 0); act(raka, t, 'shock', { sweat: true }); raka.headPivot.rotation.z = 0.25 * Math.sin(t * 20) * (1 - k); raka.armR.rotation.z = 2.6; raka.armL.rotation.z = -0.4; popIn(bonk, t, tb); shake = t < tb + 0.5 ? 1 : 0; }
+    if (t < tb) { const k = clamp((t - S(0, 0.15)) / (tb - S(0, 0.15))); raka.place(0, Math.sin(k * Math.PI / 2) * 0.22, lerp(1.95, AZ, k), 0); act(raka, t, 'big_grin', {}); raka.armL.rotation.z = -1.2 * k; raka.armR.rotation.z = 1.2 * k; }
+    else if (t < S(1)) { const k = clamp((t - tb) / (S(1) - tb)); raka.place(0, 0.22 * (1 - M.easeIn(k)), lerp(AZ, 2.6, k), 0); act(raka, t, 'shock', { sweat: true }); raka.headPivot.rotation.z = 0.25 * Math.sin(t * 20) * (1 - k); raka.armR.rotation.z = 2.6; raka.armL.rotation.z = -0.4; popIn(bonk, t, tb); shake = t < tb + 0.5 ? 1 : 0; }
     else { const u = U(1, t), hop = Math.sin(frac(u * 1.0) * Math.PI); raka.place(lerp(0, -1.6, u), hop * 0.9, lerp(2.6, 3.4, u), -0.6); act(raka, t, u < 0.5 ? 'skeptic' : 'happy_arcs', {}, { talk: u < 0.5 }); raka.armL.rotation.z = -1.4 - hop * 0.5; raka.armR.rotation.z = 1.4 + hop * 0.5; }
     setHud(t < S(1) ? clamp(t / 0.2) : 1, t < S(1) ? 'SOL 1 · MARS' : 'LOMPATAN RAKA', t < S(1) ? 'Hari pertama di luar habitat' : 'Tinggi lompatan', t < S(1) ? 'HARI 1' : '3× BUMI', 90);
   } else if (t < S(8)) { // air, cold, radiation
@@ -300,6 +310,9 @@ function updateSurf(t) {
   return shake;
 }
 function updateHab(t) {
+  { const end = t >= S(13, 0.6); dina.place(2.1, 0, -1.15, end ? -1.1 : -0.5);
+    act(dina, t, end ? 'happy_arcs' : t >= S(9) && t < S(10) ? 'skeptic' : 'deadpan', {}, { talk: end });
+    if (end) { dina.armL.rotation.z = -0.6; dina.armR.rotation.z = 0.6; dina.body.position.y = 0.72 + Math.abs(Math.sin(t * 14)) * 0.02; } else { dina.armR.rotation.x = -0.9 + Math.sin(t * 2) * 0.15; dina.headPivot.rotation.x = 0.2; } }
   rakaH.helmet(false); rakaH.packOn(false); rakaH.root.visible = rakaH.shadow.visible = true;
   holo.visible = holoBeam.visible = dogTag.visible = false; bonk2.visible = false;
   // clocks: Mars hand lags behind Earth
@@ -313,8 +326,8 @@ function updateHab(t) {
   piko.reach(0.25, 0.2); piko.place(0.3, 0.9, 0);
   let shake = 0;
   if (t < S(6)) { // sol + bonus hours
-    if (t < S(5)) { const u = U(4, t); rakaH.place(-1.2, 0, 0.3, 0.3); act(rakaH, t, 'skeptic', {}); rakaH.headPivot.rotation.set(-0.35, -0.3, 0); rakaH.armR.rotation.z = 1.3;
-      piko.place(-0.3, 0.6, 0.2); piko.act(t, 'happy_arcs', { talk: true });
+    if (t < S(5)) { const u = U(4, t); rakaH.place(0.1, 0, 0.4, -0.5); act(rakaH, t, 'skeptic', {}); rakaH.headPivot.rotation.set(-0.25, 0, 0); rakaH.armR.rotation.z = 1.3;
+      piko.place(0.85, 0.75, -0.3); piko.act(t, 'happy_arcs', { talk: true });
       setHud(1, '1 SOL = 1 HARI MARS', 'Lebih panjang dari hari Bumi', '+39 MENIT', 40 + 50 * u);
     } else { const u = U(5, t); rakaH.place(1.5, 0, 1.0, u < 0.4 ? -0.2 : -0.7); act(rakaH, t, u < 0.4 ? 'big_grin' : u < 0.75 ? 'skeptic' : 'shock', { sweat: u > 0.75 }); rakaH.armL.rotation.z = u < 0.4 ? -2.2 : 0; rakaH.armR.rotation.z = u < 0.4 ? 2.2 : 0.2;
       piko.place(2.3, 1.6, -1.2); piko.act(t, 'big_grin', { talk: u > 0.4 }); piko.reach(0.55 + Math.sin(t * 5) * 0.05, 1.6);
@@ -346,11 +359,14 @@ function updateHab(t) {
   return shake;
 }
 function updateLab(t) {
+  { const u3 = t >= S(3) && t < S(4) ? U(3, t) : -1; bayu.place(-2.3, 0, -0.2, 0.5);
+    act(bayu, t, u3 > 0.6 ? 'shock' : t >= S(8) ? 'skeptic' : 'deadpan', { sweat: u3 > 0.6 });
+    bayu.armR.rotation.x = -1.0 + Math.sin(t * 7) * 0.12; bayu.armL.rotation.x = -0.9; if (u3 > 0.6) bayu.headPivot.rotation.x = -0.15; }
   rakaL.helmet(false); rakaL.packOn(false); rakaL.root.visible = rakaL.shadow.visible = t < S(4);
   // drop test: Earth ball falls 1 m in 0.45 s, Mars ball takes 0.73 s (g x 0.38)
   [[balls[0], 0.45], [balls[1], 0.73]].forEach(([b, T]) => { const c = (t - S(2)) % 1.2, k = clamp(c / T); b.position.y = 1.1 - 1.0 * k * k; });
   scaleE.set(0); scaleM.set(0); boneTag.visible = false; scaleE.g.visible = scaleM.g.visible = t < S(4); pikoL.place(1.6, 1.6, -0.5); pikoL.reach();
-  if (t < S(3)) { const u = U(2, t); rakaL.place(-1.6, 0, 1.5, 0.5); act(rakaL, t, 'skeptic', {}); rakaL.headPivot.rotation.y = 0.5; pikoL.act(t, 'happy_arcs', { talk: true }); pikoL.reach(0.5, 2.0);
+  if (t < S(3)) { const u = U(2, t); rakaL.place(-1.45, 0, 0.05, 0.4); act(rakaL, t, 'skeptic', {}); rakaL.headPivot.rotation.y = 0.3; pikoL.act(t, 'happy_arcs', { talk: true }); pikoL.reach(0.5, 2.0);
     setHud(1, 'UJI JATUH BEBAS', 'Gravitasi Mars dibanding Bumi', '38%', 38);
   } else if (t < S(4)) { const u = U(3, t), onM = u > 0.5, hop = clamp((u - 0.45) / 0.12);
     rakaL.place(lerp(-0.7, 0.7, M.smooth(hop)), 0.1 + Math.sin(hop * Math.PI) * 0.5, 2.0, 0);

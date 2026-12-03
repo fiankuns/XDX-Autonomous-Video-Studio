@@ -9,7 +9,7 @@ Every fix from earlier productions is now built into the engine or checked by a 
 
 ```
 engine/core.js      locked look: renderer, Sobel ink, OXNEET rig, rooms, labels      (do not edit per episode)
-engine/kit.js       reusable: makeChar/act, dress* room builders, props, arrows, AUTO framing, reg()
+engine/kit.js       reusable: makeChar/act (OXNEET NPC rig + J-head hero rig), dress* room builders, props, arrows, AUTO framing, reg()
 engine/runtime.js   director: SEG timing, captions, HUD/stamp, camera, cues, window.__qa
 templates/head.html HUD + caption overlay (safe zones: HUD 0-150 px, captions 600-730 px of 960)
 templates/new_episode/   copy this to start a new episode (script.txt + episode.js, all-AUTO cameras)
@@ -51,6 +51,7 @@ Settle: topic + the misconception/curiosity, the cast (1 kid protagonist + 1 exp
 - `cp -r SKILL/templates/new_episode EP` (if starting fresh), keep `script.txt`, rewrite `episode.js`:
   - Sets: `makeSet(NAME)` + a `dress*()` builder (meets `SET_QUALITY_BAR.md` automatically), then topic props. Use kit props (`buildFan`, `buildGauge`, `buildMeltBowl`, `buildArrows`, `sign`, `buildTable`, `buildStool`, `buildCat`, `buildPlant`) or build from primitives with `named()` + `castAll()` + `addContactShadow()`.
   - Characters: `makeChar(set, name, opts, pos)`; every frame call `act(ch, t, mood, fx, {talk})` while on screen. Poses reset automatically each frame.
+  - **Cast rule:** the MAIN character is always the J-head hero: `makeChar(set, name, { rig: 'jhead', outfit: 'singlet' | 'suit', suitTex }, pos)` (design sheet: `references/characters/hero_jhead_sheet.jpg`; big oval eyes, one buck tooth, middle-parted hair, white singlet + briefs). The OXNEET rig (default `rig`) is for NPCs only (parents, teachers, crew, scientists). Same API for both: `act()` moods, `place`, arms, fx, rage tint. The hero is ~1.86 m tall (`ch.headTop`) with a head wider than the body on the viewer's left (chin lobe): give doorways/ducts `ch.headTop + 0.2` clearance and keep him ≥0.4 m from walls; helmets need a sphere r ≈ 0.64 centred at headPivot (−0.05, 0.56, 0).
   - Per-set `update(t, sh)`: one `if/else` branch per narration segment: action + expression + `setHud(...)` (+ `setStamp` on the punch). Return camera shake (0..1) for impacts.
   - `EP.shots`: one shot per line or per ≤6 s (split long lines at `[seg, 0.5]`), anchored `at: [seg, u]`, AUTO keys with different `from`/`mode` at start and end so the camera always moves. Cut to another set for every new idea.
   - `EP.cues`: SFX names at `S(seg,u)` times (whoosh on every cut is automatic). Names: `sfx_from_cues.py` header.

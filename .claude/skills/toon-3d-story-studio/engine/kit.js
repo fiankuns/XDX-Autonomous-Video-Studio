@@ -69,7 +69,7 @@ const RAGE_SKIN = new THREE.Color('#e34f3d');
 /** Character factory: builds the locked OXNEET rig, registers it for QA, adds contact shadow.
  *  NOTE: `dread` FX overlaps bangs -> automatically dropped for role 'anak'. */
 function makeChar(set, name, opts, pos = [0, 0, 0], rotY = 0) {
-  const ch = buildOxneetChar(opts);
+  const ch = (opts.rig === 'jhead' ? buildJChar : buildOxneetChar)(opts);   // rig: 'oxneet' (default) or 'jhead' (main hero)
   ch.root.position.set(...pos); ch.root.rotation.y = rotY; set.add(ch.root); castAll(ch.root);
   ch.shadow = addContactShadow(set, pos[0], 0, pos[2], 0.34);
   ch.role = opts.role || 'anak'; ch.name = name; ch.seed = Object.keys(REG).length + 1;
@@ -387,4 +387,145 @@ function solveFrame(k, setName) {
   const pos = c.clone().addScaledVector(f, D);
   const B = BOUNDS[setName]; if (B) for (let i = 0; i < 3; i++) pos.setComponent(i, clamp(pos.getComponent(i), B.min[i], B.max[i]));
   return { pos: pos.toArray(), look: look.toArray() };
+}
+
+// ============================================================
+// J-HEAD HERO RIG — the studio's main character (from the owner's design sheet), rebuilt in the
+// locked OXNEET look: soft extruded "pillow" head + 2D pop-on face stickers + Sobel ink.
+// makeChar(set, name, { rig: 'jhead', outfit: 'singlet' | 'suit', suitTex }, pos)
+// Same API as buildOxneetChar (root, headPivot, body, armL/R, handL/R, setExpr, setChubby, fx).
+// Extra: ch.headTop (metres above the feet, for doorways/lintels), ch.headH.
+// ============================================================
+const J_K = 0.0017;                                   // design-sheet px -> metres (sheet: 1095 px tall)
+const jpx = ([x, y]) => new THREE.Vector2((x - 487) * J_K, (752 - y) * J_K);   // origin = bottom of the head
+const J_TEX = {};
+function jCanvas(key, w, h, draw) { return J_TEX[key] || (J_TEX[key] = makeCanvasTex(w, h, draw)); }
+const J_INK = '#17110d';
+function jEyesTex(mood, skin = '#dfa070') {
+  return jCanvas('eyes:' + mood + skin, 512, 512, (g) => {
+    g.clearRect(0, 0, 512, 512); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = J_INK;
+    const E = [[150, 300], [362, 300]], big = mood === 'shock' ? 1.12 : 1;
+    const brow = (x, y, tilt, len = 46) => { g.lineWidth = 13; g.beginPath(); g.moveTo(x - len, y + tilt); g.quadraticCurveTo(x, y - 14, x + len, y - tilt); g.stroke(); };
+    if (mood === 'blink') { g.lineWidth = 14; for (const [x, y] of E) { g.beginPath(); g.arc(x, y - 30, 80, Math.PI * 0.2, Math.PI * 0.8); g.stroke(); } brow(150, 110, 0); brow(362, 110, 0); return; }
+    if (mood === 'happy_arcs') { g.lineWidth = 16; for (const [x, y] of E) { g.beginPath(); g.arc(x, y + 40, 80, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); } brow(150, 100, 0); brow(362, 100, 0); return; }
+    for (const [i, [x, y]] of E.entries()) {
+      g.fillStyle = '#ffffff'; g.lineWidth = 12; g.beginPath(); g.ellipse(x, y, 92 * big, 132 * big, 0, 0, 7); g.fill(); g.stroke();
+      const pr = mood === 'shock' || mood === 'rage' ? 20 : 40, px = x + (i ? -10 : 10), py = y + (mood === 'shock' ? 0 : 10);
+      g.fillStyle = J_INK; g.beginPath(); g.ellipse(px, py, pr, pr * 1.25, 0, 0, 7); g.fill();
+      if (pr > 20) { g.fillStyle = '#fff'; g.beginPath(); g.arc(px + 9, py - 14, 9, 0, 7); g.fill(); }
+      const lid = (y0, slope) => { g.save(); g.beginPath(); g.ellipse(x, y, 92 * big + 6, 132 * big + 6, 0, 0, 7); g.clip(); g.fillStyle = skin; g.beginPath(); g.moveTo(x - 110, y0 - slope); g.lineTo(x + 110, y0 + slope); g.lineTo(x + 110, y - 160); g.lineTo(x - 110, y - 160); g.fill(); g.lineWidth = 12; g.beginPath(); g.moveTo(x - 110, y0 - slope); g.lineTo(x + 110, y0 + slope); g.stroke(); g.restore(); };
+      if (mood === 'skeptic' && i === 0) lid(y - 10, 0);
+      if (mood === 'angry' || mood === 'rage') lid(y - 55, i ? -28 : 28);
+    }
+    if (mood === 'angry' || mood === 'rage') { g.lineWidth = 15; g.beginPath(); g.moveTo(80, 95); g.lineTo(215, 150); g.moveTo(432, 95); g.lineTo(297, 150); g.stroke(); }
+    else if (mood === 'skeptic') { brow(150, 135, -6); brow(362, 55, 14); }
+    else if (mood === 'shock' || mood === 'big_grin') { brow(150, 40, 0); brow(362, 40, 0); }
+    else { brow(150, 80, 0); brow(362, 80, 0); }
+  });
+}
+function jMouthTex(mood) {
+  return jCanvas('mouth:' + mood, 512, 342, (g) => {
+    g.clearRect(0, 0, 512, 342); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = J_INK; g.lineWidth = 16;
+    const tooth = (x, y, w = 52, h = 74) => { g.fillStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h - 14); g.quadraticCurveTo(x, y + h, x + 14, y + h); g.lineTo(x + w - 14, y + h); g.quadraticCurveTo(x + w, y + h, x + w, y + h - 14); g.lineTo(x + w, y); g.fill(); g.stroke(); };
+    const open = (pts, fill = '#7a1616') => { g.fillStyle = fill; g.lineWidth = 12; g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length; i += 2) g.quadraticCurveTo(...pts[i], ...pts[i + 1]); g.closePath(); g.fill(); g.stroke(); };
+    if (mood === 'big_grin' || mood === 'rage') { open([[70, 175], [250, 215], [445, 105], [400, 330], [180, 300]]); g.fillStyle = '#e86868'; g.beginPath(); g.ellipse(260, 268, 70, 26, -0.2, 0, 7); g.fill(); tooth(196, 180); return; }
+    if (mood === 'talk') { open([[110, 170], [250, 200], [410, 120], [380, 270], [200, 255]]); tooth(196, 166, 48, 60); return; }
+    if (mood === 'shock') { g.fillStyle = '#7a1616'; g.beginPath(); g.ellipse(256, 190, 70, 95, 0, 0, 7); g.fill(); g.stroke(); tooth(220, 100, 40, 52); return; }
+    g.lineWidth = 17; g.beginPath();
+    if (mood === 'angry') { g.moveTo(90, 215); g.quadraticCurveTo(250, 120, 430, 175); }
+    else if (mood === 'skeptic') { g.moveTo(110, 205); g.lineTo(420, 160); }
+    else if (mood === 'happy_arcs') { g.moveTo(70, 165); g.quadraticCurveTo(230, 270, 445, 95); }
+    else { g.moveTo(76, 200); g.quadraticCurveTo(230, 240, 439, 113); }
+    g.stroke(); tooth(190, mood === 'angry' ? 160 : 205, 60, 84);
+  });
+}
+function jHairTex(hairColor) {
+  return jCanvas('hair:' + hairColor, 512, 512, (g, w, h) => {
+    const base = new THREE.Color(hairColor), hi = base.clone().lerp(new THREE.Color('#e0b27a'), 0.45), lo = base.clone().multiplyScalar(0.55);
+    g.fillStyle = '#' + base.getHexString(); g.fillRect(0, 0, w, h); g.lineCap = 'round';
+    for (let side of [-1, 1]) for (let i = 0; i < 14; i++) {          // strands flow from the middle part outward
+      const sx = 256 + side * (6 + i * 3), ex = 256 + side * (40 + i * 16);
+      g.strokeStyle = '#' + (i % 3 === 0 ? hi : lo).getHexString(); g.lineWidth = i % 3 === 0 ? 7 : 5; g.globalAlpha = 0.85;
+      g.beginPath(); g.moveTo(sx, 20); g.bezierCurveTo(sx + side * 60, 120 + i * 6, ex + side * 10, 300, ex - side * 20, 500); g.stroke();
+    }
+    g.globalAlpha = 1; g.strokeStyle = '#' + lo.getHexString(); g.lineWidth = 9; g.beginPath(); g.moveTo(256, 0); g.lineTo(256, 160); g.stroke();
+  });
+}
+function jPlanarUV(geo) {          // front-projected 0..1 UVs (extrude caps use raw metres otherwise)
+  geo.computeBoundingBox(); const b = geo.boundingBox, p = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - b.min.x) / (b.max.x - b.min.x), (p.getY(i) - b.min.y) / (b.max.y - b.min.y));
+  uv.needsUpdate = true; return geo;
+}
+function jShape(pts) { const s = new THREE.Shape(); const v = pts.map(jpx); s.moveTo(v[0].x, v[0].y); s.splineThru(v.slice(1).concat([v[0]])); return s; }
+function buildJChar({ skin = '#dfa070', hairColor = '#6b4528', shirtColor = '#f7f7f4', outfit = 'singlet', suitTex = null, suitColor = '#f28c38', heightScale = 1.0 } = {}) {
+  const root = new THREE.Group();
+  const baseSkin = new THREE.Color(skin), rageSkin = new THREE.Color('#e34f3d');
+  const suit = outfit === 'suit';
+  const skinMat = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.68 });
+  const limbMat = suit ? new THREE.MeshStandardMaterial({ color: suitColor, roughness: 0.7 }) : skinMat;
+  const endMat = suit ? new THREE.MeshStandardMaterial({ color: '#5b6770', roughness: 0.6 }) : skinMat;
+  // legs + round feet (sheet: feet at 0, briefs bottom 0.22 m)
+  const legGeo = new THREE.CylinderGeometry(0.046, 0.042, 0.22, 12);
+  const footGeo = new THREE.SphereGeometry(0.072, 14, 10); footGeo.scale(1.0, 0.55, 1.45);
+  for (const sx of [-0.075, 0.075]) root.add(withPos(new THREE.Mesh(legGeo, limbMat), sx, 0.14, 0), withPos(new THREE.Mesh(footGeo, endMat), sx * 1.15, 0.036, 0.04));
+  // briefs + singlet (or suit)
+  const singletTex = jCanvas('singlet:' + shirtColor + skin, 512, 256, (g, w, h) => {
+    g.fillStyle = shirtColor; g.fillRect(0, 0, w, h); g.fillStyle = skin;
+    for (const x of [0, w]) { g.beginPath(); g.ellipse(x, 0, 64, 92, 0, 0, 7); g.fill(); }        // scoop neck (front = u 0/1)
+    for (const x of [w * 0.25, w * 0.75]) { g.beginPath(); g.ellipse(x, 0, 52, 96, 0, 0, 7); g.fill(); }   // arm holes
+    g.strokeStyle = 'rgba(0,0,0,.10)'; g.lineWidth = 6; for (const x of [70, 186, 326, 442]) { g.beginPath(); g.moveTo(x, 120); g.lineTo(x + 6, 250); g.stroke(); }
+  });
+  const briefsTex = jCanvas('briefs:' + shirtColor, 512, 128, (g, w, h) => {
+    g.fillStyle = shirtColor; g.fillRect(0, 0, w, h); g.fillStyle = '#d9d9d4'; g.fillRect(0, 0, w, 22);
+    g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 60); g.quadraticCurveTo(40, 120, 100, 128); g.moveTo(512, 60); g.quadraticCurveTo(472, 120, 412, 128); g.stroke();
+  });
+  const briefs = withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.162, 0.15, 0.16, 24), new THREE.MeshStandardMaterial(suit ? { color: suitColor, roughness: 0.75 } : { map: briefsTex, roughness: 0.8 })), 0, 0.29, 0);
+  const body = withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.165, 0.34, 24), new THREE.MeshStandardMaterial({ map: suit ? (suitTex || singletTex) : singletTex, roughness: 0.8 })), 0, 0.535, 0);
+  const neck = withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 14), skinMat), 0, 0.72, 0);
+  root.add(briefs, body, neck);
+  if (suit) root.add(withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.168, 0.05, 24), endMat), 0, 0.37, 0));
+  const chubbyBelly = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), body.material), 0, 0.5, 0.06); chubbyBelly.scale.setScalar(0.001); root.add(chubbyBelly);
+  // arms: pivot at the shoulder, thin tube + round hand
+  const mkArm = (sx) => {
+    const a = new THREE.Group(); a.position.set(sx, 0.665, 0);
+    const hand = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), endMat), 0, -0.33, 0);
+    a.add(withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.32, 12), limbMat), 0, -0.16, 0), hand); root.add(a); return [a, hand];
+  };
+  const [armL, handL] = mkArm(-0.16), [armR, handR] = mkArm(0.16);
+  // head: J silhouette (tall face column + round chin lobe), soft pillow extrusion
+  const headPivot = new THREE.Group(); headPivot.position.set(0, 0.745, 0); root.add(headPivot);
+  const headMat = new THREE.MeshStandardMaterial({ color: baseSkin.clone(), roughness: 0.66, metalness: 0.02 });
+  const headGeo = new THREE.ExtrudeGeometry(jShape([[576, 745], [578, 590], [578, 420], [575, 250], [545, 172], [487, 146], [430, 172], [400, 250], [399, 420], [396, 500], [345, 500], [288, 522], [252, 578], [249, 643], [277, 708], [338, 748], [420, 760], [505, 757]]),
+    { depth: 0.12, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.075, bevelOffset: -0.075, bevelSegments: 8, curveSegments: 72 });
+  headGeo.translate(0, 0, -0.06); headGeo.computeVertexNormals();
+  const head = new THREE.Mesh(headGeo, headMat); headPivot.add(head);                       // children[0] = head (act() rage tint)
+  for (const [x, y] of [[365, 352], [609, 352]]) { const v = jpx([x, y]); const ear = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), headMat), v.x, v.y, -0.01); ear.scale.set(0.62, 1, 0.75); headPivot.add(ear); }
+  // hair: middle-parted bowl, front silhouette extruded through the head + back cap
+  const hairMat = new THREE.MeshStandardMaterial({ map: jHairTex(hairColor), roughness: 0.75 });
+  const hairGeo = jPlanarUV(new THREE.ExtrudeGeometry(jShape([[336, 350], [318, 280], [321, 205], [353, 146], [410, 108], [482, 95], [556, 108], [615, 148], [643, 214], [647, 290], [633, 350], [604, 336], [590, 286], [560, 242], [515, 214], [488, 224], [462, 213], [424, 236], [394, 282], [377, 334]]),
+    { depth: 0.37, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.035, bevelOffset: -0.035, bevelSegments: 5, curveSegments: 64 }));
+  hairGeo.translate(0, 0, -0.245); hairGeo.computeVertexNormals();
+  const hair = new THREE.Mesh(hairGeo, hairMat); headPivot.add(hair);
+  const cap = withPos(new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), hairMat), 0.0, 0.84, -0.08); cap.scale.set(0.26, 0.2, 0.18); headPivot.add(cap);
+  // face stickers (flat front of the pillow head sits at z = 0.21)
+  const eyesMat = new THREE.MeshBasicMaterial({ map: jEyesTex('deadpan', skin), transparent: true, depthWrite: false });
+  const eyes = markSkipNormal(withPos(new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36), eyesMat), -0.03, 0.72, 0.213)); eyes.renderOrder = 5;
+  const mouthMat = new THREE.MeshBasicMaterial({ map: jMouthTex('deadpan'), transparent: true, depthWrite: false });
+  const mouth = markSkipNormal(withPos(new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.2), mouthMat), -0.06, 0.18, 0.213)); mouth.renderOrder = 5;
+  headPivot.add(eyes, mouth);
+  // anime FX (shared OXNEET textures)
+  const fx = (tex, w, h, x, y, z) => { const m = markSkipNormal(withPos(new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })), x, y, z)); m.visible = false; m.renderOrder = 6; headPivot.add(m); return m; };
+  const fxSweat = fx(texSweat, 0.15, 0.15, 0.2, 0.86, 0.23), fxDread = fx(texDread, 0.34, 0.12, -0.03, 0.9, 0.26), fxVein = fx(texVein, 0.15, 0.15, 0.13, 0.98, 0.26);
+  const fxSteamL = fx(texSteam, 0.26, 0.26, -0.34, 1.12, 0.05), fxSteamR = fx(texSteam, 0.26, 0.26, 0.34, 1.14, 0.05);
+  root.scale.setScalar(heightScale);
+  return {
+    root, headPivot, body, chubbyBelly, armL, armR, handL, handR, fxSteamL, fxSteamR,
+    headH: 1.115, headTop: (0.745 + 1.115) * heightScale, rig: 'jhead',
+    setExpr(mood, f = {}) {
+      eyesMat.map = jEyesTex(mood === 'talk' ? 'deadpan' : mood, skin); mouthMat.map = jMouthTex(mood === 'blink' ? 'deadpan' : mood);
+      headMat.color.copy(mood === 'rage' ? rageSkin : baseSkin);
+      fxSweat.visible = !!f.sweat; fxDread.visible = !!f.dread; fxVein.visible = !!f.vein; fxSteamL.visible = fxSteamR.visible = !!f.steam;
+    },
+    setChubby(a) { const s = 1 + a * 0.6; body.scale.set(s, 1, s); const b = a > 0.02 ? 0.5 + a : 0.001; chubbyBelly.scale.setScalar(b); armL.position.x = -0.16 - a * 0.12; armR.position.x = 0.16 + a * 0.12; },
+  };
 }
