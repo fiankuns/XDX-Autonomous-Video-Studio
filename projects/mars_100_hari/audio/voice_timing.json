@@ -1,0 +1,337 @@
+{
+  "project_id": "mars_100_hari",
+  "voice_mode": "edge_tts_temporary_indonesian_v1",
+  "voices": {
+    "narrator": "id-ID-ArdiNeural",
+    "char_raka": "id-ID-ArdiNeural (+11% rate, +4Hz pitch)",
+    "char_piko": "id-ID-GadisNeural (+6% rate, -3Hz pitch + robotic comb DSP)"
+  },
+  "duration_s": 100.0,
+  "sample_rate_hz": 48000,
+  "integrated_lufs": -15.1,
+  "true_peak_dbtp": -3.5,
+  "master_wav": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/09e3b7c7-167a-4152-a5de-9d7abb774e1e/scratch/mars_build/audio/master_mix_15lufs.wav",
+  "cue_count": 32,
+  "cues": [
+    {
+      "cue_id": "B01_VO_1",
+      "beat_id": "B01",
+      "speaker": "narrator",
+      "start_s": 0.12,
+      "end_s": 2.314,
+      "start_frame": 4,
+      "end_frame": 69,
+      "text": "Hari pertama di Mars, badan terasa enteng."
+    },
+    {
+      "cue_id": "B01_VO_2",
+      "beat_id": "B01",
+      "speaker": "narrator",
+      "start_s": 2.314,
+      "end_s": 4.141,
+      "start_frame": 69,
+      "end_frame": 124,
+      "text": "Gravitasinya cuma sekitar 38% Bumi."
+    },
+    {
+      "cue_id": "B01_DLG_1",
+      "beat_id": "B01",
+      "speaker": "char_raka",
+      "start_s": 4.341,
+      "end_s": 6.747,
+      "start_frame": 130,
+      "end_frame": 202,
+      "text": "RAKA: \"Aduh! Pintunya yang pendek, atau aku yang terbang?\""
+    },
+    {
+      "cue_id": "B02_VO_1",
+      "beat_id": "B02",
+      "speaker": "narrator",
+      "start_s": 7.12,
+      "end_s": 10.11,
+      "start_frame": 214,
+      "end_frame": 303,
+      "text": "Berat 70 kilo, di sini timbangan menunjuk sekitar 27."
+    },
+    {
+      "cue_id": "B02_VO_2",
+      "beat_id": "B02",
+      "speaker": "narrator",
+      "start_s": 10.11,
+      "end_s": 12.423,
+      "start_frame": 303,
+      "end_frame": 373,
+      "text": "Lalu, 100 hari di Mars, tubuhmu jadi apa?"
+    },
+    {
+      "cue_id": "B02_DLG_1",
+      "beat_id": "B02",
+      "speaker": "char_piko",
+      "start_s": 12.623,
+      "end_s": 15.722,
+      "start_frame": 379,
+      "end_frame": 472,
+      "text": "PIKO: \"Selamat, diet instan. Massamu tetap sama.\""
+    },
+    {
+      "cue_id": "B03_VO_1",
+      "beat_id": "B03",
+      "speaker": "narrator",
+      "start_s": 16.12,
+      "end_s": 19.196,
+      "start_frame": 484,
+      "end_frame": 576,
+      "text": "Satu hari Mars (sol): 24 jam 37 menit."
+    },
+    {
+      "cue_id": "B03_VO_2",
+      "beat_id": "B03",
+      "speaker": "narrator",
+      "start_s": 19.196,
+      "end_s": 22.191,
+      "start_frame": 576,
+      "end_frame": 666,
+      "text": "Seratus sol, bonus lebih dari 60 jam!"
+    },
+    {
+      "cue_id": "B03_DLG_1",
+      "beat_id": "B03",
+      "speaker": "char_piko",
+      "start_s": 22.391,
+      "end_s": 24.717,
+      "start_frame": 672,
+      "end_frame": 742,
+      "text": "PIKO: \"Jam bonusnya sudah kumasukkan ke jadwal piket.\""
+    },
+    {
+      "cue_id": "B04_VO_1",
+      "beat_id": "B04",
+      "speaker": "narrator",
+      "start_s": 25.12,
+      "end_s": 28.148,
+      "start_frame": 754,
+      "end_frame": 844,
+      "text": "Udara luar 95% CO₂, tekanan < 1% Bumi,"
+    },
+    {
+      "cue_id": "B04_VO_2",
+      "beat_id": "B04",
+      "speaker": "narrator",
+      "start_s": 28.148,
+      "end_s": 31.574,
+      "start_frame": 844,
+      "end_frame": 947,
+      "text": "suhunya rata-rata minus 65 derajat Celsius."
+    },
+    {
+      "cue_id": "B04_DLG_1",
+      "beat_id": "B04",
+      "speaker": "char_piko",
+      "start_s": 31.774,
+      "end_s": 34.242,
+      "start_frame": 953,
+      "end_frame": 1027,
+      "text": "PIKO: \"Jangan buka helm cuma buat swafoto.\""
+    },
+    {
+      "cue_id": "B05_VO_1",
+      "beat_id": "B05",
+      "speaker": "narrator",
+      "start_s": 36.12,
+      "end_s": 39.363,
+      "start_frame": 1084,
+      "end_frame": 1181,
+      "text": "Bahaya tak terlihat: radiasi kosmik."
+    },
+    {
+      "cue_id": "B05_VO_2",
+      "beat_id": "B05",
+      "speaker": "narrator",
+      "start_s": 39.363,
+      "end_s": 42.785,
+      "start_frame": 1181,
+      "end_frame": 1284,
+      "text": "Curiosity mencatat ±0,64 mSv per hari."
+    },
+    {
+      "cue_id": "B05_VO_3",
+      "beat_id": "B05",
+      "speaker": "narrator",
+      "start_s": 42.785,
+      "end_s": 46.298,
+      "start_frame": 1284,
+      "end_frame": 1389,
+      "text": "Seratus hari: kira-kira 64 milisievert."
+    },
+    {
+      "cue_id": "B06_VO_1",
+      "beat_id": "B06",
+      "speaker": "narrator",
+      "start_s": 47.12,
+      "end_s": 50.603,
+      "start_frame": 1414,
+      "end_frame": 1518,
+      "text": "Di antariksa, tulang menipis 1–1,5% per bulan."
+    },
+    {
+      "cue_id": "B06_VO_2",
+      "beat_id": "B06",
+      "speaker": "narrator",
+      "start_s": 50.603,
+      "end_s": 54.389,
+      "start_frame": 1518,
+      "end_frame": 1632,
+      "text": "Efek gravitasi Mars belum diukur — olahraga wajib!"
+    },
+    {
+      "cue_id": "B06_DLG_1",
+      "beat_id": "B06",
+      "speaker": "char_raka",
+      "start_s": 54.589,
+      "end_s": 55.379,
+      "start_frame": 1638,
+      "end_frame": 1661,
+      "text": "RAKA: \"Berapa lama lagi?\""
+    },
+    {
+      "cue_id": "B06_DLG_2",
+      "beat_id": "B06",
+      "speaker": "char_piko",
+      "start_s": 55.579,
+      "end_s": 58.643,
+      "start_frame": 1667,
+      "end_frame": 1759,
+      "text": "PIKO: \"Lima belas menit. Aku cuma menghitung.\""
+    },
+    {
+      "cue_id": "B07_VO_1",
+      "beat_id": "B07",
+      "speaker": "narrator",
+      "start_s": 59.12,
+      "end_s": 62.537,
+      "start_frame": 1774,
+      "end_frame": 1876,
+      "text": "Wahana Phoenix menemukan perklorat reaktif di tanah Mars."
+    },
+    {
+      "cue_id": "B07_VO_2",
+      "beat_id": "B07",
+      "speaker": "narrator",
+      "start_s": 62.537,
+      "end_s": 65.234,
+      "start_frame": 1876,
+      "end_frame": 1957,
+      "text": "Tanahnya belum bisa langsung dipakai bertani."
+    },
+    {
+      "cue_id": "B07_DLG_1",
+      "beat_id": "B07",
+      "speaker": "char_raka",
+      "start_s": 65.434,
+      "end_s": 66.661,
+      "start_frame": 1963,
+      "end_frame": 2000,
+      "text": "RAKA: \"Jadi kentangnya harus menunggu?\""
+    },
+    {
+      "cue_id": "B07_DLG_2",
+      "beat_id": "B07",
+      "speaker": "char_piko",
+      "start_s": 66.861,
+      "end_s": 69.67,
+      "start_frame": 2006,
+      "end_frame": 2090,
+      "text": "PIKO: \"Kentangnya sabar. Kamu yang tidak.\""
+    },
+    {
+      "cue_id": "B08_VO_1",
+      "beat_id": "B08",
+      "speaker": "narrator",
+      "start_s": 70.12,
+      "end_s": 74.091,
+      "start_frame": 2104,
+      "end_frame": 2223,
+      "text": "Alat MOXIE membuat 122 gram oksigen dari udara Mars —"
+    },
+    {
+      "cue_id": "B08_VO_2",
+      "beat_id": "B08",
+      "speaker": "narrator",
+      "start_s": 74.091,
+      "end_s": 77.088,
+      "start_frame": 2223,
+      "end_frame": 2313,
+      "text": "setara napas anjing kecil selama 10 jam."
+    },
+    {
+      "cue_id": "B08_DLG_1",
+      "beat_id": "B08",
+      "speaker": "char_raka",
+      "start_s": 77.288,
+      "end_s": 79.682,
+      "start_frame": 2319,
+      "end_frame": 2390,
+      "text": "RAKA: \"Berarti buatku, mesinnya harus jauh lebih besar.\""
+    },
+    {
+      "cue_id": "B09_VO_1",
+      "beat_id": "B09",
+      "speaker": "narrator",
+      "start_s": 80.12,
+      "end_s": 83.859,
+      "start_frame": 2404,
+      "end_frame": 2516,
+      "text": "Yang paling berat: rindu. Sinyal butuh 3–22 menit sekali jalan."
+    },
+    {
+      "cue_id": "B09_VO_2",
+      "beat_id": "B09",
+      "speaker": "narrator",
+      "start_s": 83.859,
+      "end_s": 87.005,
+      "start_frame": 2516,
+      "end_frame": 2610,
+      "text": "Balasan dari Bumi bisa tiba hampir 45 menit kemudian."
+    },
+    {
+      "cue_id": "B09_DLG_1",
+      "beat_id": "B09",
+      "speaker": "char_raka",
+      "start_s": 87.205,
+      "end_s": 90.69,
+      "start_frame": 2616,
+      "end_frame": 2721,
+      "text": "RAKA: \"Halo, Bu. Aku baik. Kentangnya belum.\""
+    },
+    {
+      "cue_id": "B10_VO_1",
+      "beat_id": "B10",
+      "speaker": "narrator",
+      "start_s": 91.12,
+      "end_s": 94.721,
+      "start_frame": 2734,
+      "end_frame": 2842,
+      "text": "Relawan CHAPEA NASA tinggal 378 hari di habitat tiruan Mars."
+    },
+    {
+      "cue_id": "B10_VO_2",
+      "beat_id": "B10",
+      "speaker": "narrator",
+      "start_s": 94.721,
+      "end_s": 96.461,
+      "start_frame": 2842,
+      "end_frame": 2894,
+      "text": "Seratus hari? Baru pemanasan!"
+    },
+    {
+      "cue_id": "B10_DLG_1",
+      "beat_id": "B10",
+      "speaker": "char_piko",
+      "start_s": 96.661,
+      "end_s": 99.713,
+      "start_frame": 2900,
+      "end_frame": 2991,
+      "text": "PIKO: \"Hari ke-100. Akhirnya kamu belajar menunduk.\""
+    }
+  ]
+}

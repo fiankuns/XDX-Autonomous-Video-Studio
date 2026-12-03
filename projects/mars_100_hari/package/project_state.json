@@ -3,7 +3,7 @@
   "project_id": "mars_100_hari",
   "project_title": "100 Hari di Mars: Apa yang Terjadi pada Tubuh dan Hidup Manusia?",
   "mode": "topik",
-  "current_state": "STYLE_FRAME",
+  "current_state": "DELIVERED",
   "package_version": "v1",
   "package_digest": "9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e",
   "genres": [
@@ -62,7 +62,37 @@
       "to_state": "STYLE_FRAME",
       "timestamp": "2026-12-02T19:49:30.317396+00:00",
       "reason": "Style frame S001 on Vivo X200 Pro"
+    },
+    {
+      "from_state": "STYLE_FRAME",
+      "to_state": "ANIMATIC",
+      "timestamp": "2026-12-02T23:58:21.852730+00:00",
+      "reason": "All habitat style frames and B01/B10 keyframes verified; audio timing locked (-15.1 LUFS)"
+    },
+    {
+      "from_state": "ANIMATIC",
+      "to_state": "SHOT_RENDER",
+      "timestamp": "2026-12-02T23:58:22.582996+00:00",
+      "reason": "Starting full 39-shot hybrid Blender + Three.js + Remotion render"
+    },
+    {
+      "from_state": "SHOT_RENDER",
+      "to_state": "COMPOSITE",
+      "timestamp": "2026-12-03T00:30:44.790015+00:00",
+      "reason": "All 39 shots rendered; starting master timeline composite & -15 LUFS mux"
+    },
+    {
+      "from_state": "COMPOSITE",
+      "to_state": "QC",
+      "timestamp": "2026-12-03T00:38:49.629681+00:00",
+      "reason": "Master 3000-frame MP4 encoded; full FFmpeg decode + OpenCV Visual QC PASS"
+    },
+    {
+      "from_state": "QC",
+      "to_state": "DELIVERED",
+      "timestamp": "2026-12-03T00:38:50.442109+00:00",
+      "reason": "mars_100_hari_final.mp4 delivered to Antigravity Artifacts"
     }
   ],
-  "updated_at": "2026-12-02T19:49:30.317396+00:00"
+  "updated_at": "2026-12-03T00:38:50.442109+00:00"
 }

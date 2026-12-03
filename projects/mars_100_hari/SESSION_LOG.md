@@ -5,12 +5,12 @@ Terakhir diperbarui: 3 Desember 2026. Repo: `fiankuns/XDX-Autonomous-Video-Studi
 ## Status sekarang
 | Item | Nilai |
 |---|---|
-| State proyek | `STYLE_FRAME` (`AUTH_OK`, siap transisi ke `ANIMATIC` / `SHOT_RENDER`) |
-| Riwayat state | INIT → WAITING_APPROVAL → APPROVED → MCP_PREFLIGHT → STYLE_FRAME |
+| State proyek | `DELIVERED` (`AUTH_OK`, paket `v1` utuh `9b38faebf623b6f6`) |
+| Riwayat state | INIT → WAITING_APPROVAL → APPROVED → MCP_PREFLIGHT → STYLE_FRAME → ANIMATIC → SHOT_RENDER → COMPOSITE → QC → DELIVERED |
 | Paket | `v1`, digest `9b38faebf623b6f64446061932090b2efdb6e62da5c59cd20fda27f4a1c6681e` (utuh & terverifikasi) |
 | Persetujuan | `app-0e079c6485d24570` + konfirmasi ulang pengguna `XDX-APPROVE project=mars_100_hari version=v1 digest=9b38faebf623b6f6 scopes=all_production` |
-| Skrip Blender siap & teruji lokal | Style frame `S001` (Vivo X200 Pro) + animasi `05_anim_S001_S003.py` (`B01`), `06_env_interior_S004.py` (`B02` timbangan `27` kg), `07_env_greenhouse_S024.py` (`B07` tanah perklorat), `08_env_comms_S032.py` (`B09` konsol pesan Bumi), `09_env_gym_S022.py` (`B06` treadmill bungee), `10_anim_B10_S038_S039_payoff.py` (`B10` menunduk mulus hari ke-100) |
-| Narasi | Naskah siap (`audio/narasi_elevenlabs.md`); menunggu unggahan MP3 ElevenLabs dari pengguna |
+| Render selesai | **39/39 shot** (`21 Blender` + `14 Three.js` + `4 Remotion`, `3.000 frame @ 30 fps`, `1080×1920` `H.264/AAC`) — lolos penuh FFmpeg decode & `VisualQualityControlEngine` (`PASS`, `0` blank/corrupt frames) |
+| Narasi & Audio | Audio sementara `edge-tts` (`id-ID-ArdiNeural` Narator & Raka + `id-ID-GadisNeural` robotik PIKO + BGM + SFX) dinormalisasi **`-15,1 LUFS`** (`-3,5 dBTP`), `32` cue `captions.srt`/`.vtt`; siap diganti ke MP3 ElevenLabs Zephlyn kapan saja lewat `scripts/swap_elevenlabs_voice.py` |
 
 ## Konsep video
 - Judul: *100 Hari di Mars: Apa yang Terjadi pada Tubuh dan Hidup Manusia?*
