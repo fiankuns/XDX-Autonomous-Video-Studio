@@ -29,5 +29,7 @@ if os.path.islink(nm) or os.path.exists(nm):
 else: pass
 if not os.path.exists(nm):
     try: os.symlink(nm_src, nm, target_is_directory=True)
-    except OSError: shutil.copytree(nm_src, nm)   # Windows without symlink rights
+    except OSError:   # Windows without symlink rights -> directory junction (no admin), else copy
+        import subprocess
+        if not (os.name == 'nt' and subprocess.run(['cmd', '/c', 'mklink', '/J', nm, nm_src], capture_output=True).returncode == 0): shutil.copytree(nm_src, nm)
 print(f'assembled {build}/episode.html  ({len(seg)} segments from {src}, narration ends {seg[-1]["e"]:.2f}s)')

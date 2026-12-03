@@ -3,11 +3,11 @@ Usage:
   python3 install.py <workspace>            -> <workspace>/.agent/skills/toon-3d-story-studio + .agent/workflows/toon-episode.md
   python3 install.py --global               -> ~/.gemini/antigravity/skills/toon-3d-story-studio (+ global_workflows)
   python3 install.py <workspace> --claude   -> also <workspace>/.claude/skills/toon-3d-story-studio
-Then installs npm deps + Playwright Chromium and runs tools/doctor.py (skip with --no-deps)."""
+Then runs setup.py: installs every engine that is missing (skip with --no-deps). Extra flags: --whisper --no-browser."""
 import os, shutil, subprocess, sys
 SRC = os.path.dirname(os.path.abspath(__file__)); NAME = 'toon-3d-story-studio'
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-IGN = shutil.ignore_patterns('node_modules', 'build', 'renders', '__pycache__', '*.mp4', '*.wav')
+IGN = shutil.ignore_patterns('node_modules', '.runtime', 'build', 'renders', '__pycache__', '*.mp4', '*.wav')
 targets = []
 if '--global' in sys.argv:
     base = os.path.join(os.path.expanduser('~'), '.gemini', 'antigravity')
@@ -26,10 +26,11 @@ for skill_dst, wf_dst in targets:
         os.makedirs(wf_dst, exist_ok=True); shutil.copy(os.path.join(SRC, 'workflows', 'toon-episode.md'), wf_dst)
         print('workflow ->', os.path.join(wf_dst, 'toon-episode.md'), '(run it with /toon-episode)')
 first = targets[0][0]
-if '--no-deps' in sys.argv: print('\n--no-deps: run `npm install && npx playwright install chromium` in', first); sys.exit(0)
-print('\nnpm install ...'); subprocess.run('npm install', cwd=first, shell=True)
-print('playwright chromium ...'); subprocess.run('npx playwright install chromium', cwd=first, shell=True)
-for skill_dst, _ in targets[1:]:
-    nm = os.path.join(skill_dst, 'node_modules')
-    if not os.path.exists(nm): shutil.copytree(os.path.join(first, 'node_modules'), nm, symlinks=True)
-subprocess.run([sys.executable, os.path.join(first, 'tools', 'doctor.py')])
+if '--no-deps' in sys.argv: print('\n--no-deps: later run  python3 setup.py  in', first); sys.exit(0)
+print('\ninstalling engines (Node.js, ffmpeg, Python modules, three.js, Chromium) ...')
+rc = subprocess.run([sys.executable, os.path.join(first, 'setup.py')] + [a for a in sys.argv if a in ('--whisper', '--no-browser', '--portable-node')]).returncode
+for skill_dst, _ in targets[1:]:   # other copies share the same engines
+    for d in ('node_modules', '.runtime'):
+        src, dst = os.path.join(first, d), os.path.join(skill_dst, d)
+        if os.path.exists(src) and not os.path.exists(dst): shutil.copytree(src, dst, symlinks=True)
+sys.exit(rc)

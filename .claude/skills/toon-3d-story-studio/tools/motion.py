@@ -2,6 +2,7 @@
 Usage: python3 motion.py video.mp4 out.npz      -> npz with data[N, cols] and cols
 cols: diff (mean abs frame diff), glob_mag (global shift px @ 180x320), scale (zoom ratio), rot (approx roll rad),
 moving_frac (fraction of pixels still changing after removing the global shift/zoom = local motion)."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import toolenv  # private engines on PATH
 import sys, subprocess, numpy as np
 W, H = 180, 320
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[1], '-vf', f'scale={W}:{H}:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout

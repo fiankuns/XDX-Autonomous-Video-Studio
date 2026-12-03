@@ -10,6 +10,7 @@ Usage:
    matches phrase length (syllables) to segment duration. Words inside a phrase are spread by syllables.
 Always eyeball phrases.json against the audio waveform; hand-fix if a phrase landed in the wrong gap.
 """
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import toolenv  # private engines on PATH
 import json, re, subprocess, sys, os
 
 def syll(w):
@@ -24,7 +25,7 @@ def num_words(text):  # "30" spoken as "thirty" -> 2 syllables handled by isdigi
     return text
 
 def duration(path):
-    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True).stdout)
+    return toolenv.media_duration(path)
 
 def speech_segments(path, db=-35, mind=0.12):
     err = subprocess.run(["ffmpeg", "-i", path, "-af", f"silencedetect=n={db}dB:d={mind}", "-f", "null", "-"], capture_output=True, text=True).stderr

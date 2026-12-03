@@ -9,6 +9,7 @@ How it works (this version never cuts a word):
 - Word tails (breaths, soft consonants) live between -58 and -45 dB: an earlier -45 dB threshold cut them off.
 Re-run tools/timing.py on the output afterwards so captions and BEATS match the new timing.
 """
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import toolenv  # private engines on PATH
 import sys, subprocess, io, numpy as np, soundfile as sf
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]

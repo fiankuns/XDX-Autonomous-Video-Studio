@@ -6,6 +6,7 @@ Runs the same frame-by-frame measurements used on the 19 Ricks videos and prints
 Run it on a preview (even a low-res or partial render) BEFORE the full PC render. If it fails: add story actions,
 reactors, background life, parallax, and faster composition changes. Don't just make the camera move more.
 """
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import toolenv  # private engines on PATH
 import sys, subprocess, os, json, tempfile, numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); v = os.path.abspath(sys.argv[1])
 tmp = tempfile.mkdtemp(); npz = os.path.join(tmp, 'm.npz')

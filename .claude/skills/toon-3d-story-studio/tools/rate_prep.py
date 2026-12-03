@@ -18,11 +18,13 @@ Then open Claude Code in that folder and paste RATER_PROMPT.md.
 
 Free: needs numpy and ffmpeg (pip install numpy imageio-ffmpeg). Transcript and voice numbers need faster-whisper
 (pip install faster-whisper); without it those lines are left out."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import toolenv  # private engines on PATH
 import json, os, re, shutil, subprocess, sys
 import numpy as np
 
 
 def ffmpeg():
+    if toolenv.ffmpeg(): return toolenv.ffmpeg()
     if os.environ.get("FFMPEG"): return os.environ["FFMPEG"]
     if shutil.which("ffmpeg"): return shutil.which("ffmpeg")
     try:

@@ -3,6 +3,7 @@ Usage: python3 sfx_from_cues.py cues.json sfx.wav
 Point cues (list of seconds): whoosh click pop stamp squelch door thump yank meow boing ding splash zap tick
 Range cues (list of [start,end]): ticks meter hum bubble
 Unknown names fall back to 'pop' (a warning is printed) — add a recipe here instead of skipping sound."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import toolenv  # private engines on PATH
 import json, sys, numpy as np, soundfile as sf
 C = json.load(open(sys.argv[1])); SR = 48000; D = float(C['duration']); N = int(SR * D); out = np.zeros(N); rng = np.random.default_rng(7)
 def add(sig, t, g=1.0):

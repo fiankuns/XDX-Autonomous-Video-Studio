@@ -14,12 +14,14 @@ engine/runtime.js   director: SEG timing, captions, HUD/stamp, camera, cues, win
 templates/head.html HUD + caption overlay (safe zones: HUD 0-150 px, captions 600-730 px of 960)
 templates/new_episode/   copy this to start a new episode (script.txt + episode.js, all-AUTO cameras)
 examples/kipas_angin/    full 69 s reference episode (3 sets, 17 shots)
-tools/              lint_script.py, assemble.py, render.js, qa_framing.js, render_parallel.sh,
-                    sfx_from_cues.py, mix.sh, timing.py, seg_from_words.py, tighten_voice.py,
-                    qa_motion.py (+motion.py), rate_prep.py, contact_sheet.sh, doctor.py
+setup.py            ENGINE INSTALLER: Node.js, ffmpeg, Python modules, three.js, Chromium (no admin)
+setup.ps1 / setup.sh bootstrap that also installs Python if the machine has none
+tools/              lint_script.py, assemble.py, render.js, qa_framing.js, render_parallel.py,
+                    sfx_from_cues.py, mix.py, timing.py, seg_from_words.py, tighten_voice.py,
+                    qa_motion.py (+motion.py), rate_prep.py, contact_sheet.py, doctor.py, toolenv.py
 references/         LESSONS_PREFLIGHT.md (read first), RICKS_RULEBOOK.md, SET_QUALITY_BAR.md, RATER_PROMPT.md
 ```
-`SKILL` below = this skill's folder. `EP` = the episode folder (e.g. `projects/<slug>/`). Run tools from anywhere with full paths.
+`SKILL` below = this skill's folder. `EP` = the episode folder (e.g. `projects/<slug>/`). Run tools from anywhere with full paths (`node` = the one doctor reports; `python3` = `py -3` on Windows).
 
 ## Hard rules (never break)
 1. Follow the stages in order. **A stage is done only when its gate prints PASS.** Do not render the full video before Gate 4 passes.
@@ -30,8 +32,11 @@ references/         LESSONS_PREFLIGHT.md (read first), RICKS_RULEBOOK.md, SET_QU
 6. Paid voice (ElevenLabs etc.): state the credit cost and wait for the user's OK; generate one take only. Without a voice the video still ships (planned timing + SFX).
 7. Do not commit renders, frames, audio or node_modules to git.
 
-## Stage 0 — setup (once per machine)
-`python3 SKILL/tools/doctor.py` → must print `DOCTOR: PASS` (Node 18+, ffmpeg, python numpy+soundfile, three + font in `SKILL/node_modules`, Playwright Chromium). It prints the fix command for anything missing (`npm install` in SKILL, `npx playwright install chromium`, `pip install numpy soundfile`).
+## Stage 0 — engines (automatic, once per machine)
+1. `python3 SKILL/tools/doctor.py` (Windows: `py -3`). `DOCTOR: PASS` → go to Stage 1.
+2. Otherwise run the installer yourself, do not ask the user to install things by hand: `python3 SKILL/setup.py` (add `--whisper` when a voiceover will be timed). It installs only what is missing, without admin rights: Python modules (numpy, soundfile, imageio-ffmpeg), a private ffmpeg in `SKILL/.runtime/bin`, a private Node.js 20 LTS in `SKILL/.runtime/node` (SHA-256 checked) when no Node 18+ exists, npm packages (three 0.164.1, Anton font, playwright) and Playwright Chromium. Then it re-runs doctor.
+3. No Python at all → `powershell -ExecutionPolicy Bypass -File SKILL/setup.ps1` (Windows, uses winget) or `bash SKILL/setup.sh` (macOS/Linux).
+4. All tools find the private engines themselves (`tools/toolenv.py`), so nothing has to be added to PATH. If a step still fails, show the user the exact error line from setup.py.
 
 ## Stage 1 — brief (ask at most once, then decide)
 Settle: topic + the misconception/curiosity, the cast (1 kid protagonist + 1 explainer + optional payoff character), 2-3 sets (home/lab/cutaway via `dressLivingRoom`, `dressLab`, `dressCutaway`), length 55-75 s, voice yes/no. If the user already said it, don't ask.
@@ -53,17 +58,17 @@ Settle: topic + the misconception/curiosity, the cast (1 kid protagonist + 1 exp
 
 ## Stage 4 — preview + framing → Gate 2
 - `python3 SKILL/tools/assemble.py EP` → `EP/build/episode.html` (planned timing from script.txt, or `EP/seg.json` if a voice exists).
-- `node SKILL/tools/render.js EP/build shots EP/build/shots` + `bash SKILL/tools/contact_sheet.sh EP/build/shots EP/build/storyboard.png` → **look at the image**: story readable per shot? faces visible? one idea per shot?
-- **Gate 2:** `node SKILL/tools/qa_framing.js EP/build EP/build/qa.json` → `PASS` (0 FAIL). Fix loop for each FAIL:
+- `python3 SKILL/tools/node.py SKILL/tools/render.js EP/build shots EP/build/shots` + `python3 SKILL/tools/contact_sheet.py EP/build/shots EP/build/storyboard.png` → **look at the image**: story readable per shot? faces visible? one idea per shot?
+- **Gate 2:** `python3 SKILL/tools/node.py SKILL/tools/qa_framing.js EP/build EP/build/qa.json` → `PASS` (0 FAIL). Fix loop for each FAIL:
   `CROPPED`/`OFF_FRAME` → raise `pad`, use `mode:'wide'`, or change `from`; `OCCLUDED by X` → change `from` so X is not between camera and subject, or move X; `TOO_CLOSE` → `dist` up; `CAM_OUTSIDE_SET` → lower `dist`/`pad`; `UNDER_CAPTION`/`UNDER_HUD` → only with hand keys: use AUTO. Re-run until PASS. Then fix WARNs that the storyboard shows are real.
 
 ## Stage 5 — audio → Gate 3
 - Voice (optional, after user OK): generate → `tighten_voice.py` → `timing.py voice script.txt` → `seg_from_words.py script.txt words.json EP/seg.json` → re-run Stage 4 assemble + Gate 2 (shots re-time themselves).
-- `node SKILL/tools/render.js EP/build cues EP/build/cues.json` → `python3 SKILL/tools/sfx_from_cues.py EP/build/cues.json EP/build/sfx.wav` → `bash SKILL/tools/mix.sh EP/build/sfx.wav EP/build/mix.wav [voice.wav]`.
+- `python3 SKILL/tools/node.py SKILL/tools/render.js EP/build cues EP/build/cues.json` → `python3 SKILL/tools/sfx_from_cues.py EP/build/cues.json EP/build/sfx.wav` → `python3 SKILL/tools/mix.py EP/build/sfx.wav EP/build/mix.wav [voice.wav]`.
 - **Gate 3:** mix exists, no `WARN unknown cue`, loudness printed by `rate_prep.py` later is -14..-20 LUFS.
 
 ## Stage 6 — render
-`bash SKILL/tools/render_parallel.sh EP/build EP/renders/<slug>.mp4 EP/build/mix.wav 3` (set `TOON_GPU=1` on a PC with a GPU for speed).
+`python3 SKILL/tools/render_parallel.py EP/build EP/renders/<slug>.mp4 EP/build/mix.wav --workers 3` (set `TOON_GPU=1` on a PC with a GPU for speed).
 
 ## Stage 7 — final QA → Gate 4, deliver
 - `python3 SKILL/tools/qa_motion.py EP/renders/<slug>.mp4` (motion/dead-frame targets) and `python3 SKILL/tools/rate_prep.py EP/renders/<slug>.mp4` then score with `references/RATER_PROMPT.md` (every row ≥7/10, total ≥56/70).

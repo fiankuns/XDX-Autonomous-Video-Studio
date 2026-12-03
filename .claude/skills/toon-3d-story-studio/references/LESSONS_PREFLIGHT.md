@@ -29,9 +29,10 @@ Read once before Stage 3. Each item was a real bug or audit finding (episode "Ki
 | 22 | Static stretches | per-shot keys must differ (AUTO start ≠ end), fov creep + handheld in runtime, `LIFE` tickers, `qa_motion` | Engine + Gate |
 | 23 | Local HTTP server died between renders (ERR_CONNECTION_REFUSED) | `lib_page.js` serves the build itself on a free port | Engine |
 | 24 | CDN (jsdelivr) blocked → blank page | three + font from local `node_modules` via importmap | Engine |
-| 25 | Contact sheets out of order | `contact_sheet.sh` sorts numerically | Engine |
+| 25 | Contact sheets out of order | `contact_sheet.py` sorts numerically | Engine |
 | 26 | `qa_motion.py` needed a missing OpenCV helper | `tools/motion.py` (numpy only) | Engine |
 | 27 | Paid voice credits too low mid-project | Rule 6: check credits + cost first, ship without voice if needed, re-time later with `seg.json` | Rule |
+| 28 | Engines missing on a new PC (Node, ffmpeg, Chromium, Python modules) | `setup.py` installs them (private Node/ffmpeg, no admin); `doctor.py` checks | Engine |
 
 ## Staging rules that make AUTO framing succeed first time
 - Put interacting subjects within ~1.5 m of each other and at similar depth; a far-apart pair forces a wide, tiny shot.
