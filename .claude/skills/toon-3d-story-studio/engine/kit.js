@@ -69,7 +69,7 @@ const RAGE_SKIN = new THREE.Color('#e34f3d');
 /** Character factory: builds the locked OXNEET rig, registers it for QA, adds contact shadow.
  *  NOTE: `dread` FX overlaps bangs -> automatically dropped for role 'anak'. */
 function makeChar(set, name, opts, pos = [0, 0, 0], rotY = 0) {
-  const ch = (opts.rig === 'jhead' ? buildJChar : buildOxneetChar)(opts);   // rig: 'oxneet' (default) or 'jhead' (main hero)
+  const ch = (opts.rig === 'jhead' ? buildJChar : opts.rig === 'banglil' ? buildBanglilChar : buildOxneetChar)(opts);   // rig: 'oxneet' (default NPC), 'jhead' (main hero Kuntod), 'banglil' (Banglil)
   ch.root.position.set(...pos); ch.root.rotation.y = rotY; set.add(ch.root); castAll(ch.root);
   ch.shadow = addContactShadow(set, pos[0], 0, pos[2], 0.34);
   ch.role = opts.role || 'anak'; ch.name = name; ch.seed = Object.keys(REG).length + 1;
@@ -423,10 +423,11 @@ function jEyesTex(mood, skin = '#dfa070') {
     else { brow(150, 80, 0); brow(362, 80, 0); }
   });
 }
-function jMouthTex(mood) {
-  return jCanvas('mouth:' + mood, 512, 342, (g) => {
+function jMouthTex(mood, teeth = 1) {
+  return jCanvas('mouth:' + mood + ':' + teeth, 512, 342, (g) => {
     g.clearRect(0, 0, 512, 342); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = J_INK; g.lineWidth = 16;
-    const tooth = (x, y, w = 52, h = 74) => { g.fillStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h - 14); g.quadraticCurveTo(x, y + h, x + 14, y + h); g.lineTo(x + w - 14, y + h); g.quadraticCurveTo(x + w, y + h, x + w, y + h - 14); g.lineTo(x + w, y); g.fill(); g.stroke(); };
+    const tooth1 = (x, y, w = 52, h = 74) => { g.fillStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h - 14); g.quadraticCurveTo(x, y + h, x + 14, y + h); g.lineTo(x + w - 14, y + h); g.quadraticCurveTo(x + w, y + h, x + w, y + h - 14); g.lineTo(x + w, y); g.fill(); g.stroke(); };
+    const tooth = (x, y, w = 52, h = 74) => { if (teeth < 2) return tooth1(x, y, w, h); const tw = w * 0.82; tooth1(x - tw * 0.5, y, tw, h * 0.92); tooth1(x + tw * 0.5, y, tw, h * 0.92); };   // teeth:2 = Banglil
     const open = (pts, fill = '#7a1616') => { g.fillStyle = fill; g.lineWidth = 12; g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length; i += 2) g.quadraticCurveTo(...pts[i], ...pts[i + 1]); g.closePath(); g.fill(); g.stroke(); };
     if (mood === 'big_grin' || mood === 'rage') { open([[70, 175], [250, 215], [445, 105], [400, 330], [180, 300]]); g.fillStyle = '#e86868'; g.beginPath(); g.ellipse(260, 268, 70, 26, -0.2, 0, 7); g.fill(); tooth(196, 180); return; }
     if (mood === 'talk') { open([[110, 170], [250, 200], [410, 120], [380, 270], [200, 255]]); tooth(196, 166, 48, 60); return; }
@@ -527,5 +528,109 @@ function buildJChar({ skin = '#dfa070', hairColor = '#6b4528', shirtColor = '#f7
       fxSweat.visible = !!f.sweat; fxDread.visible = !!f.dread; fxVein.visible = !!f.vein; fxSteamL.visible = fxSteamR.visible = !!f.steam;
     },
     setChubby(a) { const s = 1 + a * 0.6; body.scale.set(s, 1, s); const b = a > 0.02 ? 0.5 + a : 0.001; chubbyBelly.scale.setScalar(b); armL.position.x = -0.16 - a * 0.12; armR.position.x = 0.16 + a * 0.12; },
+  };
+}
+
+// ============================================================
+// BANGLIL RIG — recurring comic character (owner's design): tall rounded-slab head, flat-top black hair,
+// big eyes, TWO buck teeth; one huge muscled arm (heart "MAMA" tattoo) + one skinny arm; grey-blue tank top
+// with pink bra, white tutu, fishnet legs, pink heels. Same API as the other rigs.
+// makeChar(set, name, { rig: 'banglil', skin, heightScale }, pos)
+// ============================================================
+function buildBanglilChar({ skin = '#c98048', hairColor = '#161210', heightScale = 1.0 } = {}) {
+  const root = new THREE.Group();
+  const baseSkin = new THREE.Color(skin), rageSkin = new THREE.Color('#e34f3d');
+  const skinMat = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.66 });
+  const pinkMat = new THREE.MeshStandardMaterial({ color: '#f0399a', roughness: 0.35, metalness: 0.05 });
+  // fishnet legs + pink heels
+  const netTex = jCanvas('fishnet:' + skin, 256, 256, (g, w, h) => {
+    g.fillStyle = skin; g.fillRect(0, 0, w, h); g.strokeStyle = '#1a1410'; g.lineWidth = 3.2;
+    for (let i = -h; i < w + h; i += 22) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + h, h); g.moveTo(i, h); g.lineTo(i + h, 0); g.stroke(); }
+  });
+  const legMat = new THREE.MeshStandardMaterial({ map: netTex, roughness: 0.75 });
+  const legGeo = new THREE.CylinderGeometry(0.044, 0.036, 0.24, 14);
+  const shoeGeo = new THREE.SphereGeometry(0.06, 14, 10); shoeGeo.scale(0.9, 0.5, 1.5);
+  for (const sx of [-0.072, 0.072]) {
+    root.add(withPos(new THREE.Mesh(legGeo, legMat), sx, 0.17, 0));
+    const shoe = withPos(new THREE.Mesh(shoeGeo, pinkMat), sx, 0.055, 0.035); shoe.rotation.x = 0.35; root.add(shoe);
+    root.add(withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.009, 0.06, 8), pinkMat), sx, 0.03, -0.045));   // stiletto heel
+  }
+  // tutu: two ruffled, flared open cones + waistband
+  const tutuMat = new THREE.MeshStandardMaterial({ color: '#fbfbf8', roughness: 0.85, side: THREE.DoubleSide });
+  const mkTutu = (rb, hgt, y, ph) => {
+    const geo = new THREE.CylinderGeometry(0.17, rb, hgt, 64, 1, true), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) if (p.getY(i) < 0) { const a = Math.atan2(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) + Math.sin(a * 14 + ph) * 0.018); }
+    geo.computeVertexNormals(); return withPos(new THREE.Mesh(geo, tutuMat), 0, y, 0);
+  };
+  root.add(mkTutu(0.4, 0.13, 0.33, 0), mkTutu(0.33, 0.1, 0.355, 1.3));
+  root.add(withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.16, 0.05, 24), tutuMat), 0, 0.4, 0));
+  // tank top (grey-blue) + pink bra over it
+  const body = withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.32, 24), new THREE.MeshStandardMaterial({ color: '#aab6cf', roughness: 0.8 })), 0, 0.565, 0);
+  const neck = withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.1, 14), skinMat), 0, 0.73, 0);
+  root.add(body, neck);
+  for (const sx of [-0.07, 0.07]) {
+    const cup = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.085, 18, 14), pinkMat), sx, 0.62, 0.105); cup.scale.set(1, 0.95, 0.75); root.add(cup);
+    const strap = withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.16, 6), pinkMat), sx * 1.25, 0.7, 0.075); strap.rotation.x = -0.45; root.add(strap);
+  }
+  root.add(withPos(new THREE.Mesh(new THREE.TorusGeometry(0.136, 0.009, 6, 32), pinkMat), 0, 0.565, 0)).children.at(-1).rotation.x = Math.PI / 2;
+  const chubbyBelly = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.19, 18, 14), body.material), 0, 0.53, 0.05); chubbyBelly.scale.setScalar(0.001); root.add(chubbyBelly);
+  // arms: armL = HUGE muscled arm with tattoo (screen-left when facing camera), armR = skinny arm
+  const tatTex = jCanvas('tattoo:' + skin, 512, 256, (g, w, h) => {
+    g.fillStyle = skin; g.fillRect(0, 0, w, h);
+    const cx = w * 0.75, cy = 112;                                                   // u 0.75 = outer side of the arm
+    g.fillStyle = '#d61f2c'; g.strokeStyle = '#1a1410'; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(cx, cy + 46); g.bezierCurveTo(cx - 80, cy - 4, cx - 40, cy - 64, cx, cy - 26); g.bezierCurveTo(cx + 40, cy - 64, cx + 80, cy - 4, cx, cy + 46); g.fill(); g.stroke();
+    g.fillStyle = '#1a1410'; g.fillRect(cx - 74, cy - 12, 148, 30); g.fillStyle = '#fde68a'; g.font = 'bold 24px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MAMA', cx, cy + 4);
+    g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 5; g.beginPath(); g.moveTo(w * 0.62, 220); g.quadraticCurveTo(cx, 200, w * 0.88, 222); g.stroke();
+  });
+  const tatMat = new THREE.MeshStandardMaterial({ map: tatTex, roughness: 0.6 });
+  const armL = new THREE.Group(); armL.position.set(-0.23, 0.68, 0); root.add(armL);
+  armL.add(withPos(new THREE.Mesh(new THREE.SphereGeometry(0.135, 16, 12), skinMat), 0, -0.01, 0));                       // deltoid
+  armL.add(withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.09, 0.22, 18), tatMat), 0, -0.12, 0));              // upper arm (tattoo)
+  const bicep = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10), skinMat), 0, -0.12, 0.05); bicep.scale.set(1, 1.3, 0.85); armL.add(bicep);
+  armL.add(withPos(new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), skinMat), 0, -0.24, 0));                        // elbow
+  armL.add(withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.1, 0.18, 16), skinMat), 0, -0.33, 0));             // forearm
+  const handL = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 12), skinMat), 0, -0.46, 0.01); handL.scale.set(1, 0.95, 1.05); armL.add(handL);
+  const armR = new THREE.Group(); armR.position.set(0.155, 0.68, 0); root.add(armR);
+  armR.add(withPos(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.028, 0.3, 10), skinMat), 0, -0.15, 0));
+  const handR = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), skinMat), 0, -0.31, 0); armR.add(handR);
+  // head: tall rounded slab, slightly wider jaw, pillow extrusion (front face at z = 0.21)
+  const headPivot = new THREE.Group(); headPivot.position.set(0, 0.755, 0); root.add(headPivot);
+  const headMat = new THREE.MeshStandardMaterial({ color: baseSkin.clone(), roughness: 0.62, metalness: 0.02 });
+  const hs = new THREE.Shape(), HW = 0.235, TW = 0.205, HH = 1.0;
+  hs.moveTo(-HW + 0.1, 0); hs.lineTo(HW - 0.1, 0); hs.quadraticCurveTo(HW, 0, HW, 0.12); hs.lineTo(TW, HH - 0.14); hs.quadraticCurveTo(TW, HH, TW - 0.14, HH);
+  hs.lineTo(-TW + 0.14, HH); hs.quadraticCurveTo(-TW, HH, -TW, HH - 0.14); hs.lineTo(-HW, 0.12); hs.quadraticCurveTo(-HW, 0, -HW + 0.1, 0);
+  const headGeo = new THREE.ExtrudeGeometry(hs, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.15, bevelSize: 0.07, bevelOffset: -0.07, bevelSegments: 8, curveSegments: 24 });
+  headGeo.translate(0, 0, -0.06); headGeo.computeVertexNormals();
+  const head = new THREE.Mesh(headGeo, headMat); headPivot.add(head);                     // children[0] = head (rage tint)
+  for (const sx of [-1, 1]) { const ear = withPos(new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10), headMat), sx * 0.225, 0.5, -0.01); ear.scale.set(0.6, 1, 0.75); headPivot.add(ear); }
+  // hair: short flat-top crew cut with a little front peak
+  const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.9 });
+  const hsh = new THREE.Shape(), HY = 0.8, HT = HH + 0.035, HX = TW + 0.018;
+  hsh.moveTo(-HX + 0.03, HY + 0.02); hsh.quadraticCurveTo(-0.06, HY + 0.05, 0.02, HY - 0.015); hsh.quadraticCurveTo(0.1, HY + 0.05, HX - 0.03, HY + 0.02);   // hairline with a small front peak
+  hsh.lineTo(HX, HT - 0.15); hsh.quadraticCurveTo(HX, HT, HX - 0.15, HT); hsh.lineTo(-HX + 0.15, HT); hsh.quadraticCurveTo(-HX, HT, -HX, HT - 0.15); hsh.lineTo(-HX + 0.03, HY + 0.02);
+  const hairGeo = new THREE.ExtrudeGeometry(hsh, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.165, bevelSize: 0.075, bevelOffset: -0.07, bevelSegments: 6, curveSegments: 20 });
+  hairGeo.translate(0, 0, -0.06); hairGeo.computeVertexNormals(); headPivot.add(new THREE.Mesh(hairGeo, hairMat));
+  // face stickers
+  const eyesMat = new THREE.MeshBasicMaterial({ map: jEyesTex('deadpan', skin), transparent: true, depthWrite: false });
+  const eyes = markSkipNormal(withPos(new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36), eyesMat), 0, 0.6, 0.215)); eyes.renderOrder = 5;
+  const mouthMat = new THREE.MeshBasicMaterial({ map: jMouthTex('happy_arcs', 2), transparent: true, depthWrite: false });
+  const mouth = markSkipNormal(withPos(new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.24), mouthMat), 0, 0.3, 0.215)); mouth.renderOrder = 5;
+  headPivot.add(eyes, mouth);
+  const fx = (tex, w, h, x, y, z) => { const m = markSkipNormal(withPos(new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })), x, y, z)); m.visible = false; m.renderOrder = 6; headPivot.add(m); return m; };
+  const fxSweat = fx(texSweat, 0.14, 0.14, 0.19, 0.78, 0.23), fxDread = fx(texDread, 0.3, 0.11, 0, 0.8, 0.26), fxVein = fx(texVein, 0.14, 0.14, 0.12, 0.88, 0.26);
+  const fxSteamL = fx(texSteam, 0.24, 0.24, -0.3, 1.06, 0.05), fxSteamR = fx(texSteam, 0.24, 0.24, 0.3, 1.08, 0.05);
+  root.scale.setScalar(heightScale);
+  return {
+    root, headPivot, body, chubbyBelly, armL, armR, handL, handR, fxSteamL, fxSteamR,
+    headH: 1.03, headTop: (0.755 + 1.03) * heightScale, rig: 'banglil',
+    setExpr(mood, f = {}) {
+      eyesMat.map = jEyesTex(mood === 'talk' ? 'deadpan' : mood, skin);
+      // resting face = the design's toothy smile (happy mouth); 'deadpan' maps to it too
+      mouthMat.map = jMouthTex(mood === 'blink' || mood === 'deadpan' ? 'happy_arcs' : mood, 2);
+      headMat.color.copy(mood === 'rage' ? rageSkin : baseSkin);
+      fxSweat.visible = !!f.sweat; fxDread.visible = !!f.dread; fxVein.visible = !!f.vein; fxSteamL.visible = fxSteamR.visible = !!f.steam;
+    },
+    setChubby(a) { const s = 1 + a * 0.6; body.scale.set(s, 1, s); chubbyBelly.scale.setScalar(a > 0.02 ? 0.5 + a : 0.001); armL.position.x = -0.2 - a * 0.12; armR.position.x = 0.155 + a * 0.12; },
   };
 }
