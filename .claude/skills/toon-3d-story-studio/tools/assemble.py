@@ -2,7 +2,7 @@
 Usage: python3 assemble.py <episode_dir> [<build_dir>]   (default build_dir = <episode_dir>/build)
 <episode_dir> must contain: episode.js (+ script.txt). Timing source, first found wins:
   seg.json (real voice: timing.py -> seg_from_words.py)  >  script.txt (planned, plan_timing.py)
-Output: build/episode.html = templates/head.html + SEG + engine/core.js + engine/kit.js + episode.js + engine/runtime.js
+Output: build/episode.html = templates/head.html + SEG + engine/core.js + engine/kit.js + engine/cast.js + episode.js + engine/runtime.js
         build/motion.js, build/node_modules -> <skill>/node_modules (run `npm install` once in the skill folder)."""
 import json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); SKILL = os.path.dirname(HERE)
@@ -17,7 +17,7 @@ js = rd(os.path.join(ep, 'episode.js'))
 m = re.search(r"title:\s*'([^']*)'", js); title = m.group(1) if m else 'toon-3d-story-studio'
 html = (rd(os.path.join(SKILL, 'templates', 'head.html')).replace('{{TITLE}}', title)
         + '\nconst SEG = window.__SEG || ' + json.dumps(seg, ensure_ascii=False) + ';\n'
-        + rd(os.path.join(SKILL, 'engine', 'core.js')) + '\n' + rd(os.path.join(SKILL, 'engine', 'kit.js'))
+        + rd(os.path.join(SKILL, 'engine', 'core.js')) + '\n' + rd(os.path.join(SKILL, 'engine', 'kit.js')) + '\n' + rd(os.path.join(SKILL, 'engine', 'cast.js'))
         + '\n// ===================== EPISODE =====================\n' + js
         + '\n' + rd(os.path.join(SKILL, 'engine', 'runtime.js')) + '\n</script>\n</body>\n</html>\n')
 open(os.path.join(build, 'episode.html'), 'w', encoding='utf-8').write(html)

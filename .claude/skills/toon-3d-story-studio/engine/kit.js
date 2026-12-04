@@ -69,7 +69,7 @@ const RAGE_SKIN = new THREE.Color('#e34f3d');
 /** Character factory: builds the locked OXNEET rig, registers it for QA, adds contact shadow.
  *  NOTE: `dread` FX overlaps bangs -> automatically dropped for role 'anak'. */
 function makeChar(set, name, opts, pos = [0, 0, 0], rotY = 0) {
-  const ch = (opts.rig === 'jhead' ? buildJChar : opts.rig === 'banglil' ? buildBanglilChar : buildOxneetChar)(opts);   // rig: 'oxneet' (default NPC), 'jhead' (main hero Kuntod), 'banglil' (Banglil)
+  const ch = opts.rig === 'jhead' ? buildJChar(opts) : opts.rig === 'banglil' ? buildBanglilChar(opts) : (typeof CAST_SPECS !== 'undefined' && CAST_SPECS[opts.rig]) ? buildCastChar(Object.assign({}, CAST_SPECS[opts.rig], opts)) : buildOxneetChar(opts);   // rig: 'oxneet' (default NPC), 'jhead' (main hero Kuntod), 'banglil' (Banglil)
   ch.root.position.set(...pos); ch.root.rotation.y = rotY; set.add(ch.root); castAll(ch.root);
   ch.shadow = addContactShadow(set, pos[0], 0, pos[2], 0.34);
   ch.role = opts.role || 'anak'; ch.name = name; ch.seed = Object.keys(REG).length + 1;
