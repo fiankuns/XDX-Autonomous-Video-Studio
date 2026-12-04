@@ -383,6 +383,7 @@ function updateS(t) {
 // ============================================================ EPISODE
 const EP = {
   title: 'EP KERJA · HIDUP UNTUK KERJA',
+  hud: false,
   sets: { BUAYA: { badge: 'KOLAM BUAYA', update: updateB }, MACAN: { badge: 'KANDANG MACAN', update: updateM }, GAJAH: { badge: 'KANDANG GAJAH', update: updateG }, RUMAH: { badge: 'RUMAH KUNTOD', update: updateR }, SURGA: { badge: 'SURGA', update: updateS } },
   shots: [
     { set: 'BUAYA', at: [0, 0], keys: [[0, 0, AUTO(['kuntodB', 'croc'], { from: [0.2, 0.3, 1], mode: 'wide' })], [0, 0.5, AUTO(['kuntodB', 'croc'], { from: [0.45, 0.2, 1], mode: 'wide', pad: 0.95 }), 'easeOut']] },

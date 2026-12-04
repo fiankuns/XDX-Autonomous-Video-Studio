@@ -3,6 +3,7 @@
 // RUNTIME — generic director. Reads the episode's EP object:
 //   EP = {
 //     title: 'EP 01 · JUDUL',           // top-left badge
+//     hud: false,                       // optional: hide top bar + info panel entirely
 //     tail: 1.35,                       // seconds held after the last narration line
 //     sets: { NAME: { badge: 'LABEL', update(t, sh) { ...; return shake } } },
 //     shots: [ { set, at:[seg,u], keys:[[seg,u,[x,y,z],[lx,ly,lz],ease?],...],
@@ -37,6 +38,7 @@ const $ = (id) => document.getElementById(id);
 const hud = $('science-hud'), stampEl = $('stamp'), subText = $('sub-text');
 let HUD_ON = 0;
 function setHud(op, pill, metric, val, bar = 50) {
+  if (typeof HUD_OFF !== 'undefined' && HUD_OFF) { HUD_ON = 0; return; }
   HUD_ON = op; hud.style.opacity = op; hud.style.transform = `translateY(${(1 - op) * -10}px)`;
   if (op > 0) { $('hud-pill').textContent = pill; $('hud-metric').textContent = metric; $('hud-val').textContent = val; $('bar-fill').style.width = clamp(bar / 100) * 100 + '%'; }
 }
@@ -46,6 +48,9 @@ function setStamp(t, a, b, text) {
   stampEl.style.transform = `scale(${1 + Math.max(0, 0.6 - (t - a) * 4)}) rotate(-8deg)`;
 }
 $('ep-title').textContent = EP.title || '';
+// EP.hud === false: no top bar and no info panel at all (clean frame; setHud becomes a no-op).
+const HUD_OFF = EP.hud === false;
+if (HUD_OFF) { $('top-bar').style.display = 'none'; hud.style.display = 'none'; }
 
 // ---------- shots ----------
 const SH = EP.shots;
