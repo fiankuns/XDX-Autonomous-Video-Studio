@@ -20,6 +20,14 @@ function outdoorSet(name, { sky = ['#3f8fd6', '#9fd4f5', '#eaf7ff'], ground = te
   const gnd = mesh(new THREE.PlaneGeometry(70, 70), std({ map: ground, roughness: 0.95 })); gnd.rotation.x = -Math.PI / 2; s.add(gnd);
   s.add(new THREE.Mesh(new THREE.SphereGeometry(42, 32, 16), new THREE.MeshBasicMaterial({ map: zSkyTex(...sky), side: THREE.BackSide, toneMapped: false, fog: false })));
   s.add(new THREE.HemisphereLight('#fff7e6', '#5d6a3a', 0.7));
+  if (trees) {
+    const bfs = [], birds = [];
+    for (let i = 0; i < 6; i++) { const bf = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: ['#facc15', '#f472b6', '#60a5fa'][i % 3], side: THREE.DoubleSide }); for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.CircleGeometry(0.06, 10), m); w.position.x = sx * 0.05; bf.add(w); } s.add(bf); bfs.push(bf); }
+    for (let i = 0; i < 4; i++) { const bd = new THREE.Group(), m = std({ color: '#1f2937' }); for (const sx of [-1, 1]) { const w = mesh(new THREE.BoxGeometry(0.35, 0.03, 0.08), m, sx * 0.16, 0, 0); w.rotation.z = sx * 0.4; bd.add(w); } s.add(bd); birds.push(bd); }
+    LIFE.push((t) => { if (!s.visible) return;
+      bfs.forEach((bf, i) => { const a = t * (0.5 + i * 0.07) + i * 1.7; bf.position.set(Math.sin(a) * (1.6 + i * 0.3), 0.7 + (i % 3) * 0.35 + Math.sin(t * 3 + i) * 0.15, 1.2 + Math.cos(a * 1.3) * 0.8); bf.children[0].rotation.y = Math.sin(t * 25 + i) * 1.1; bf.children[1].rotation.y = -Math.sin(t * 25 + i) * 1.1; bf.rotation.y = a; });
+      birds.forEach((bd, i) => { const u = frac(t * 0.07 + i * 0.27); bd.position.set(-7 + u * 14, 3.2 + (i % 2) * 0.5 + Math.sin(t + i) * 0.2, -2.5 - i * 0.6); bd.children[0].rotation.z = 0.4 + Math.sin(t * 9 + i) * 0.5; bd.children[1].rotation.z = -0.4 - Math.sin(t * 9 + i) * 0.5; }); });
+  }
   if (trees) for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.2, r = 15 + (i % 3) * 3; const tr = new THREE.Group(); tr.add(mesh(new THREE.CylinderGeometry(0.25, 0.35, 2.4, 8), std({ color: '#6d4c2f' }), 0, 1.2, 0), mesh(new THREE.SphereGeometry(1.6 + (i % 3) * 0.4, 12, 10), std({ color: ['#2e7d32', '#388e3c', '#43a047'][i % 3] }), 0, 3.2, 0)); tr.position.set(Math.sin(a) * r, 0, Math.cos(a) * r - 4); s.add(tr); }
   return s;
 }
@@ -191,6 +199,8 @@ const setR = makeSet('RUMAH');
 const home = dressLivingRoom(setR, { poster: false });
 const rWinMat = setR.getObjectByName('window').children[0].material; const rSpots = []; setR.traverse(o => { if (o.isSpotLight) rSpots.push(o); });
 const lamp = new THREE.Group(); lamp.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 8), std({ color: '#374151' }), 0, 0.75, 0), mesh(new THREE.ConeGeometry(0.25, 0.3, 16, 1, true), std({ color: '#fde68a', emissive: '#fde68a', emissiveIntensity: 0.4, side: THREE.DoubleSide }), 0, 1.6, 0)); lamp.position.set(0.55, 0, -1.7); setR.add(lamp); castAll(lamp);
+const homeFan = buildFan('#16a34a', 'ANGIN'); homeFan.root.position.set(-2.3, 0, -0.9); homeFan.root.rotation.y = 0.7; setR.add(homeFan.root); castAll(homeFan.root);
+LIFE.push((t) => { if (!setR.visible) return; homeFan.blades.rotation.z = t * 14; homeFan.yaw.rotation.y = Math.sin(t * 0.8) * 0.6; });
 const lampLight = new THREE.PointLight('#ffcf8a', 0, 6, 1.5); lampLight.position.set(0.55, 1.5, -1.5); setR.add(lampLight);
 function roomLight(mode) {
   rWinMat.emissive.set(mode === 'night' ? '#1b2650' : mode === 'sunset' ? '#ff8f45' : '#a5dcff'); rWinMat.color.set(mode === 'night' ? '#22305c' : mode === 'sunset' ? '#ffb27a' : '#bfe6ff');
@@ -385,17 +395,18 @@ const EP = {
     { set: 'MACAN', at: [4, 0.55], keys: [[4, 0.55, AUTO(['kuntodM'], { from: [0.1, 0.15, 1], mode: 'medium' })], [5, 0, AUTO(['kuntodM', 'tiger'], { from: [0.3, 0.2, 1], mode: 'wide' })]] },
     { set: 'GAJAH', at: [5, 0], keys: [[5, 0, AUTO(['kuntodG', 'elephant'], { from: [0.1, 0.25, 1], mode: 'wide' })], [5, 0.45, AUTO(['kuntodG', 'elephant'], { from: [0.35, 0.2, 1], mode: 'wide', pad: 0.95 })]] },
     { set: 'GAJAH', at: [5, 0.45], keys: [[5, 0.45, AUTO(['kuntodG', 'elephant'], { from: [-0.3, 0.2, 1], mode: 'wide' })], [6, 0, AUTO(['kuntodG'], { from: [0.1, 0.1, 1], mode: 'medium' })]] },
-    { set: 'RUMAH', at: [6, 0], keys: [[6, 0, AUTO(['chart', 'kuntodR'], { from: [0.2, 0.15, 1], mode: 'wide' })], [6, 0.5, AUTO(['chart', 'kuntodR'], { from: [0.05, 0.1, 1], mode: 'wide', pad: 0.95 })]] },
-    { set: 'RUMAH', at: [6, 0.5], keys: [[6, 0.5, AUTO(['chart'], { from: [0.15, 0.05, 1], pad: 1.2 })], [7, 0, AUTO(['chart'], { from: [-0.1, 0.05, 1], pad: 1.05 })]] },
-    { set: 'RUMAH', at: [7, 0], keys: [[7, 0, AUTO(['kuntodR'], { from: [0.25, 0.18, 1], mode: 'wide' })], [7, 0.5, AUTO(['kuntodR', 'dream'], { from: [0.1, 0.16, 1], mode: 'wide' })]] },
-    { set: 'RUMAH', at: [7, 0.5], keys: [[7, 0.5, AUTO(['dream'], { from: [0.2, 0.05, 1], pad: 1.2 })], [8, 0, AUTO(['dream', 'kuntodR'], { from: [-0.1, 0.1, 1], mode: 'wide' })]] },
-    { set: 'RUMAH', at: [8, 0], keys: [[8, 0, AUTO(['kuntodR', 'stacks'], { from: [0.1, 0.25, 1], mode: 'wide' })], [8, 0.5, AUTO(['kuntodR', 'stacks'], { from: [0.3, 0.2, 1], mode: 'wide', pad: 0.95 })]] },
-    { set: 'RUMAH', at: [8, 0.5], keys: [[8, 0.5, AUTO(['stacks'], { from: [0.0, 0.3, 1], pad: 1.2 })], [9, 0, AUTO(['stacks', 'kuntodR'], { from: [-0.2, 0.25, 1], mode: 'wide' })]] },
-    { set: 'RUMAH', at: [9, 0], keys: [[9, 0, AUTO(['kuntodT', 'cucu'], { from: [0.1, 0.2, 1], mode: 'wide' })], [9, 0.5, AUTO(['kuntodT', 'cucu'], { from: [0.3, 0.15, 1], mode: 'wide', pad: 0.95 })]] },
-    { set: 'RUMAH', at: [9, 0.5], keys: [[9, 0.5, AUTO(['cucu'], { from: [0.2, 0.1, 1], mode: 'medium' })], [10, 0, AUTO(['cucu', 'kuntodT'], { from: [-0.1, 0.15, 1], mode: 'wide' })]] },
-    { set: 'RUMAH', at: [10, 0], keys: [[10, 0, AUTO(['kuntodT'], { from: [0.1, 0.1, 1], mode: 'medium' })], [10, 0.5, AUTO(['kuntodT', 'dream'], { from: [0.0, 0.15, 1], mode: 'wide' })]] },
-    { set: 'RUMAH', at: [10, 0.5], keys: [[10, 0.5, AUTO(['kuntodT', 'cucu'], { from: [0.3, 0.2, 1], mode: 'wide' })], [11, 0, AUTO(['kuntodT', 'cucu'], { from: [0.1, 0.15, 1], mode: 'medium' })]] },
-    { set: 'RUMAH', at: [11, 0], keys: [[11, 0, AUTO(['kuntodT', 'cucu'], { from: [-0.2, 0.2, 1], mode: 'medium' })], [12, 0, AUTO(['kuntodT', 'cucu'], { from: [0.1, 0.3, 1], mode: 'wide', pad: 1.1 })]] },
+    { set: 'RUMAH', at: [6, 0], keys: [[6, 0, AUTO(['chart', 'kuntodR'], { from: [0.5, 0.2, 1], mode: 'wide' })], [6, 0.5, AUTO(['chart', 'kuntodR'], { from: [0.15, 0.1, 1], mode: 'wide', pad: 0.95 })]] },
+    { set: 'RUMAH', at: [6, 0.5], keys: [[6, 0.5, AUTO(['chart'], { from: [-0.25, 0.05, 1], pad: 1.15 })], [7, 0, AUTO(['chart'], { from: [0.1, 0.0, 1], pad: 1.0 })]] },
+    { set: 'RUMAH', at: [7, 0], keys: [[7, 0, AUTO(['kuntodR'], { from: [0.3, 0.3, 1], mode: 'wide' })], [7, 0.5, AUTO(['kuntodR', 'dream'], { from: [-0.1, 0.16, 1], mode: 'wide' })]] },
+    { set: 'RUMAH', at: [7, 0.5], keys: [[7, 0.5, AUTO(['dream'], { from: [-0.3, 0.1, 1], pad: 1.1 })], [8, 0, AUTO(['dream'], { from: [-0.1, 0.0, 1], pad: 1.35 })]] },
+    { set: 'RUMAH', at: [8, 0], keys: [[8, 0, AUTO(['kuntodR', 'stacks'], { from: [-0.5, 0.25, 1], mode: 'wide' })], [8, 0.5, AUTO(['kuntodR', 'stacks'], { from: [-0.2, 0.2, 1], mode: 'wide', pad: 0.95 })]] },
+    { set: 'RUMAH', at: [8, 0.5], keys: [[8, 0.5, AUTO(['stacks'], { from: [0.45, 0.35, 1], pad: 1.1 })], [9, 0, AUTO(['stacks'], { from: [0.2, 0.15, 1], pad: 1.3 })]] },
+    { set: 'RUMAH', at: [9, 0], keys: [[9, 0, AUTO(['kuntodT', 'cucu'], { from: [0.55, 0.25, 1], mode: 'wide' })], [9, 0.5, AUTO(['kuntodT', 'cucu'], { from: [0.3, 0.15, 1], mode: 'wide', pad: 0.95 })]] },
+    { set: 'RUMAH', at: [9, 0.5], keys: [[9, 0.5, AUTO(['cucu'], { from: [-0.4, 0.05, 1], mode: 'close' })], [10, 0, AUTO(['cucu'], { from: [-0.15, 0.05, 1], mode: 'medium' })]] },
+    { set: 'RUMAH', at: [10, 0], keys: [[10, 0, AUTO(['kuntodT'], { from: [0.3, 0.05, 1], mode: 'close' })], [10, 0.5, AUTO(['kuntodT', 'dream'], { from: [0.1, 0.1, 1], mode: 'wide' })]] },
+    { set: 'RUMAH', at: [10, 0.5], keys: [[10, 0.5, AUTO(['kuntodT', 'cucu'], { from: [-0.25, 0.3, 1], mode: 'wide' })], [11, 0, AUTO(['kuntodT', 'cucu'], { from: [-0.2, 0.15, 1], mode: 'medium' })]] },
+    { set: 'RUMAH', at: [11, 0], keys: [[11, 0, AUTO(['kuntodT', 'cucu'], { from: [0.2, 0.1, 1], mode: 'medium' })], [11, 0.5, AUTO(['kuntodT', 'cucu'], { from: [0.5, 0.25, 1], mode: 'wide' })]] },
+    { set: 'RUMAH', at: [11, 0.5], keys: [[11, 0.5, AUTO(['kuntodT'], { from: [-0.3, 0.1, 1], mode: 'close' })], [12, 0, AUTO(['kuntodT', 'cucu'], { from: [0.0, 0.4, 1], mode: 'wide', pad: 1.15 })]] },
     { set: 'SURGA', at: [12, 0], keys: [[12, 0, AUTO(['malaikat', 'crocS'], { from: [0.1, 0.3, 1], mode: 'wide', pad: 1.3 })], [12, 0.5, AUTO(['malaikat', 'kuntodS'], { from: [0.2, 0.2, 1], mode: 'wide' })]] },
     { set: 'SURGA', at: [12, 0.5], keys: [[12, 0.5, AUTO(['kuntodS', 'malaikat'], { from: [-0.2, 0.15, 1], mode: 'wide' })], [13, 0, AUTO(['kuntodS', 'malaikat'], { from: [0.1, 0.15, 1], mode: 'medium' })]] },
     { set: 'SURGA', at: [13, 0], keys: [[13, 0, AUTO(['malaikat'], { from: [0.1, 0.1, 1], mode: 'medium' })], [13, 0.45, AUTO(['malaikat', 'kuntodS'], { from: [0.2, 0.15, 1], mode: 'wide' })]] },
